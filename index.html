@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="FF14 8.0 EVERCOLD benchmark 拆包整理（非官方）：新職業、34 套職業裝、44 件新武器、角色創建、新地圖與新圖示。">
+<title>EVERCOLD｜FF14 8.0 benchmark 拆包整理（非官方）</title>
+<style>
+:root {
+  --night: #08121c;
+  --abyss: #0e1d2b;
+  --abyss-2: #132638;
+  --rime: #e4edf2;
+  --glacier: #9cc3dc;
+  --silver: #8b98a3;
+  --candle: #d8b46a;
+  --line: rgba(156, 195, 220, .16);
+  --line-strong: rgba(156, 195, 220, .34);
+  --tank: #5e86c9;
+  --healer: #5fa77a;
+  --dps: #c45b55;
+  --crafter: #c09553;
+  --gatherer: #6ea596;
+  --latin: "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif TC", serif;
+  --serif: "Noto Serif TC", "PMingLiU", "MingLiU", serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --wrap: min(1200px, calc(100% - 48px));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--night); color: var(--rime); font: 400 16px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: var(--glacier); text-underline-offset: 3px; }
+code { font-family: var(--mono); }
+:focus-visible { outline: 2px solid var(--candle); outline-offset: 3px; }
+.plain { appearance: none; background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.skip { position: absolute; left: -9999px; top: 12px; z-index: 100; background: var(--abyss); padding: 8px 14px; }
+.skip:focus { left: 16px; }
+
+/* ---------- top bar ---------- */
+.bar { position: fixed; inset: 0 0 auto; z-index: 50; height: 60px; display: flex; align-items: center; gap: 18px; padding: 0 24px;
+  background: linear-gradient(180deg, rgba(8, 18, 28, .94), rgba(8, 18, 28, .76)); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar__brand { font: 400 18px/1 var(--latin); letter-spacing: .28em; color: var(--rime); text-decoration: none; white-space: nowrap; }
+.bar__brand small { margin-left: 8px; font: 500 12px/1 var(--sans); letter-spacing: .1em; color: var(--silver); }
+.bar__flag { flex: none; font-size: 12px; line-height: 1; color: var(--candle); border: 1px solid rgba(216, 180, 106, .5); padding: 5px 8px; border-radius: 2px; }
+.bar__nav { margin-left: auto; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.bar__nav a { color: var(--silver); text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 2px; white-space: nowrap; }
+.bar__nav a:hover, .bar__nav a[aria-current="true"] { color: var(--rime); background: rgba(156, 195, 220, .1); }
+
+/* ---------- shared ---------- */
+.wrap { width: var(--wrap); margin: 0 auto; }
+.section { padding: 128px 0; }
+.section--alt { background: linear-gradient(180deg, var(--night), #0b1824 14%, #0b1824 86%, var(--night)); }
+.eyebrow { margin: 0 0 16px; font: 400 12px/1.4 var(--latin); letter-spacing: .32em; text-transform: uppercase; color: var(--candle); }
+.head { max-width: 780px; margin-bottom: 48px; }
+.head h2 { margin: 0; font: 600 clamp(30px, 4vw, 46px)/1.3 var(--serif); letter-spacing: .08em; }
+.lede { margin: 18px 0 0; color: rgba(228, 237, 242, .82); }
+.tier { display: inline-flex; align-items: center; gap: 7px; vertical-align: 2px; font: 500 12px/1 var(--sans); letter-spacing: .06em;
+  padding: 5px 8px 5px 7px; border: 1px solid; border-radius: 2px; white-space: nowrap; }
+.tier::before { content: ""; width: 8px; height: 8px; transform: rotate(45deg); }
+.tier--A { color: var(--candle); border-color: rgba(216, 180, 106, .5); }
+.tier--A::before { background: var(--candle); }
+.tier--B { color: var(--glacier); border-color: rgba(156, 195, 220, .5); }
+.tier--B::before { background: linear-gradient(135deg, var(--glacier) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--glacier); }
+.tier--C { color: var(--silver); border-color: rgba(139, 152, 163, .6); border-style: dashed; }
+.tier--C::before { box-shadow: inset 0 0 0 1.5px var(--silver); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.tags li { font: 400 11.5px/1.5 var(--mono); color: var(--glacier); background: rgba(156, 195, 220, .07); border: 1px solid var(--line); padding: 2px 7px; border-radius: 2px; }
+.more { display: inline-block; margin-top: 12px; font-size: 14px; text-decoration: none; }
+.more:hover { text-decoration: underline; }
+.views { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; font-size: 12.5px; letter-spacing: .3em; color: var(--silver); text-align: center; }
+.plate { margin: 0; padding: 18px 14px 10px; border: 1px solid var(--line);
+  background: radial-gradient(ellipse 70% 26% at 50% 97%, rgba(156, 195, 220, .16), transparent 70%), radial-gradient(ellipse 90% 80% at 50% 45%, #13283b, transparent 75%); }
+.plate img { width: 100%; height: auto; }
+.zoomable { cursor: zoom-in; }
+.plate > .plain, .picker > .plain { display: block; width: 100%; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+.hero__img { position: absolute; inset: 0; z-index: -2; background: url("assets/shots/hero.jpg") 72% 30% / cover no-repeat;
+  animation: settle 9s cubic-bezier(.2, .6, .2, 1) both; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 18, 28, .95) 0%, rgba(8, 18, 28, .8) 36%, rgba(8, 18, 28, .25) 66%, rgba(8, 18, 28, 0) 100%),
+              linear-gradient(0deg, var(--night) 0%, rgba(8, 18, 28, .55) 22%, rgba(8, 18, 28, 0) 46%); }
+@keyframes settle { from { transform: scale(1.08); filter: brightness(1.5) saturate(.5) blur(4px); } to { transform: none; filter: none; } }
+.hero__body { width: var(--wrap); margin: 0 auto; padding: 150px 0 64px; }
+.hero__title { margin: 0 -.14em 0 -.04em; font: 400 clamp(40px, 11.5vw, 172px)/.92 var(--latin); letter-spacing: .14em;
+  background: linear-gradient(180deg, #ffffff 30%, #a9c9de 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: frost-in 2.4s cubic-bezier(.2, .6, .2, 1) .15s both; }
+@keyframes frost-in { from { letter-spacing: .34em; opacity: 0; filter: blur(14px); } to { letter-spacing: .14em; opacity: 1; filter: blur(0); } }
+.hero__sub { margin: 20px 0 0; font: 500 clamp(20px, 2.6vw, 30px)/1.4 var(--serif); letter-spacing: .55em; }
+.hero__note { margin: 6px 0 0; font-size: 13px; color: var(--silver); }
+.hero__dek { max-width: 36em; margin: 26px 0 0; color: rgba(228, 237, 242, .88); }
+.ledger { max-width: 900px; margin: 40px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.ledger li { display: grid; grid-template-columns: minmax(0, 1.2fr) 24px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ledger code { font-size: 12.5px; line-height: 1.6; color: var(--glacier); overflow-wrap: anywhere; }
+.ledger__arrow { color: var(--silver); text-align: center; }
+.ledger__claim { font: 600 18px/1.5 var(--serif); }
+.ledger__claim .tier { margin-left: 8px; }
+.hero__credit { margin: 18px 0 0; font-size: 12px; color: var(--silver); }
+
+/* ---------- findings ---------- */
+.band + .band { margin-top: 64px; }
+.band__title { display: flex; align-items: center; gap: 14px; margin: 0 0 20px; font: 500 15px/1.5 var(--sans); color: var(--silver); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { --c: var(--candle); padding: 22px 22px 20px; background: linear-gradient(180deg, var(--abyss-2), var(--abyss)); border: 1px solid var(--line); border-top: 2px solid var(--c); }
+.card--B { --c: var(--glacier); }
+.card--C { --c: var(--silver); border-top-style: dashed; }
+.card h4 { margin: 0 0 10px; font: 600 19px/1.45 var(--serif); }
+.card p { margin: 0; font-size: 15px; color: rgba(228, 237, 242, .84); }
+.card p code { font-size: .88em; color: var(--glacier); }
+
+/* ---------- new jobs ---------- */
+.newjobs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.newjob { --c: var(--tank); display: flex; flex-direction: column; gap: 18px; padding: 26px; background: linear-gradient(180deg, var(--abyss-2), var(--abyss)); border: 1px solid var(--line); border-top: 3px solid var(--c); }
+.newjob--ranged { --c: var(--dps); }
+.newjob__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.role { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.role::before { content: ""; width: 10px; height: 10px; transform: rotate(45deg); background: var(--c); }
+.newjob h3 { margin: 0; font: 600 28px/1.3 var(--serif); }
+.newjob h3 code { font-size: .82em; font-weight: 500; color: var(--glacier); }
+.newjob__lede { margin: -8px 0 0; color: rgba(228, 237, 242, .82); }
+.label { margin: 0 0 8px; font-size: 13px; letter-spacing: .12em; color: var(--silver); }
+.facts { margin: 0; display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 10px 14px; font-size: 14.5px; }
+.facts dt { color: var(--silver); }
+.facts dd { margin: 0; color: rgba(228, 237, 242, .9); }
+.facts code { font-size: .88em; color: var(--glacier); overflow-wrap: anywhere; }
+.caution { margin: 20px 0 0; padding: 16px 20px; font-size: 14.5px; color: rgba(228, 237, 242, .84); border-left: 2px solid var(--glacier); background: rgba(156, 195, 220, .05); }
+.pc { --c: var(--dps); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 20px; padding: 26px;
+  background: var(--abyss); border: 1px solid var(--line); border-top: 3px solid var(--c); }
+.pc h3 { margin: 0 0 12px; font: 600 24px/1.4 var(--serif); }
+.pc p { margin: 0 0 14px; font-size: 15px; color: rgba(228, 237, 242, .86); }
+.pc p code { font-size: .88em; color: var(--glacier); }
+
+/* ---------- armory (signature) ---------- */
+.armory__roles, .armory__jobs { display: flex; flex-wrap: wrap; gap: 8px; }
+.armory__jobs { margin-top: 12px; }
+.rolebtn { --c: var(--silver); display: inline-flex; align-items: center; gap: 9px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 2px; color: var(--silver); font-size: 14px; line-height: 1; }
+.rolebtn::before { content: ""; width: 10px; height: 10px; transform: rotate(45deg); background: var(--c); }
+.rolebtn:hover { color: var(--rime); border-color: var(--line-strong); }
+.rolebtn[aria-pressed="true"] { color: var(--rime); border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.jobbtn { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 13px; background: var(--abyss); border: 1px solid var(--line); border-radius: 2px; font-size: 14px; line-height: 1.2; }
+.jobbtn b { font: 700 13px/1 var(--latin); letter-spacing: .08em; color: var(--glacier); }
+.jobbtn:hover { border-color: var(--line-strong); }
+.jobbtn[aria-pressed="true"] { border-color: var(--candle); box-shadow: inset 0 -2px 0 var(--candle); }
+.armory__main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr); gap: 20px; margin-top: 22px; }
+.stage { margin: 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; padding: 30px 18px 14px; border: 1px solid var(--line);
+  background: radial-gradient(ellipse 62% 16% at 50% 93%, rgba(156, 195, 220, .26), transparent 72%),
+              radial-gradient(ellipse 85% 75% at 50% 42%, #16314a, var(--abyss) 72%); }
+.stage__img { width: 100%; height: auto; max-height: 600px; object-fit: contain; }
+.stage__img.thaw { animation: thaw .75s cubic-bezier(.2, .6, .2, 1); }
+@keyframes thaw { from { opacity: .2; filter: blur(10px) brightness(1.8) saturate(.15); } to { opacity: 1; filter: none; } }
+.info { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: var(--abyss); border: 1px solid var(--line); }
+.info__abbr { margin: 0; font: 400 13px/1 var(--latin); letter-spacing: .3em; color: var(--glacier); }
+.info__name { margin: 4px 0 0; font: 600 30px/1.3 var(--serif); }
+.info__set { margin: 6px 0 0; font: 400 13px/1 var(--mono); color: var(--silver); }
+.info__tier { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 13.5px; color: rgba(228, 237, 242, .8); }
+.info__weapon { display: grid; place-items: center; min-height: 180px; padding: 14px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 55%, #16324c, transparent 72%); }
+.info__weapon img { max-height: 230px; width: auto; }
+.info .facts { grid-template-columns: 5em minmax(0, 1fr); font-size: 14px; }
+.caveats { margin-top: 18px; border: 1px solid var(--line); background: var(--abyss); }
+.caveats summary { padding: 14px 18px; cursor: pointer; font-weight: 500; }
+.caveats ul { margin: 0; padding: 0 22px 18px 40px; font-size: 14.5px; color: rgba(228, 237, 242, .84); }
+.caveats li + li { margin-top: 6px; }
+
+/* ---------- weapons ---------- */
+.wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.wtile { --c: var(--silver); display: flex; flex-direction: column; background: var(--abyss); border: 1px solid var(--line); border-top: 2px solid var(--c); }
+.wtile:hover { border-color: var(--line-strong); border-top-color: var(--c); }
+.wtile__img { display: grid; place-items: center; height: 210px; padding: 16px; background: radial-gradient(ellipse at 50% 55%, #14293c, transparent 72%); }
+.wtile__img img { max-height: 178px; width: auto; object-fit: contain; }
+.wtile__meta { padding: 11px 14px 13px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.wtile__meta b { margin-right: 8px; font: 700 13px/1 var(--latin); letter-spacing: .1em; color: var(--glacier); }
+.wtile__meta code { display: block; margin-top: 5px; font-size: 11.5px; line-height: 1.5; color: var(--silver); }
+.wtile__go { display: block; margin-top: 6px; font-size: 12.5px; color: var(--glacier); }
+
+/* ---------- character creation ---------- */
+.cm { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr); gap: 32px; align-items: start; }
+.opts { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 28px; }
+.opts > div { padding: 14px 0; border-top: 1px solid var(--line); }
+.opts dt { margin-bottom: 4px; font: 600 16px/1.4 var(--serif); }
+.opts dd { margin: 0; font-size: 14.5px; color: rgba(228, 237, 242, .82); }
+.picker { margin: 0; padding: 22px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 38%, #17344e, var(--abyss) 72%); }
+.picker img { width: auto; max-height: 420px; margin: 0 auto; }
+.picker figcaption { margin-top: 14px; font-size: 13px; color: var(--silver); }
+.picker figcaption code { color: var(--glacier); }
+.cm + .cards { margin-top: 36px; }
+
+/* ---------- world ---------- */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--abyss); }
+.maps { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px; }
+.maps th, .maps td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.maps thead th { font-size: 12.5px; font-weight: 500; letter-spacing: .14em; color: var(--silver); }
+.maps tbody tr:last-child > * { border-bottom: 0; }
+.maps code { font-size: 13px; color: var(--glacier); }
+.maps .dim { color: var(--silver); }
+.table-note { margin: 12px 0 0; font-size: 13.5px; color: var(--silver); }
+.table-scroll + .table-note + .cards { margin-top: 40px; }
+
+/* ---------- icons ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 2px; color: var(--silver); font-size: 14px; line-height: 1.2; }
+.chip:hover { color: var(--rime); border-color: var(--line-strong); }
+.chip[aria-pressed="true"] { color: var(--rime); border-color: var(--glacier); background: rgba(156, 195, 220, .1); }
+.chip__n { font: 400 12px/1 var(--mono); color: var(--glacier); }
+.group-note { min-height: 1.8em; margin: 16px 0 20px; font-size: 14px; color: var(--silver); }
+.igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.icon { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 8px; background: var(--abyss); border: 1px solid var(--line); border-radius: 2px; }
+.icon:hover { border-color: var(--line-strong); }
+.icon img { width: 84px; height: 84px; object-fit: contain; }
+.icon--ui img { width: 84px; height: 120px; }
+.icon__id { font: 400 11px/1.3 var(--mono); color: var(--silver); max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+.not-new { margin: 28px 0 0; padding: 16px 20px; font-size: 14.5px; color: rgba(228, 237, 242, .82); border: 1px dashed var(--line-strong); }
+
+/* ---------- method ---------- */
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+.method > div { padding: 22px; background: var(--abyss); border: 1px solid var(--line); }
+.method h3 { margin: 0 0 10px; font: 600 18px/1.4 var(--serif); }
+.method p, .method ul { margin: 0; font-size: 14.5px; color: rgba(228, 237, 242, .84); }
+.method ul { padding-left: 1.15em; }
+.method li + li { margin-top: 6px; }
+.method code { font-size: .9em; color: var(--glacier); overflow-wrap: anywhere; }
+
+/* ---------- footer & dialog ---------- */
+.foot { padding: 40px 0 60px; border-top: 1px solid var(--line); font-size: 13px; color: var(--silver); }
+.foot p { margin: 0 0 6px; }
+.zoom-dlg { max-width: min(1400px, 94vw); max-height: 94vh; padding: 18px 18px 14px; color: var(--rime); background: var(--abyss); border: 1px solid var(--line-strong); }
+.zoom-dlg::backdrop { background: rgba(4, 10, 16, .86); backdrop-filter: blur(4px); }
+.zoom-dlg img { max-width: 100%; max-height: calc(94vh - 96px); margin: 0 auto; object-fit: contain; background: radial-gradient(ellipse at 50% 55%, #15304a, transparent 72%); }
+.zoom-dlg__cap { margin: 10px 40px 0; font-size: 14px; text-align: center; color: var(--silver); }
+.zoom-dlg__close { position: absolute; top: 6px; right: 8px; width: 36px; height: 36px; font-size: 22px; line-height: 1; color: var(--rime); }
+
+@media (max-width: 960px) {
+  .newjobs, .armory__main, .cm, .pc { grid-template-columns: 1fr; }
+  .stage { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .bar { gap: 12px; padding: 0 14px; }
+  .bar__brand small { display: none; }
+  .section { padding: 84px 0; }
+  .hero__sub { letter-spacing: .3em; }
+  .ledger li { grid-template-columns: 1fr; gap: 2px; }
+  .ledger__arrow { display: none; }
+  .newjob, .pc { padding: 20px; }
+  .sgrid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">跳到內容</a>
+
+<header class="bar">
+  <a class="bar__brand" href="#top">EVERCOLD<small>8.0 benchmark 拆包</small></a>
+  <span class="bar__flag">非官方整理</span>
+  <nav class="bar__nav" aria-label="章節">
+    <a href="#overview">結論</a>
+    <a href="#jobs">新職業</a>
+    <a href="#armory">職業裝</a>
+    <a href="#weapons">武器</a>
+    <a href="#charamake">創角</a>
+    <a href="#world">地圖</a>
+    <a href="#icons">圖示</a>
+    <a href="#method">方法</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero__img" role="img" aria-label="benchmark 過場截圖：雪夜裡點著燭火的高塔前，戴寬簷帽、拿鐮刀的角色"></div>
+  <div class="hero__body">
+    <p class="eyebrow">Final Fantasy XIV 8.0 · Benchmark</p>
+    <h1 class="hero__title">EVERCOLD</h1>
+    <p class="hero__sub">銀海之天舟</p>
+    <p class="hero__note">中文名取自 benchmark 分數檔裡的簡中字串「最终幻想XIV：银海之天舟」</p>
+    <p class="hero__dek">把 benchmark 的資料包和資料表，逐一跟國際服 live 版（2026.11.25）比對，整理出 8.0 確實有的東西。每一條都標了可信度。這是非官方整理，正式版可能不同。</p>
+    <ul class="ledger" aria-label="拆包摘要：證據與結論">
+      <li><code>Lobby #680・RecipeLevelTable・GatheringItemLevelConvertTable・ActionScaling</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">等級上限 110<span class="tier tier--A">確定</span></span></li>
+      <li><code>ResidentMotionType：bt_mko_mko・bt_2cb_emp</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">兩個新戰鬥職業：坦克、遠程物理<span class="tier tier--B">高可信</span></span></li>
+      <li><code>ENpcBase #1059016–1059057：e0920–e0953</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">每個職業一套新裝，共 34 套<span class="tier tier--A">確定</span></span></li>
+      <li><code>chara/weapon/：benchmark 有、live 沒有</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">44 件新武器模型<span class="tier tier--A">確定</span></span></li>
+      <li><code>CharaMakeType：3536 欄 → 93 欄</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">角色創建系統大改<span class="tier tier--A">確定</span></span></li>
+    </ul>
+    <p class="hero__credit">背景：benchmark 過場自動截圖，裁掉了左側的 logo、分數和硬體資訊。</p>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Findings</p>
+      <h2>拆包結論</h2>
+      <p class="lede">任務、道具、地名這類文字大多被清空了，很多結論是從檔名、3D 模型和數值結構推出來的，所以分成三級：<span class="tier tier--A">確定</span> 有直接的檔案證據；<span class="tier tier--B">高可信</span> 幾項證據指向同一個結論，但沒有資料表直接寫明；<span class="tier tier--C">推測</span> 只有表名或檔名。</p>
+    </header>
+
+    <div class="band">
+      <h3 class="band__title"><span class="tier tier--A">確定</span>有直接的檔案證據</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>資料片名稱是 EVERCOLD</h4>
+          <p>執行檔叫 <code>ffxiv-evercold-bench.exe</code>，標題畫面的 logo 是「EVERCOLD」，分數檔裡的簡中名稱是「最终幻想XIV：银海之天舟」。ExVersion 有第 6 列（ex6），但名稱被清空了。</p>
+          <ul class="tags"><li>ffxiv-evercold-bench.exe</li><li>score*.txt</li><li>ExVersion #6</li></ul>
+        </article>
+        <article class="card">
+          <h4>等級上限 110</h4>
+          <p>四個來源互相印證：Lobby 第 680 列寫「Job-specific Gear (Level 110)」（live 版是 Level 100，日、簡、韓文版也都改了）；RecipeLevelTable 第 800–910 列，職業等級一路到 110；GatheringItemLevelConvertTable 第 771–830 列對應 101–110；新增的 ActionScaling 表，等級分段也到 110。</p>
+          <ul class="tags"><li>Lobby #680</li><li>RecipeLevelTable #800–910</li><li>GatheringItemLevelConvertTable #771–830</li><li>ActionScaling</li></ul>
+        </article>
+        <article class="card">
+          <h4>兩種全新的武器模型</h4>
+          <p><code>w3202</code> 和 <code>w3252</code> 是一左一右的一對，<code>w3301</code> 是一把十字弓。live 版沒有任何道具用到 w32xx 或 w33xx 的模型；w33xx 在 live 版只有一把 NPC 用的舊十字弓 <code>w3332</code>。</p>
+          <ul class="tags"><li>chara/weapon/w3202</li><li>chara/weapon/w3252</li><li>chara/weapon/w3301</li></ul>
+          <a class="more" href="#jobs">看新職業 →</a>
+        </article>
+        <article class="card">
+          <h4>動作分組多了兩種武器類型</h4>
+          <p>ResidentMotionType 第 13 列（坦克組：斧、劍盾、大劍、槍刃）多了 <code>bt_mko_mko</code>；第 15 列（遠程物理組：弓、槍、戰輪）多了 <code>bt_2cb_emp</code>。這張表另外新增第 54–57 列；<code>mko</code> 這個代號在 live 版完全找不到。</p>
+          <ul class="tags"><li>ResidentMotionType #13</li><li>#15</li><li>#54–57</li></ul>
+        </article>
+        <article class="card">
+          <h4>每個職業一套新裝，共 34 套</h4>
+          <p>ENpcBase 第 1059016–1059057 列是新增的展示 NPC，每人全身穿一套新裝、手拿該職業的武器。武器屬於哪個職業，是用 live 版相同模型編號的道具分類（ItemUICategory）對出來的。</p>
+          <ul class="tags"><li>ENpcBase #1059016–1059057</li><li>e0920–e0953</li><li>ItemUICategory</li></ul>
+          <a class="more" href="#armory">看 34 套職業裝 →</a>
+        </article>
+        <article class="card">
+          <h4>e0938 是 RPR 的</h4>
+          <p>benchmark 的服裝表（BenchmarkOverrideEquipment）第 17 列，讓玩家角色穿 e0938、拿新鐮刀 <code>w2830</code>。live 版用 w28xx 模型的 127 件道具全是 Reaper's Arm；這張表 51 個有內容的列，武器也全是 RPR 的鐮刀。</p>
+          <ul class="tags"><li>BenchmarkOverrideEquipment #17</li><li>w2830/b0001</li></ul>
+        </article>
+        <article class="card">
+          <h4>角色創建系統大改</h4>
+          <p>新增 65 張資料表（包括 CMTLooks2*、HMTLooks2），CharaMakeType 從 3536 欄重構成 93 欄，Lobby 多了 133 條新字串，還有新的 HSB 調色介面。</p>
+          <ul class="tags"><li>CharaMakeType</li><li>CMTLooks2*</li><li>HMTLooks2</li><li>Lobby +133</li></ul>
+          <a class="more" href="#charamake">看創角的新選項 →</a>
+        </article>
+        <article class="card">
+          <h4>新髮型和臉部彩繪</h4>
+          <p>新髮型 #196、#197、#198，18 組種族和性別都有模型；硌獅族男性多了 10 款、女性多了 42 款移植髮型；新增臉部彩繪 #30。</p>
+          <ul class="tags"><li>hair #196–#198</li><li>_decal_70.tex</li></ul>
+          <a class="more" href="#charamake">看細節 →</a>
+        </article>
+        <article class="card">
+          <h4>新地圖資料夾 bg/ex6</h4>
+          <p>城鎮 v7t1、野外 v7f1、v7f3、q7f2 四張圖的場景配置是完整的，但 benchmark 裡沒有任何新區域的地圖貼圖。</p>
+          <ul class="tags"><li>bg/ex6/01_vsl_v7</li><li>02_qts_q7</li><li>03_zon_z7</li></ul>
+          <a class="more" href="#world">看地圖代號 →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="band">
+      <h3 class="band__title"><span class="tier tier--B">高可信</span>幾項證據指向同一個結論</h3>
+      <div class="cards">
+        <article class="card card--B">
+          <h4>8.0 新增兩個戰鬥職業</h4>
+          <p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。資料裡沒有職業名稱；ClassJob 第 44、45 列雖然是空白預留列，但 live 版本來就有，不能當成證據。</p>
+          <a class="more" href="#jobs">看新職業 →</a>
+        </article>
+        <article class="card card--B">
+          <h4>e0920–e0953 是 Lv110 職業裝</h4>
+          <p>一個職業剛好一套，對得上 Lobby 的「Job-specific Gear (Level 110)」選項；服裝表第 17 列的結構，跟 live 版同一列（7.0 benchmark：VPR 的 Lv100 套裝 e0840 配 VPR 雙劍）完全一樣，所以幾乎可以確定。只是沒有資料表把這個選項直接連到這些裝備。</p>
+        </article>
+        <article class="card card--B">
+          <h4>e0927 是 SMN，e0928 是 SCH</h4>
+          <p>兩套的武器都是魔導書，分不出來。live 版「每職一套」的裝備順序是固定的（e0678 起、e0772 起兩組都一樣），8.0 這批裡已知職業的 19 個位置全部對得上，SMN 排在 SCH 前面。</p>
+        </article>
+        <article class="card card--B">
+          <h4>沒有新的生產或採集職業</h4>
+          <p>34 套剛好是 21 個現有戰鬥職、2 個新職、8 個生產職和 3 個採集職的總和。</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="band">
+      <h3 class="band__title"><span class="tier tier--C">推測</span>只有表名或檔名，證據薄弱</h3>
+      <div class="cards">
+        <article class="card card--C">
+          <h4>新系統（只有表名）</h4>
+          <p>BuildupGear*、AnywhereEquipEnhancement、LeveV2*、MakouCraftWorks*、Activity*、QuestBranch*、ConsecutiveBossBattle、ContentRouletteReward、AutoMoveTerritoryLink。字面像可成長裝備、理符改版、任務分支、連續首領戰等，但內容大多是空的，全是看名字猜的。</p>
+        </article>
+        <article class="card card--C">
+          <h4>魔晶石可能有新等級</h4>
+          <p>Materia 表從 33 欄變成 65 欄、從 1417 列變成 4012 列；MateriaGrade 從 12 列變成 18 列。</p>
+        </article>
+        <article class="card card--C">
+          <h4>空白預留列</h4>
+          <p>坐騎 +10、情感動作 +10、稱號 +31、寵物 +24、眼鏡 +120、副本設定 +270、地名 +189、任務 +307、以太之光 +40。可能只是預先配置的空間，不能當成實際新增的數量。</p>
+        </article>
+        <article class="card card--C">
+          <h4>FF8 相關？</h4>
+          <p>有個特效叫 <code>chn_ffviiidraw02_bubble_r2</code>，字面上像 FF8 的「Draw」，證據非常薄弱。</p>
+        </article>
+        <article class="card card--C">
+          <h4>w3202 的造型</h4>
+          <p>看起來像臂盾或巨型拳套，但這只是從模型外形判斷的。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="jobs">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">New Jobs</p>
+      <h2>兩個新戰鬥職業</h2>
+      <p class="lede">資料裡沒有職業名稱，只有動作代號、全新的武器模型，和穿著新裝的展示 NPC。下面的武器和裝備都是用 benchmark 的模型重建的。</p>
+    </header>
+    <div class="newjobs">
+      <article class="newjob">
+        <div class="newjob__top"><span class="role">坦克</span><span class="tier tier--B">高可信</span></div>
+        <h3>動作代號 <code>mko</code></h3>
+        <p class="newjob__lede">左右手各拿一把的雙持武器。</p>
+        <div>
+          <p class="label">武器 w3202 ＋ w3252</p>
+          <figure class="plate">
+            <button class="plain zoomable" type="button" data-zoom="assets/weapons/mko_3view.png" data-caption="新坦克（mko）武器：w3202/b0001（右手）＋ w3252/b0001（左手），正面／側面／俯視">
+              <img src="assets/weapons/mko_3view.png" alt="新坦克的雙持武器 w3202 與 w3252：正面、側面、俯視">
+            </button>
+            <figcaption class="views"><span>正面</span><span>側面</span><span>俯視</span></figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="label">裝備 e0941</p>
+          <figure class="plate">
+            <button class="plain zoomable" type="button" data-zoom="assets/gear/e0941.png" data-caption="新坦克（mko）裝備 e0941，正面／側面／背面">
+              <img src="assets/gear/e0941.png" alt="新坦克的裝備 e0941：正面、側面、背面">
+            </button>
+            <figcaption class="views"><span>正面</span><span>側面</span><span>背面</span></figcaption>
+          </figure>
+        </div>
+        <dl class="facts">
+          <dt>武器</dt><dd><code>w3202/b0001</code>（右手）＋ <code>w3252/b0001</code>（左手）。兩把網格幾乎一樣（頂點 1635 對 1632），外框約 0.47×1.61×0.23 m；w3252 沒有自己的材質，用的是 w3202 的。</dd>
+          <dt>動作</dt><dd>ResidentMotionType 第 13 列（坦克組）多了 <code>bt_mko_mko</code>。<code>mko_mko</code> 跟戰輪 <code>chk_chk</code> 是同一種雙持命名；<code>mko</code> 在 live 版完全找不到。</dd>
+          <dt>裝備</dt><dd><code>e0941</code>，展示 NPC 1059021。</dd>
+        </dl>
+      </article>
+
+      <article class="newjob newjob--ranged">
+        <div class="newjob__top"><span class="role">遠程物理</span><span class="tier tier--B">高可信</span></div>
+        <h3>動作代號 <code>2cb</code></h3>
+        <p class="newjob__lede">十字弓，有自己的極限技特效。</p>
+        <div>
+          <p class="label">武器 w3301</p>
+          <figure class="plate">
+            <button class="plain zoomable" type="button" data-zoom="assets/weapons/2cb_3view.png" data-caption="新遠程物理（2cb）十字弓 w3301/b0001，正面／側面／俯視">
+              <img src="assets/weapons/2cb_3view.png" alt="新遠程物理職業的十字弓 w3301：正面、側面、俯視">
+            </button>
+            <figcaption class="views"><span>正面</span><span>側面</span><span>俯視</span></figcaption>
+          </figure>
+        </div>
+        <div>
+          <p class="label">裝備 e0942</p>
+          <figure class="plate">
+            <button class="plain zoomable" type="button" data-zoom="assets/gear/e0942.png" data-caption="新遠程物理（2cb）裝備 e0942，正面／側面／背面">
+              <img src="assets/gear/e0942.png" alt="新遠程物理職業的裝備 e0942：正面、側面、背面">
+            </button>
+            <figcaption class="views"><span>正面</span><span>側面</span><span>背面</span></figcaption>
+          </figure>
+        </div>
+        <dl class="facts">
+          <dt>武器</dt><dd><code>w3301/b0001</code>：弓臂、弦、弩身上的弩箭，兩側各掛 4 支備用弩箭，約 0.29×0.97×0.74 m。</dd>
+          <dt>動作</dt><dd>ResidentMotionType 第 15 列（遠程物理組）多了 <code>bt_2cb_emp</code>。<code>2</code> 代表雙手武器，跟弓 <code>2bw</code>、槍 <code>2gn</code> 同一套命名。</dd>
+          <dt>特效</dt><dd>極限技 <code>2cb_lbk_lp_c0v</code>，另有 <code>ab_2cb017_lp0v</code>、<code>vfx/benchmark80/magic/mgc_2cb_001</code>。</dd>
+          <dt>裝備</dt><dd><code>e0942</code>，展示 NPC 1059031。</dd>
+        </dl>
+      </article>
+    </div>
+    <p class="caution">「w32xx 對應 mko、w33xx 對應 2cb」是從雙持對雙持、雙手武器對雙手武器，再加上展示 NPC 推出來的，沒有資料表把兩者直接連起來。十字弓這種武器本身不新：live 版已經有 NPC 用的十字弓 w3332 和它的動作；新的是玩家動作分組裡的 2cb，和全新的 w3301。</p>
+
+    <article class="pc">
+      <figure class="plate">
+        <button class="plain zoomable" type="button" data-zoom="assets/weapons/w2830_3view.png" data-caption="RPR 新鐮刀 w2830/b0001，正面／側面／俯視">
+          <img src="assets/weapons/w2830_3view.png" alt="RPR 的新鐮刀 w2830：正面、側面、俯視">
+        </button>
+        <figcaption class="views"><span>正面</span><span>側面</span><span>俯視</span></figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow">Benchmark Character</p>
+        <h3>benchmark 的玩家角色是 RPR</h3>
+        <p>benchmark 的服裝表（BenchmarkOverrideEquipment）51 個有內容的列，武器全是 RPR 的鐮刀，所以不管選哪套服裝，玩家角色都是 RPR。</p>
+        <p>第 17 列，也就是「Job-specific Gear (Level 110)」那個選項，讓角色穿 <code>e0938</code>、拿全新的鐮刀 <code>w2830</code>。</p>
+        <span class="tier tier--A">確定</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="armory">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Armory</p>
+      <h2>34 套職業裝</h2>
+      <p class="lede">e0920–e0953，一個職業一套，推定是 Lv110 的職業裝。先選職能、再選職業，可以看正面、側面、背面和這個職業的新武器；點圖片可放大。</p>
+    </header>
+    <div class="armory">
+      <div class="armory__roles" id="roles" role="group" aria-label="職能"></div>
+      <div class="armory__jobs" id="jobs-list" role="group" aria-label="職業"></div>
+      <div class="armory__main">
+        <figure class="stage">
+          <button class="plain zoomable" id="stage-zoom" type="button" data-zoom="">
+            <img class="stage__img" id="stage-img" src="" alt="">
+          </button>
+          <figcaption class="views"><span>正面</span><span>側面</span><span>背面</span></figcaption>
+        </figure>
+        <aside class="info" aria-live="polite">
+          <div>
+            <p class="info__abbr" id="info-abbr"></p>
+            <h3 class="info__name" id="info-name"></h3>
+            <p class="info__set" id="info-set"></p>
+          </div>
+          <div class="info__tier" id="info-tier"></div>
+          <button class="plain zoomable info__weapon" id="info-weapon-btn" type="button" data-zoom="">
+            <img id="info-weapon" src="" alt="">
+          </button>
+          <dl class="facts" id="info-facts"></dl>
+        </aside>
+      </div>
+    </div>
+    <details class="caveats">
+      <summary>看圖前要知道的事</summary>
+      <ul>
+        <li><strong>種族：</strong>每套都穿在 benchmark 展示 NPC 的種族上。大部分套裝只附了那個種族的模型，所以沒辦法統一用同一個體型。</li>
+        <li><strong>借用模型：</strong>缺的部位會借用父種族的模型。遊戲會再做體型變形，這裡沒有做，所以那些部位是父種族的體型。</li>
+        <li><strong>頭部對齊：</strong>種族專屬的頭部模型只依臉部位置平移，沒有縮放，大小可能略有偏差。</li>
+        <li><strong>MNK 的手部：</strong>benchmark 裡任何種族都沒有 e0921 的手部模型，所以是空手。</li>
+        <li><strong>MIN：</strong>只有拉拉菲爾族那套是完整的，所以畫成拉拉菲爾族。</li>
+        <li><strong>RPR：</strong>e0938 沒有展示 NPC，畫在人族中原之民男性身上。</li>
+        <li><strong>頭髮和姿勢：</strong>頭部只有臉、沒有頭髮，所以看起來是光頭；姿勢是模型預設的 T 字形。</li>
+        <li><strong>顏色：</strong>取自材質色表的未染色底色，每個三角形只取 4 個點，有些地方會是色塊，也沒有金屬反光。</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="section section--alt" id="weapons">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Weapons</p>
+      <h2>44 件新武器模型</h2>
+      <p class="lede">benchmark 有、live 版沒有的武器模型，取自每套職業裝第一位展示 NPC 手上的武器（RPR 取自服裝表第 17 列）。同一格裡的武器用同一個比例；不同格各自縮放，大小不能互相比較。點一格可以到上面看那套裝備。</p>
+    </header>
+    <div class="wgrid" id="wgrid"></div>
+  </div>
+</section>
+
+<section class="section" id="charamake">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Character Creation</p>
+      <h2>角色創建系統大改</h2>
+      <p class="lede">新增 65 張資料表（包括 CMTLooks2* 和 HMTLooks2），CharaMakeType 從 3536 欄重構成 93 欄，Lobby 多了 133 條新字串。下面是從新字串整理出的新選項。</p>
+    </header>
+    <div class="cm">
+      <dl class="opts">
+        <div><dt>眼睛</dt><dd>眼型、虹膜、瞳孔、高光，以及左右眼可分開設定的異色瞳。</dd></div>
+        <div><dt>眉毛、睫毛</dt><dd>可以調色。</dd></div>
+        <div><dt>嘴唇</dt><dd>唇形、唇色、透明度、光澤。</dd></div>
+        <div><dt>頭髮</dt><dd>分成底色、挑染、花紋三層。</dd></div>
+        <div><dt>獸人系</dt><dd>虎牙長度（這條還沒翻譯）、毛皮花紋和顏色、尾巴形狀和長度、耳朵形狀、長度和大小。</dd></div>
+        <div><dt>身材</dt><dd>身高、下顎、肌肉量、胸圍。</dd></div>
+        <div><dt>刺青、耳飾</dt><dd>都能調色。</dd></div>
+        <div><dt>臉部彩繪</dt><dd>變成三層，每層可調花紋、顏色、透明度。</dd></div>
+        <div><dt>調色方式</dt><dd>調色盤之外新增 HSB 全色模式，可以輸入 16 進位色碼、複製貼上顏色，還有「配合髮色」的選項。</dd></div>
+        <div><dt>其他</dt><dd>用途不明的 Type 1–12。</dd></div>
+      </dl>
+      <figure class="picker">
+        <button class="plain zoomable" type="button" data-zoom="ui_new/uld_charamakecolorpicker_hr1.png" data-caption="新的調色介面貼圖 charamakecolorpicker_hr1.tex">
+          <img src="ui_new/uld_charamakecolorpicker_hr1.png" alt="新的調色介面貼圖：色相環、明度與彩度方塊、滑桿和按鈕">
+        </button>
+        <figcaption>新的調色介面貼圖 <code>charamakecolorpicker_hr1.tex</code>：色相環、明度彩度方塊、滑桿。</figcaption>
+      </figure>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h4>新髮型 #196、#197、#198</h4>
+        <p>18 組種族和性別都有模型。#197 在創角時就能選；#196 和 #198 要另外取得，解鎖道具是 53610 和 53611。</p>
+      </article>
+      <article class="card">
+        <h4>硌獅族的移植髮型</h4>
+        <p>硌獅族男性多了 10 款、女性多了 42 款髮型，都是從既有髮型移植過去的。預覽圖示在下面的「新 UI 圖示」。</p>
+        <a class="more" href="#icons">看髮型預覽 →</a>
+      </article>
+      <article class="card">
+        <h4>臉部彩繪 #30</h4>
+        <p>32 組部族和性別都有，另外多了一張貼圖 <code>_decal_70.tex</code>。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="world">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">World</p>
+      <h2>新地圖資料夾 bg/ex6</h2>
+      <p class="lede">四張圖的場景配置是完整的，但 benchmark 裡沒有任何新區域的地圖貼圖，地名也被清空了，所以只有代號。</p>
+    </header>
+    <div class="table-scroll">
+      <table class="maps">
+        <thead><tr><th scope="col">資料夾</th><th scope="col">代號</th><th scope="col">類型</th><th scope="col">benchmark 裡有什麼</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4"><code>01_vsl_v7</code></td><td><code>v7t1</code></td><td>城鎮</td><td>完整的場景配置</td></tr>
+          <tr><td><code>v7f1</code></td><td>野外：瀑布和水域</td><td>完整的場景配置</td></tr>
+          <tr><td><code>v7f3</code></td><td>野外：火山和熔岩</td><td>完整的場景配置</td></tr>
+          <tr><td><code>v7f2</code>、<code>v7d3</code>、<code>v7d5</code>、<code>v7fa</code>、<code>v7fb</code></td><td class="dim">v7d3 是副本，其他不明</td><td class="dim">只有其他檔案指向它們的引用</td></tr>
+          <tr><td><code>02_qts_q7</code></td><td><code>q7f2</code></td><td>野外：冰雪地形</td><td>完整的場景配置</td></tr>
+          <tr><td><code>03_zon_z7</code></td><td><code>z7r2</code>、<code>z7r3</code>、<code>z7r4</code></td><td>零式或大型任務</td><td class="dim">只出現在特效和 ExportedSG 的引用裡</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">類型依 FF14 的代號慣例判讀（t 城鎮、f 野外、d 副本、r 大型任務）；地形是從場景內容看出來的。</p>
+    <div class="cards">
+      <article class="card">
+        <h4>新怪物和戰鬥特效</h4>
+        <p>新怪物模型有 m1006、m1013、m1027 和 m854x 系列。新的戰鬥特效和機制標記名稱涵蓋 m1012 到 m1045，例如會丟家具的 m1045、元素系的 m1030。</p>
+      </article>
+      <article class="card">
+        <h4>NPC 的新服裝</h4>
+        <p>e9273–e9275 是一般 NPC 的新服裝，ENpcBase 1059058–1059129 那批居民穿的就是這些。另外還有新裝備 e8824 和新飾品 a0187。</p>
+      </article>
+      <article class="card">
+        <h4>163 列新的 NPC 資料</h4>
+        <p>總共有 163 列 ENpcBase 在 benchmark 裡有內容、在 live 版是空白的，包括上面的職業裝展示 NPC 和居民。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="icons">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Interface</p>
+      <h2>新 UI 圖示</h2>
+      <p class="lede">benchmark 有、live 版沒有的圖示，共 108 個；同一張圖的高、低解析度版本只算一次。點圖示可以放大。</p>
+    </header>
+    <div class="chips" id="ifilters" role="group" aria-label="篩選圖示"></div>
+    <p class="group-note" id="igroup-note" aria-live="polite"></p>
+    <div class="igrid" id="igrid"></div>
+    <p class="not-new">另有 104 張 126000 號段的簡中、韓文文字圖（種族、部族、守護神、職業和職能名稱）。國際服本來就沒有這兩種語言的版本，所以不是新內容，不列在這裡。</p>
+  </div>
+</section>
+
+<section class="section section--alt" id="method">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Method</p>
+      <h2>怎麼查的、哪些不算</h2>
+    </header>
+    <div class="method">
+      <div>
+        <h3>方法</h3>
+        <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。</p>
+      </div>
+      <div>
+        <h3>確認不是新內容</h3>
+        <ul>
+          <li>音樂包裡的 9 首都是 ARR 舊曲；37 個新音效檔都是短音效。</li>
+          <li>126000 號段的簡中、韓文圖示：國際服本來就沒有這兩種語言的版本。</li>
+          <li>benchmark 服裝選單裡的 War Cloud's、Grand Champion's 等裝備，live 版本來就有。</li>
+          <li>NPC 用的十字弓 w3332 和它的 NPC 動作，live 版都已經有了。</li>
+          <li>排除的雜湊誤判：<code>ui/map/f7a3/06/f7a306_d.tex</code> 打開後格式是亂的；掃描時命中的 w3205/b0160、w3301/b0263 等，其實是動作檔、時間軸檔或貼圖。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>限制</h3>
+        <ul>
+          <li>任務、道具、地名的文字幾乎都被清空了，拿不到新職業名、地名和劇情。</li>
+          <li><code>.d</code> 包裡的 ex6 路徑跟主包一樣，但內容比較舊（10/01 的版本），用途不明。</li>
+          <li>有 9 個 EXH、5 個 EXD 沒列在 root.exl 裡，大多是空的。</li>
+          <li>比對基準只有國際服 2026.11.25 版。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>渲染圖怎麼來的</h3>
+        <ul>
+          <li>從 benchmark 的模型檔重建網格，平塗著色，沒有光影反射。</li>
+          <li>顏色取自每個材質的色表，依 _id 貼圖逐個三角形取色；是未染色的底色。</li>
+          <li>裝備的種族、借用模型和頭部對齊方式，在「34 套職業裝」各套的說明裡都有寫。</li>
+          <li>職業中文名沿用國服譯名，轉成繁體。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>原始圖檔</h3>
+        <ul>
+          <li>裝備總覽：<a href="gear/sets/_sheet_1_tank_healer.png">坦克與補師</a>、<a href="gear/sets/_sheet_2_melee.png">近戰</a>、<a href="gear/sets/_sheet_3_ranged_caster.png">遠程與法系</a>、<a href="gear/sets/_sheet_4_doh_dol.png">生產與採集</a></li>
+          <li>彩色武器總覽：<a href="weapons/color/_sheet_1_tank_healer.png">坦克與補師</a>、<a href="weapons/color/_sheet_2_melee.png">近戰</a>、<a href="weapons/color/_sheet_3_ranged_caster.png">遠程與法系</a>、<a href="weapons/color/_sheet_4_doh_dol.png">生產與採集</a></li>
+          <li>新職業武器三視圖：<a href="weapons/color/_new_job_weapons_color.png">彩色</a>、<a href="weapons/_new_weapons_render.png">灰模</a></li>
+          <li>每套裝備的三視圖（含標籤）：<code>gear/sets/</code> 資料夾</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>非官方粉絲整理，與 SQUARE ENIX 無關。遊戲畫面、模型和圖示的著作權屬於 SQUARE ENIX。</p>
+    <p>內容依公開的 benchmark 程式資料推得，正式版可能不同。整理於 2026 年 12 月。</p>
+  </div>
+</footer>
+
+<dialog class="zoom-dlg" id="zoom" aria-label="放大檢視">
+  <form method="dialog"><button class="plain zoom-dlg__close" aria-label="關閉">×</button></form>
+  <img id="zoom-img" src="" alt="">
+  <p class="zoom-dlg__cap" id="zoom-cap"></p>
+</dialog>
+
+<script src="assets/data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const D = window.EVERCOLD;
+  const $ = s => document.querySelector(s);
+  const h = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+  const button = (cls, ...kids) => { const b = h('button', 'plain ' + cls, ...kids); b.type = 'button'; return b; };
+  const ROLE = { tank: ['坦克', '--tank'], healer: ['補師', '--healer'], melee: ['近戰', '--dps'], ranged: ['遠程物理', '--dps'],
+                 caster: ['法系', '--dps'], crafter: ['生產', '--crafter'], gatherer: ['採集', '--gatherer'] };
+  const SLOT = { met: '頭部', top: '身體', glv: '手部', dwn: '腿部', sho: '腳部' };
+  const TIER = { A: '確定', B: '高可信', C: '推測' };
+  const byId = Object.fromEntries(D.sets.map(s => [s.id, s]));
+  const codes = list => list.flatMap((c, i) => i ? [' ＋ ', h('code', '', c)] : [h('code', '', c)]);
+  const fact = (dt, ...dd) => [h('dt', '', dt), h('dd', '', ...dd)];
+
+  /* armory */
+  const roles = $('#roles'), jobs = $('#jobs-list'), stage = $('#stage-img');
+  for (const [role, [label, color]] of Object.entries(ROLE)) {
+    const b = button('rolebtn', label);
+    b.dataset.role = role; b.style.setProperty('--c', `var(${color})`);
+    b.addEventListener('click', () => showRole(role));
+    roles.append(b);
+  }
+  function showRole(role, id) {
+    for (const b of roles.children) b.setAttribute('aria-pressed', b.dataset.role === role);
+    jobs.replaceChildren(...D.sets.filter(s => s.role === role).map(s => {
+      const b = button('jobbtn', h('b', '', s.abbr), s.zh);
+      b.dataset.id = s.id;
+      b.addEventListener('click', () => showSet(s.id));
+      return b;
+    }));
+    showSet(id || D.sets.find(s => s.role === role).id);
+  }
+  function showSet(id) {
+    const s = byId[id];
+    for (const b of jobs.children) b.setAttribute('aria-pressed', b.dataset.id === id);
+    stage.src = `assets/gear/${id}.png`;
+    stage.alt = `${s.zh}（${id}）的正面、側面、背面`;
+    stage.classList.remove('thaw'); void stage.offsetWidth; stage.classList.add('thaw');
+    Object.assign($('#stage-zoom').dataset, { zoom: stage.getAttribute('src'), caption: `${s.abbr} ${s.zh}・${id}，正面／側面／背面` });
+    $('#info-abbr').textContent = s.abbr;
+    $('#info-name').textContent = s.zh;
+    $('#info-set').textContent = id;
+    $('#info-tier').replaceChildren(h('span', `tier tier--${s.tier}`, TIER[s.tier]), h('span', '', s.why));
+    const w = $('#info-weapon');
+    w.src = `assets/weapons/${id}.png`; w.alt = `${s.zh}的武器`;
+    Object.assign($('#info-weapon-btn').dataset, { zoom: w.getAttribute('src'), caption: `${s.abbr} ${s.zh}的武器：${s.weapons.join(' ＋ ')}` });
+    const facts = [...fact('武器', ...codes(s.weapons)),
+      ...fact('穿在', s.npc ? `${s.body}（展示 NPC ${s.npc}）` : `${s.body}（沒有展示 NPC；benchmark 玩家角色穿這套）`)];
+    const byRace = {};
+    for (const [slot, race] of Object.entries(s.borrowed)) (byRace[race] ||= []).push(SLOT[slot]);
+    for (const [race, slots] of Object.entries(byRace)) facts.push(...fact('借用模型', `${slots.join('、')}用${race}的模型`));
+    if (s.shifted.length) facts.push(...fact('頭部對齊', `${s.shifted.map(k => SLOT[k]).join('、')}是種族專屬模型，依臉部位置平移`));
+    if (s.missing.length) facts.push(...fact('沒有模型', `${s.missing.map(k => SLOT[k]).join('、')}：benchmark 裡任何種族都沒有`));
+    $('#info-facts').replaceChildren(...facts);
+  }
+
+  /* weapons */
+  $('#wgrid').append(...D.sets.map(s => {
+    const img = h('img'); img.src = `assets/weapons/${s.id}.png`; img.alt = `${s.zh}的武器`; img.loading = 'lazy';
+    const b = button('wtile', h('span', 'wtile__img', img),
+      h('span', 'wtile__meta', h('b', '', s.abbr), s.zh, h('code', '', s.weapons.join(' ＋ ')), h('span', 'wtile__go', '看這套裝備 →')));
+    b.style.setProperty('--c', `var(${ROLE[s.role][1]})`);
+    b.addEventListener('click', () => { showRole(s.role, s.id); $('#armory').scrollIntoView(); });
+    return b;
+  }));
+
+  /* icons */
+  const GROUP = { face: '臉型預覽', hair: '髮型預覽', placeholder: '只寫「8.0」的暫用圖', ui: '介面貼圖' };
+  const NOTE = { all: '依號段排序；介面貼圖放在最後。', face: '創角畫面的臉型預覽，130000 和 139000 號段。',
+                 hair: '髮型預覽，132000–137000、250000、251000 號段；137000 號段是硌獅族的髮型。',
+                 placeholder: '這 11 張都在髮型預覽的號段裡，圖上只寫著「8.0」。',
+                 ui: '新的調色介面貼圖（色相環、明度彩度方塊、滑桿），和一張新的橫向滑桿。' };
+  const filters = $('#ifilters'), count = g => D.icons.filter(i => g === 'all' || i.g === g).length;
+  for (const [g, label] of [['all', '全部'], ...Object.entries(GROUP)]) {
+    const b = button('chip', label, h('span', 'chip__n', String(count(g))));
+    b.dataset.g = g; b.addEventListener('click', () => showIcons(g));
+    filters.append(b);
+  }
+  function showIcons(g) {
+    for (const b of filters.children) b.setAttribute('aria-pressed', b.dataset.g === g);
+    $('#igroup-note').textContent = NOTE[g];
+    $('#igrid').replaceChildren(...D.icons.filter(i => g === 'all' || i.g === g).map(i => {
+      const img = h('img'); img.src = `ui_new/${i.f}`; img.alt = `${GROUP[i.g]} ${i.id}`; img.loading = 'lazy';
+      const b = button(`icon icon--${i.g} zoomable`, img, h('span', 'icon__id', i.id));
+      Object.assign(b.dataset, { zoom: `ui_new/${i.f}`, caption: `${GROUP[i.g]}・${i.id}` });
+      return b;
+    }));
+  }
+
+  /* zoom dialog */
+  const dlg = $('#zoom'), dimg = $('#zoom-img'), dcap = $('#zoom-cap');
+  document.addEventListener('click', e => {
+    const z = e.target.closest('[data-zoom]');
+    if (!z || !z.dataset.zoom) return;
+    dimg.src = z.dataset.zoom; dimg.alt = z.dataset.caption || ''; dcap.textContent = z.dataset.caption || '';
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  /* current section in the top bar */
+  const links = [...document.querySelectorAll('.bar__nav a')];
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+
+  showRole('tank', 'e0941');
+  showIcons('all');
+})();
+</script>
+</body>
+</html>
