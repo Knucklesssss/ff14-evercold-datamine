@@ -266,6 +266,7 @@ code { font-family: var(--mono); }
     <a href="#weapons">武器</a>
     <a href="#charamake">創角</a>
     <a href="#world">地圖</a>
+    <a href="#monsters">怪物</a>
     <a href="#icons">圖示</a>
     <a href="#method">方法</a>
   </nav>
@@ -421,8 +422,8 @@ code { font-family: var(--mono); }
         <div>
           <p class="label">武器 w3202 ＋ w3252</p>
           <figure class="plate">
-            <button class="plain zoomable" type="button" data-zoom="assets/weapons/mko_3view.png" data-caption="新坦克（mko）武器：w3202/b0001（右手）＋ w3252/b0001（左手），正面／側面／俯視">
-              <img src="assets/weapons/mko_3view.png" alt="新坦克的雙持武器 w3202 與 w3252：正面、側面、俯視">
+            <button class="plain zoomable" type="button" data-zoom="assets/weapons/mko_3view.webp" data-caption="新坦克（mko）武器：w3202/b0001（右手）＋ w3252/b0001（左手），正面／側面／俯視">
+              <img src="assets/weapons/mko_3view.webp" alt="新坦克的雙持武器 w3202 與 w3252：正面、側面、俯視">
             </button>
             <figcaption class="views"><span>正面</span><span>側面</span><span>俯視</span></figcaption>
           </figure>
@@ -430,8 +431,8 @@ code { font-family: var(--mono); }
         <div>
           <p class="label">裝備 e0941</p>
           <figure class="plate">
-            <button class="plain zoomable" type="button" data-zoom="assets/gear/e0941.png" data-caption="新坦克（mko）裝備 e0941，正面／側面／背面">
-              <img src="assets/gear/e0941.png" alt="新坦克的裝備 e0941：正面、側面、背面">
+            <button class="plain zoomable" type="button" data-zoom="assets/gear/e0941.webp" data-caption="新坦克（mko）裝備 e0941，正面／側面／背面">
+              <img src="assets/gear/e0941.webp" alt="新坦克的裝備 e0941：正面、側面、背面">
             </button>
             <figcaption class="views"><span>正面</span><span>側面</span><span>背面</span></figcaption>
           </figure>
@@ -450,8 +451,8 @@ code { font-family: var(--mono); }
         <div>
           <p class="label">武器 w3301</p>
           <figure class="plate">
-            <button class="plain zoomable" type="button" data-zoom="assets/weapons/2cb_3view.png" data-caption="新遠程物理（2cb）十字弓 w3301/b0001，正面／側面／俯視">
-              <img src="assets/weapons/2cb_3view.png" alt="新遠程物理職業的十字弓 w3301：正面、側面、俯視">
+            <button class="plain zoomable" type="button" data-zoom="assets/weapons/2cb_3view.webp" data-caption="新遠程物理（2cb）十字弓 w3301/b0001，正面／側面／俯視">
+              <img src="assets/weapons/2cb_3view.webp" alt="新遠程物理職業的十字弓 w3301：正面、側面、俯視">
             </button>
             <figcaption class="views"><span>正面</span><span>側面</span><span>俯視</span></figcaption>
           </figure>
@@ -459,8 +460,8 @@ code { font-family: var(--mono); }
         <div>
           <p class="label">裝備 e0942</p>
           <figure class="plate">
-            <button class="plain zoomable" type="button" data-zoom="assets/gear/e0942.png" data-caption="新遠程物理（2cb）裝備 e0942，正面／側面／背面">
-              <img src="assets/gear/e0942.png" alt="新遠程物理職業的裝備 e0942：正面、側面、背面">
+            <button class="plain zoomable" type="button" data-zoom="assets/gear/e0942.webp" data-caption="新遠程物理（2cb）裝備 e0942，正面／側面／背面">
+              <img src="assets/gear/e0942.webp" alt="新遠程物理職業的裝備 e0942：正面、側面、背面">
             </button>
             <figcaption class="views"><span>正面</span><span>側面</span><span>背面</span></figcaption>
           </figure>
@@ -477,8 +478,8 @@ code { font-family: var(--mono); }
 
     <article class="pc">
       <figure class="plate">
-        <button class="plain zoomable" type="button" data-zoom="assets/weapons/w2830_3view.png" data-caption="RPR 新鐮刀 w2830/b0001，正面／側面／俯視">
-          <img src="assets/weapons/w2830_3view.png" alt="RPR 的新鐮刀 w2830：正面、側面、俯視">
+        <button class="plain zoomable" type="button" data-zoom="assets/weapons/w2830_3view.webp" data-caption="RPR 新鐮刀 w2830/b0001，正面／側面／俯視">
+          <img src="assets/weapons/w2830_3view.webp" alt="RPR 的新鐮刀 w2830：正面、側面、俯視">
         </button>
         <figcaption class="views"><span>正面</span><span>側面</span><span>俯視</span></figcaption>
       </figure>
@@ -529,12 +530,12 @@ code { font-family: var(--mono); }
       <ul>
         <li><strong>種族：</strong>每套都穿在 benchmark 展示 NPC 的種族上。大部分套裝只附了那個種族的模型，所以沒辦法統一用同一個體型。</li>
         <li><strong>借用模型：</strong>缺的部位會借用父種族的模型。遊戲會再做體型變形，這裡沒有做，所以那些部位是父種族的體型。</li>
-        <li><strong>頭部對齊：</strong>種族專屬的頭部模型只依臉部位置平移，沒有縮放，大小可能略有偏差。</li>
+        <li><strong>頭部對齊：</strong>頭部裝備、臉和頭髮如果跟身體是不同種族的模型，會依臉的位置和大小對齊。遊戲的骨架變形這裡沒有做，帽子貼合的程度可能略有偏差。</li>
         <li><strong>MNK 的手部：</strong>benchmark 裡任何種族都沒有 e0921 的手部模型，所以是空手。</li>
         <li><strong>MIN：</strong>只有拉拉菲爾族那套是完整的，所以畫成拉拉菲爾族。</li>
-        <li><strong>RPR：</strong>e0938 沒有展示 NPC，畫在人族中原之民男性身上。</li>
-        <li><strong>頭髮和姿勢：</strong>頭部只有臉、沒有頭髮，所以看起來是光頭；姿勢是模型預設的 T 字形。</li>
-        <li><strong>顏色：</strong>取自材質色表的未染色底色，每個三角形只取 4 個點，有些地方會是色塊，也沒有金屬反光。</li>
+        <li><strong>RPR：</strong>e0938 沒有展示 NPC，畫在人族中原之民男性身上，臉和髮型用預設值。</li>
+        <li><strong>臉、頭髮和姿勢：</strong>臉型、髮型、膚色、髮色和瞳色照展示 NPC 的捏臉資料；姿勢是模型預設的 A 字形。</li>
+        <li><strong>顏色和光影：</strong>取自材質色表的未染色底色，依 _id 貼圖逐像素取色，加上法線貼圖、遮罩貼圖和金屬反光。燈光是固定的攝影棚燈，跟遊戲場景裡的光線不同。</li>
       </ul>
     </details>
   </div>
@@ -620,7 +621,7 @@ code { font-family: var(--mono); }
     <div class="cards">
       <article class="card">
         <h4>新怪物和戰鬥特效</h4>
-        <p>新怪物模型有 m1006、m1013、m1027 和 m854x 系列。新的戰鬥特效和機制標記名稱涵蓋 m1012 到 m1045，例如會丟家具的 m1045、元素系的 m1030。</p>
+        <p>新怪物模型共 17 個（下一節有渲染圖），包括 m1006、m1013、m1027 和 m854x 系列。新的戰鬥特效和機制標記名稱涵蓋 m1012 到 m1045，例如會丟家具的 m1045、元素系的 m1030。</p>
       </article>
       <article class="card">
         <h4>NPC 的新服裝</h4>
@@ -634,7 +635,18 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section" id="icons">
+<section class="section" id="monsters">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Bestiary</p>
+      <h2>17 個新怪物模型</h2>
+      <p class="lede">benchmark 有、live 版沒有的怪物模型。名稱文字被清空了，只有模型編號；每格的說明是從外形看的。每格各自縮放，大小不能互相比較。點一格可以放大。</p>
+    </header>
+    <div class="wgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<section class="section section--alt" id="icons">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Interface</p>
@@ -648,7 +660,7 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section section--alt" id="method">
+<section class="section" id="method">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Method</p>
@@ -681,14 +693,16 @@ code { font-family: var(--mono); }
       <div>
         <h3>渲染圖怎麼來的</h3>
         <ul>
-          <li>從 benchmark 的模型檔重建網格，平塗著色，沒有光影反射。</li>
-          <li>顏色取自每個材質的色表，依 _id 貼圖逐個三角形取色；是未染色的底色。</li>
+          <li>自己寫的軟體渲染器：讀 benchmark 的模型、材質和貼圖，套上法線貼圖和遮罩貼圖，用 PBR（GGX）光照打三盞攝影棚燈，主光有陰影。</li>
+          <li>顏色取自每個材質的色表，依 _id 貼圖逐像素取色，是未染色的底色；怪物另外乘上自己的底色貼圖。</li>
+          <li>臉型、髮型、膚色、髮色和瞳色照展示 NPC 的捏臉資料（ENpcBase 和 human.cmp）。e0938 沒有展示 NPC，用預設的臉和髮型。</li>
+          <li>不是遊戲畫面截圖：模型維持原本的 A 字姿勢，沒有骨架變形、布料物理和遊戲的後製效果。</li>
           <li>裝備的種族、借用模型和頭部對齊方式，在「34 套職業裝」各套的說明裡都有寫。</li>
           <li>職業中文名沿用國服譯名，轉成繁體。</li>
         </ul>
       </div>
       <div>
-        <h3>原始圖檔</h3>
+        <h3>舊版平塗圖（對照用）</h3>
         <ul>
           <li>裝備總覽：<a href="gear/sets/_sheet_1_tank_healer.png">坦克與補師</a>、<a href="gear/sets/_sheet_2_melee.png">近戰</a>、<a href="gear/sets/_sheet_3_ranged_caster.png">遠程與法系</a>、<a href="gear/sets/_sheet_4_doh_dol.png">生產與採集</a></li>
           <li>彩色武器總覽：<a href="weapons/color/_sheet_1_tank_healer.png">坦克與補師</a>、<a href="weapons/color/_sheet_2_melee.png">近戰</a>、<a href="weapons/color/_sheet_3_ranged_caster.png">遠程與法系</a>、<a href="weapons/color/_sheet_4_doh_dol.png">生產與採集</a></li>
@@ -751,7 +765,7 @@ code { font-family: var(--mono); }
   function showSet(id) {
     const s = byId[id];
     for (const b of jobs.children) b.setAttribute('aria-pressed', b.dataset.id === id);
-    stage.src = `assets/gear/${id}.png`;
+    stage.src = `assets/gear/${id}.webp`;
     stage.alt = `${s.zh}（${id}）的正面、側面、背面`;
     stage.classList.remove('thaw'); void stage.offsetWidth; stage.classList.add('thaw');
     Object.assign($('#stage-zoom').dataset, { zoom: stage.getAttribute('src'), caption: `${s.abbr} ${s.zh}・${id}，正面／側面／背面` });
@@ -760,25 +774,35 @@ code { font-family: var(--mono); }
     $('#info-set').textContent = id;
     $('#info-tier').replaceChildren(h('span', `tier tier--${s.tier}`, TIER[s.tier]), h('span', '', s.why));
     const w = $('#info-weapon');
-    w.src = `assets/weapons/${id}.png`; w.alt = `${s.zh}的武器`;
+    w.src = `assets/weapons/${id}.webp`; w.alt = `${s.zh}的武器`;
     Object.assign($('#info-weapon-btn').dataset, { zoom: w.getAttribute('src'), caption: `${s.abbr} ${s.zh}的武器：${s.weapons.join(' ＋ ')}` });
     const facts = [...fact('武器', ...codes(s.weapons)),
       ...fact('穿在', s.npc ? `${s.body}（展示 NPC ${s.npc}）` : `${s.body}（沒有展示 NPC；benchmark 玩家角色穿這套）`)];
     const byRace = {};
     for (const [slot, race] of Object.entries(s.borrowed)) (byRace[race] ||= []).push(SLOT[slot]);
     for (const [race, slots] of Object.entries(byRace)) facts.push(...fact('借用模型', `${slots.join('、')}用${race}的模型`));
-    if (s.shifted.length) facts.push(...fact('頭部對齊', `${s.shifted.map(k => SLOT[k]).join('、')}是種族專屬模型，依臉部位置平移`));
-    if (s.missing.length) facts.push(...fact('沒有模型', `${s.missing.map(k => SLOT[k]).join('、')}：benchmark 裡任何種族都沒有`));
+    if (s.fitted.length) facts.push(...fact('頭部對齊', `${s.fitted.join('、')}跟身體是不同種族的模型，依臉的位置和大小對齊（沒有骨架變形）`));
+    if (s.missing.length) facts.push(...fact('沒有模型', `${s.missing.map(k => SLOT[k]).join('、')}：benchmark 裡任何種族都沒有，畫面上是素體`));
     $('#info-facts').replaceChildren(...facts);
   }
 
   /* weapons */
   $('#wgrid').append(...D.sets.map(s => {
-    const img = h('img'); img.src = `assets/weapons/${s.id}.png`; img.alt = `${s.zh}的武器`; img.loading = 'lazy';
+    const img = h('img'); img.src = `assets/weapons/${s.id}.webp`; img.alt = `${s.zh}的武器`; img.loading = 'lazy';
     const b = button('wtile', h('span', 'wtile__img', img),
       h('span', 'wtile__meta', h('b', '', s.abbr), s.zh, h('code', '', s.weapons.join(' ＋ ')), h('span', 'wtile__go', '看這套裝備 →')));
     b.style.setProperty('--c', `var(${ROLE[s.role][1]})`);
     b.addEventListener('click', () => { showRole(s.role, s.id); $('#armory').scrollIntoView(); });
+    return b;
+  }));
+
+  /* monsters */
+  $('#mgrid').append(...D.monsters.map(m => {
+    const src = `assets/monsters/${m.id}${m.b}.webp`, cap = `${m.id}/${m.b}：${m.note}`;
+    const img = h('img'); img.src = src; img.alt = `怪物模型 ${cap}`; img.loading = 'lazy';
+    const b = button('wtile zoomable', h('span', 'wtile__img', img),
+      h('span', 'wtile__meta', h('b', '', m.id), m.note, h('code', '', `${m.id}/${m.b}`)));
+    Object.assign(b.dataset, { zoom: src, caption: cap });
     return b;
   }));
 

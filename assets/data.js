@@ -14,8 +14,8 @@ window.EVERCOLD = {
    "npc": 1059017,
    "body": "人族中原之民・男",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0922",
@@ -35,10 +35,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・男",
     "sho": "人族中原之民・男"
    },
-   "shifted": [
-    "met"
-   ],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0930",
@@ -58,10 +59,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・男"
    },
-   "shifted": [
-    "met"
-   ],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0935",
@@ -82,8 +84,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0941",
@@ -99,8 +103,8 @@ window.EVERCOLD = {
    "npc": 1059021,
    "body": "魯加族・男",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0925",
@@ -121,8 +125,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0928",
@@ -143,8 +149,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・男",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0932",
@@ -165,8 +173,10 @@ window.EVERCOLD = {
     "dwn": "拉拉菲爾族・男",
     "sho": "拉拉菲爾族・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0937",
@@ -187,8 +197,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・女"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0921",
@@ -208,11 +220,12 @@ window.EVERCOLD = {
     "dwn": "魯加族・男",
     "sho": "魯加族・男"
    },
-   "shifted": [
-    "met"
-   ],
    "missing": [
     "glv"
+   ],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
    ]
   },
   {
@@ -233,10 +246,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・男",
     "sho": "人族中原之民・男"
    },
-   "shifted": [
-    "met"
-   ],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0929",
@@ -257,10 +271,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・男",
     "sho": "人族中原之民・男"
    },
-   "shifted": [
-    "met"
-   ],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0933",
@@ -278,8 +293,8 @@ window.EVERCOLD = {
    "borrowed": {
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0938",
@@ -294,8 +309,8 @@ window.EVERCOLD = {
    "npc": null,
    "body": "人族中原之民・男",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0939",
@@ -317,8 +332,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0924",
@@ -340,8 +358,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・男",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0931",
@@ -356,8 +376,8 @@ window.EVERCOLD = {
    "npc": 1059029,
    "body": "拉拉菲爾族・男",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0936",
@@ -373,8 +393,8 @@ window.EVERCOLD = {
    "npc": 1059030,
    "body": "人族中原之民・女",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0942",
@@ -395,8 +415,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0926",
@@ -416,8 +438,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・男",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備"
+   ]
   },
   {
    "id": "e0927",
@@ -438,8 +462,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・女"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0934",
@@ -455,8 +482,8 @@ window.EVERCOLD = {
    "npc": 1059034,
    "body": "人族中原之民・男",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0940",
@@ -477,10 +504,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・男"
    },
-   "shifted": [
-    "met"
-   ],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0943",
@@ -495,8 +523,8 @@ window.EVERCOLD = {
    "npc": 1059041,
    "body": "魯加族・男",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0944",
@@ -517,8 +545,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0945",
@@ -539,8 +569,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・女"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0946",
@@ -561,8 +594,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0947",
@@ -579,8 +615,8 @@ window.EVERCOLD = {
    "borrowed": {
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0948",
@@ -595,8 +631,8 @@ window.EVERCOLD = {
    "npc": 1059045,
    "body": "拉拉菲爾族・男",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0949",
@@ -616,10 +652,11 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・女",
     "sho": "人族中原之民・女"
    },
-   "shifted": [
-    "met"
-   ],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備",
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0950",
@@ -640,8 +677,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・男",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "臉和頭髮"
+   ]
   },
   {
    "id": "e0951",
@@ -661,8 +700,10 @@ window.EVERCOLD = {
     "dwn": "拉拉菲爾族・男",
     "sho": "拉拉菲爾族・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備"
+   ]
   },
   {
    "id": "e0952",
@@ -677,8 +718,8 @@ window.EVERCOLD = {
    "npc": 1059052,
    "body": "人族中原之民・男",
    "borrowed": {},
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": []
   },
   {
    "id": "e0953",
@@ -698,8 +739,10 @@ window.EVERCOLD = {
     "dwn": "人族中原之民・男",
     "sho": "人族中原之民・男"
    },
-   "shifted": [],
-   "missing": []
+   "missing": [],
+   "fitted": [
+    "頭部裝備"
+   ]
   }
  ],
  "icons": [
@@ -1244,5 +1287,92 @@ window.EVERCOLD = {
    "g": "ui"
   }
  ],
- "pieces": 44
+ "pieces": 44,
+ "monsters": [
+  {
+   "id": "m0062",
+   "b": "b0002",
+   "note": "身上有熔岩裂紋的蜥蜴，尾巴末端著火"
+  },
+  {
+   "id": "m0177",
+   "b": "b0010",
+   "note": "長著四根大角的四足巨獸"
+  },
+  {
+   "id": "m0296",
+   "b": "b0008",
+   "note": "淡藍色、鰭很長的飛魚狀生物"
+  },
+  {
+   "id": "m0416",
+   "b": "b0005",
+   "note": "熔岩岩石構成的巨人"
+  },
+  {
+   "id": "m0417",
+   "b": "b0003",
+   "note": "紫色花瓣和觸手構成的妖精"
+  },
+  {
+   "id": "m0420",
+   "b": "b0009",
+   "note": "背上長滿尖刺的蜈蚣狀生物"
+  },
+  {
+   "id": "m0603",
+   "b": "b0002",
+   "note": "背部膨起、帶熔岩紋路的爬蟲"
+  },
+  {
+   "id": "m0989",
+   "b": "b0002",
+   "note": "石柄的冰刃"
+  },
+  {
+   "id": "m0989",
+   "b": "b0003",
+   "note": "另一把石柄冰刃"
+  },
+  {
+   "id": "m0989",
+   "b": "b0004",
+   "note": "冰晶碎片"
+  },
+  {
+   "id": "m1006",
+   "b": "b0001",
+   "note": "冰雪巨人，頭上有一圈光環"
+  },
+  {
+   "id": "m1013",
+   "b": "b0001",
+   "note": "頭上掛著發光誘餌的鮟鱇人形怪"
+  },
+  {
+   "id": "m1027",
+   "b": "b0001",
+   "note": "有螺旋槳的小型飛行機械"
+  },
+  {
+   "id": "m8540",
+   "b": "b0001",
+   "note": "頂著兩顆毛球的黃色小動物"
+  },
+  {
+   "id": "m8542",
+   "b": "b0001",
+   "note": "粉紅色的鸚鵡"
+  },
+  {
+   "id": "m8544",
+   "b": "b0001",
+   "note": "灰色長毛的狗"
+  },
+  {
+   "id": "m8545",
+   "b": "b0001",
+   "note": "駝鹿"
+  }
+ ]
 };
