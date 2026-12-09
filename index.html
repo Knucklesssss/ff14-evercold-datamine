@@ -334,8 +334,8 @@ code { font-family: var(--mono); }
         </article>
         <article class="card">
           <h4>等級上限 110</h4>
-          <p>四個來源互相印證：Lobby 第 680 列的選項寫「110级特职专用装备」（簡中原文，各語言都改成 110；live 版是 100 級）；RecipeLevelTable 第 800–910 列，職業等級一路到 110；GatheringItemLevelConvertTable 第 771–830 列對應 101–110；新增的 ActionScaling 表，等級分段也到 110。</p>
-          <ul class="tags"><li>Lobby #680</li><li>RecipeLevelTable #800–910</li><li>GatheringItemLevelConvertTable #771–830</li><li>ActionScaling</li></ul>
+          <p>四個來源互相印證：Lobby 第 680 列的選項寫「110级特职专用装备」（簡中原文，各語言都改成 110；live 版是 100 級）；RecipeLevelTable 第 800–910 列，職業等級一路到 110；GatheringItemLevelConvertTable 第 771–830 列對應 101–110；新增的 ActionScaling 表，等級分段也到 110。其他表也補上了 Lv101–110：軍票籌備的獎勵、雇員探險的獎勵範圍、採集經驗（10 級都是 39965，跟 Lv100 一樣，像暫定值）都有這 10 級；製作筆記和採集筆記開了「101–105」「106–110」兩頁；新道具 #52762 能把雇員等級上限開到 100，live 版的同類道具只到 90。</p>
+          <ul class="tags"><li>Lobby #680</li><li>RecipeLevelTable #800–910</li><li>GatheringItemLevelConvertTable #771–830</li><li>ActionScaling</li><li>GCSupplyDutyReward</li><li>NotebookDivision #20–21</li><li>ItemRetainerLevelUp #5</li></ul>
         </article>
         <article class="card">
           <h4>坦克減傷的冷卻時間縮短</h4>
@@ -345,8 +345,8 @@ code { font-family: var(--mono); }
         </article>
         <article class="card">
           <h4>20 個現有職業都有新的技能動作</h4>
-          <p>動作表（ActionTimeline）裡有 30 個 live 版沒有的職業技能動作，大多也附了動作檔。除了召喚師，每個現有戰鬥職業都有 1–4 個，編號大多比 live 版該職業最大的編號還大，例如龍騎士 <code>ws_s34</code>–<code>ws_s36</code>、赤魔法師 <code>ws_s19</code>–<code>ws_s21</code>。兩個新職業也有自己的技能動作。</p>
-          <ul class="tags"><li>ActionTimeline</li><li>chara/action/*.tmb</li></ul>
+          <p>動作表（ActionTimeline）裡有 30 個 live 版沒有的職業技能動作，大多也附了動作檔。除了召喚師，每個現有戰鬥職業都有 1–4 個，編號大多比 live 版該職業最大的編號還大，例如龍騎士 <code>ws_s34</code>–<code>ws_s36</code>、赤魔法師 <code>ws_s19</code>–<code>ws_s21</code>。兩個新職業也有自己的技能動作。再逐一比對身體動畫：21 個是全新的，7 個沿用現有技能的動畫、只換了特效。</p>
+          <ul class="tags"><li>ActionTimeline</li><li>chara/action/*.tmb</li><li>動畫檔 .pap</li></ul>
           <a class="more" href="#skills">看各職業的新動作 →</a>
         </article>
         <article class="card">
@@ -400,6 +400,36 @@ code { font-family: var(--mono); }
           <p>修理材料表（ItemRepairResource）在 live 版是 1–8 級暗物質，每級各用一種；benchmark 全部改成同一個新道具（#52738，live 版是空白列），7、8 級要 2 個，其他 1 個。修理價格表（ItemRepairPrice）的 101 列數字全部變小，例如 10 → 5、120 → 60，另外新增 10 列。隨機任務的職能獎勵表也有 2 列改了：獎勵從惰性炸裂狀晶簇 ×1、惰性多棱晶簇 ×2 換成兩個 live 版沒有的新道具，數量不變；領取條件的等級代號從 6（Lv90 以上）變成 7，照順序應該是 Lv100 以上。</p>
           <ul class="tags"><li>ItemRepairResource</li><li>ItemRepairPrice</li><li>ContentRouletteRoleBonus</li></ul>
         </article>
+        <article class="card">
+          <h4>裝等表延伸到 925</h4>
+          <p>軍票的稀有品籌備（交裝備換軍票）獎勵表照裝等排列：live 版排到裝等 795，benchmark 排到 925，多了 130 列，軍票數照同一個規律往上加。同步到 Lv100 時的裝等上限也從 690 改成 790。表格範圍不等於 8.0 的實際裝等，只能說已經替更高的裝等預留了數值。</p>
+          <ul class="tags"><li>GCSupplyDutyReward #796–925</li><li>ParamGrow #100</li></ul>
+        </article>
+        <article class="card">
+          <h4>怪物狩獵分在 6 張新地圖</h4>
+          <p>狩獵目標表新增 115 列、另外填了 4 個空列，平均分在 6 張新地圖（Map #1170–1175）：每張 17–18 隻有地名的目標，另有 2 隻沒有地名。狩獵委託表也多了 162 筆。這 6 張地圖在兩個版本裡都是空的。近幾個資料片都是 6 張野外地圖，這裡剛好也是 6 張（推測）。新增的 4 列狩獵獎勵直接複製現有的數值，是佔位值。</p>
+          <ul class="tags"><li>MobHuntTarget</li><li>MobHuntOrder</li><li>Map #1170–1175</li></ul>
+        </article>
+        <article class="card">
+          <h4>更高等級的食物</h4>
+          <p>食物效果表多了 54 列，全是 live 版沒有的數值。最高的一列 HQ 耐力上限是 406，live 版最好的同類食物是 297。</p>
+          <ul class="tags"><li>ItemFood #714–767</li></ul>
+        </article>
+        <article class="card">
+          <h4>Duty Support 多 12 位隊友、8 個副本</h4>
+          <p>NPC 隊友陪打副本的系統：隊友表多了 12 位（#123–134），副本表多了 8 個，副本和隊友的對應多了 80 筆。名稱都被清空了。</p>
+          <ul class="tags"><li>DawnQuestMember #123–134</li><li>DawnContent +8</li><li>DawnContentParticipable +80</li></ul>
+        </article>
+        <article class="card">
+          <h4>神典石每週上限 900 → 450</h4>
+          <p>有每週上限的那種神典石（道具 #49，live 版英文名是 Allagan Tomestone of Mnemonics），每週上限從 900 改成 450。</p>
+          <ul class="tags"><li>Tomestones #3</li><li>WeeklyLimit</li></ul>
+        </article>
+        <article class="card">
+          <h4>釣魚資料表大改</h4>
+          <p>釣餌參數表（FishingBaitParameter）從 1 欄變成 23 欄，原本的釣餌換到別的欄位；新增一張釣場對釣餌的表（FishingSpotBaitList）；魚類相關的 FishParameterReverse、SpearfishingItemReverse、FishingNoteInfo 也各多了 53–232 列。內容大多看不懂，只能說釣魚資料的結構改了。</p>
+          <ul class="tags"><li>FishingBaitParameter</li><li>FishingSpotBaitList</li><li>FishingNoteInfo</li></ul>
+        </article>
       </div>
     </div>
 
@@ -408,7 +438,7 @@ code { font-family: var(--mono); }
       <div class="cards">
         <article class="card card--B">
           <h4>8.0 新增兩個戰鬥職業</h4>
-          <p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。兩者都有自己的技能動作，資料夾叫 <code>mko_bastion</code> 和 <code>2cb_zephyr</code>；十字弓職業還有一個三級極限技，規格跟現有遠程物理的三級極限技一樣。資料裡沒有正式的職業名稱；ClassJob 第 44、45 列雖然是空白預留列，但 live 版本來就有，不能當成證據。</p>
+          <p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。兩者都有自己的技能動作，資料夾叫 <code>mko_bastion</code> 和 <code>2cb_zephyr</code>；十字弓職業還有一個三級極限技，規格跟現有遠程物理的三級極限技一樣。資料裡沒有正式的職業名稱。ClassJob 第 44、45 列在 live 版本來就是空白預留列，但 benchmark 的市場板多了兩個武器分類，分別指向這兩列：指向第 44 列的排在絕槍戰士武器後面（坦克組最後），指向第 45 列的排在舞者武器後面（遠程物理組最後），剛好一個坦克、一個遠程物理。</p>
           <a class="more" href="#jobs">看新職業 →</a>
         </article>
         <article class="card card--B">
@@ -444,7 +474,7 @@ code { font-family: var(--mono); }
         </article>
         <article class="card card--C">
           <h4>空白預留列</h4>
-          <p>坐騎 +10、情感動作 +10、稱號 +31、寵物 +24、眼鏡 +120、副本設定 +270、地名 +189、任務 +307、以太之光 +40。可能只是預先配置的空間，不能當成實際新增的數量。</p>
+          <p>坐騎 +10、情感動作 +10、稱號 +31、寵物 +24、眼鏡 +120、副本設定 +270、地名 +189、任務 +307、以太之光 +40。可能只是預先配置的空間，不能當成實際新增的數量。其中眼鏡和情感動作有一點內容：眼鏡款式表多了 10 款，每款連到 12 列眼鏡，剛好是這 120 列；新情感動作有 5 個已經有持續狀態的設定（EmoteMode），是像坐下那樣會維持姿勢的那種。</p>
         </article>
         <article class="card card--C">
           <h4>FF8 相關？</h4>
@@ -497,6 +527,8 @@ code { font-family: var(--mono); }
         <dl class="facts">
           <dt>武器</dt><dd><code>w3202/b0001</code>（右手）＋ <code>w3252/b0001</code>（左手）。兩把網格幾乎一樣（頂點 1635 對 1632），外框約 0.47×1.61×0.23 m；w3252 沒有自己的材質，用的是 w3202 的。</dd>
           <dt>動作</dt><dd>ResidentMotionType 第 13 列（坦克組）多了 <code>bt_mko_mko</code>。<code>mko_mko</code> 跟戰輪 <code>chk_chk</code> 是同一種雙持命名；<code>mko</code> 在 live 版完全找不到。</dd>
+          <dt>特效</dt><dd>特效代號是 <code>bpb</code>，技能動作的特效放在 benchmark 專用的 <code>vfx/benchmark80</code> 資料夾。特效表另外列了兩個 <code>bpb_barrierbreak</code>（字面是「屏障破裂」，檔案沒放進來），和一個持續狀態用的 <code>bpb_mgc_stlp01</code>，看起來會有屏障類的技能和持續型的狀態（推測）。</dd>
+          <dt>市場板</dt><dd>benchmark 的市場板多了武器分類 #93，指向 ClassJob 第 44 列，排在絕槍戰士武器後面，也就是坦克組的最後。</dd>
           <dt>技能</dt><dd>benchmark 動畫用的技能裡有 6 個是它的：3 個戰技 <code>ws/bt_mko_mko/ws_s01</code>–<code>ws_s03</code>、1 個詠唱 1.5 秒的直線範圍招式 <code>magic/mko_bastion/mgc001</code>（射程 25 米、25 米直線範圍；動作放在 magic 資料夾，但技能類別是戰技），和 2 個能力技 <code>ability/mko_bastion/abl001</code>、<code>abl007</code>。現有職業的技能動作資料夾都叫「武器代號_職業名」，例如 <code>swd_knight</code>、<code>2km_reaper</code>，所以 <code>bastion</code> 應該是它的內部名稱，不一定是正式名稱。</dd>
           <dt>裝備</dt><dd><code>e0941</code>，展示 NPC 1059021。</dd>
           <dt>過場</dt><dd>benchmark 過場裡放 mko 技能的時候，鏡頭拍到的角色手臂上就是上面這兩把武器，見<a href="#clip-mko">過場片段</a>。</dd>
@@ -528,7 +560,8 @@ code { font-family: var(--mono); }
         <dl class="facts">
           <dt>武器</dt><dd><code>w3301/b0001</code>：弓臂、弦、弩身上的弩箭，兩側各掛 4 支備用弩箭，約 0.29×0.97×0.74 m。</dd>
           <dt>動作</dt><dd>ResidentMotionType 第 15 列（遠程物理組）多了 <code>bt_2cb_emp</code>。<code>2</code> 代表雙手武器，跟弓 <code>2bw</code>、槍 <code>2gn</code> 同一套命名。</dd>
-          <dt>特效</dt><dd>極限技 <code>2cb_lbk_lp_c0v</code>，另有 <code>ab_2cb017_lp0v</code>、<code>vfx/benchmark80/magic/mgc_2cb_001</code>。</dd>
+          <dt>特效</dt><dd>極限技 <code>2cb_lbk_lp_c0v</code>，另有 <code>ab_2cb017_lp0v</code>、<code>vfx/benchmark80/magic/mgc_2cb_001</code>。能力技 abl007 的特效則放在正式版的職業特效資料夾 <code>vfx/rcb/</code>（釤鐮客的是 <code>vfx/rrp/</code>），所以它正式的特效代號應該是 <code>rcb</code>。</dd>
+          <dt>市場板</dt><dd>benchmark 的市場板多了武器分類 #94，指向 ClassJob 第 45 列，排在舞者武器後面，也就是遠程物理組的最後。</dd>
           <dt>技能</dt><dd>benchmark 動畫用的技能裡有 3 個是它的：能力技 <code>ability/2cb_zephyr/abl007</code>、詠唱 3 秒的單體戰技 <code>magic/2cb_zephyr/mgc001</code>，和三級極限技 <code>limitbreak/lbk_zephyr_lv3</code>。這招詠唱 4.5 秒、射程 30 米、30 米直線範圍，跟射手天箭、衛星光束等現有遠程物理的三級極限技完全一樣。內部名稱看起來是 <code>zephyr</code>。</dd>
           <dt>裝備</dt><dd><code>e0942</code>，展示 NPC 1059031。</dd>
           <dt>過場</dt><dd>benchmark 過場裡放 2cb 技能的，應該是一個戴護目鏡、拿十字弓的貓魅族角色，但她施法時沒入鏡，手上的十字弓也不是 <code>w3301</code>，見<a href="#clip-2cb">過場片段</a>。</dd>
@@ -586,31 +619,36 @@ code { font-family: var(--mono); }
         <table class="maps maps--wide maps--verdict">
           <thead><tr><th scope="col">職業</th><th scope="col">新動作</th><th scope="col">benchmark 裡的技能參數</th><th scope="col">跟 live 版的技能比</th><th scope="col">推敲結果</th></tr></thead>
           <tbody>
-            <tr><td>騎士</td><td><code>abl036</code><br><span class="dim">live 到 abl033</span></td><td>能力技，以自己為中心 30 米</td><td>和聖光幕簾完全一樣</td><td>新的團隊防禦技能，或聖光幕簾換新動作 <span class="tier tier--C">推測</span></td></tr>
+            <tr><td>騎士</td><td><code>abl036</code><br><span class="dim">live 到 abl033</span></td><td>能力技，以自己為中心 30 米</td><td>和聖光幕簾完全一樣；沒有動作檔（.tmb），但有全新的身體動畫</td><td>新的團隊防禦技能，或聖光幕簾換新動作 <span class="tier tier--C">推測</span></td></tr>
             <tr><td>戰士</td><td><code>ws_s23</code><br><span class="dim">live 到 ws_s19</span></td><td>單體戰技，武器射程</td><td>和重劈這類一般單體戰技一樣，參數太常見，對不到特定一招</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>暗黑騎士</td><td><code>ws_s24</code><br><span class="dim">live 到 ws_s22</span></td><td>單體戰技，武器射程</td><td>和重斬這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>絕槍戰士</td><td><code>ws_s27</code><br><span class="dim">live 到 ws_s24</span></td><td>單體戰技，武器射程</td><td>和利刃斬這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>白魔法師</td><td><code>mgc020</code><br><span class="dim">live 到 mgc022，但缺 020</span></td><td>瞬發單體魔法，射程 25 米</td><td>和天輝（瞬發的持續傷害魔法）一樣</td><td>新的瞬發單體魔法 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>學者</td><td><code>mgc049</code><br><span class="dim">live 到 mgc054，但缺 049</span></td><td>詠唱 1.5 秒的單體魔法，射程 30 米</td><td>和醫術一樣；動作檔用的是鼓舞激勵之策的音效</td><td>新的單體治療或護盾魔法 <span class="tier tier--C">推測</span></td></tr>
-            <tr><td>占星術士</td><td><code>mgc034</code><br><span class="dim">live 到 mgc032</span></td><td>瞬發魔法，以自己為中心 20 米</td><td>和大宇宙一樣</td><td>新的範圍魔法，看不出是攻擊還是治療 <span class="tier tier--B">高可信</span></td></tr>
+            <tr><td>學者</td><td><code>mgc049</code><br><span class="dim">live 到 mgc054，但缺 049</span></td><td>詠唱 1.5 秒的單體魔法，射程 30 米</td><td>和醫術一樣；身體動畫和音效都跟鼓舞激勵之策相同（live 版只有這招用這個動畫），特效是新的</td><td>鼓舞激勵之策的變化版，或新的單體治療、護盾魔法 <span class="tier tier--C">推測</span></td></tr>
+            <tr><td>占星術士</td><td><code>mgc034</code><br><span class="dim">live 到 mgc032</span></td><td>瞬發魔法，以自己為中心 20 米</td><td>和大宇宙一樣；身體動畫是占星現有的施法動畫，法術共用施法動畫很常見</td><td>新的範圍魔法，看不出是攻擊還是治療 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>賢者</td><td><code>mgc031</code>、<code>mgc032</code><br><span class="dim">live 到 mgc038，但缺這兩個</span></td><td>mgc031：瞬發，25 米內目標周圍 5 米；mgc032：瞬發單體，射程 25 米</td><td>mgc031 和箭毒一樣；mgc032 和均衡注藥III（瞬發的持續傷害魔法）一樣</td><td>新的範圍攻擊魔法、新的瞬發單體魔法 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>武僧</td><td><code>ws_s39</code><br><span class="dim">live 到 ws_s35</span></td><td>單體戰技，武器射程</td><td>和連擊這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>龍騎士</td><td><code>abl035</code><br><span class="dim">live 到 abl032</span><br><code>ws_s34</code>–<code>ws_s36</code><br><span class="dim">live 到 ws_s25</span></td><td>abl035：戰技，以自己為中心 10 米；ws_s34–36：三招戰技，15 米直線</td><td>龍騎士現在沒有以自己為中心的範圍技能。現在的範圍連擊（死天槍、音速刺、山境酷刑）是 10 米直線；ws_s35 的動作檔用了範圍連擊第 3 招山境酷刑的音效。live 版已經先放了 abl035、ws_s34、ws_s36 的音效檔，但沒有動作用到</td><td>abl035 是新技能 <span class="tier tier--B">高可信</span><br>ws_s34–36 像是範圍連擊的新版本 <span class="tier tier--C">推測</span></td></tr>
+            <tr><td>龍騎士</td><td><code>abl035</code><br><span class="dim">live 到 abl032</span><br><code>ws_s34</code>–<code>ws_s36</code><br><span class="dim">live 到 ws_s25</span></td><td>abl035：戰技，以自己為中心 10 米；ws_s34–36：三招戰技，15 米直線</td><td>龍騎士現在沒有以自己為中心的範圍技能。現在的範圍連擊（死天槍、音速刺、山境酷刑）是 10 米直線；ws_s34、ws_s36 的身體動畫分別和龍眼蒼穹、雲蒸龍變完全相同，特效也是從這兩招的特效改的；ws_s35 是新動畫，動作檔直接用了範圍連擊第 3 招山境酷刑的一個特效檔和音效。live 版已經先放了 abl035、ws_s34、ws_s36 的音效檔，但沒有動作用到</td><td>abl035 是新技能 <span class="tier tier--B">高可信</span><br>ws_s34–36 像是範圍連擊的新版本 <span class="tier tier--C">推測</span></td></tr>
             <tr><td>忍者</td><td><code>abl045</code><br><span class="dim">live 到 abl043</span></td><td>能力技，25 米內目標周圍 5 米，雷屬性魔法傷害</td><td>現有的範圍忍術只有火屬性（火遁之術、劫火滅卻之術），雷遁之術是單體</td><td>新的雷屬性範圍技能 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>武士</td><td><code>ws_s30</code><br><span class="dim">live 到 ws_s18</span></td><td>單體戰技，武器射程</td><td>和刃風這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>釤鐮客</td><td><code>abl025</code><br><span class="dim">live 到 abl019</span><br><code>ws_s32</code>、<code>ws_s34</code><br><span class="dim">live 到 ws_s27</span></td><td>abl025：能力技，25 米內目標周圍 5 米；ws_s32：戰技，目標周圍 5 米；ws_s34：戰技，25 米內目標周圍 5 米，魔法傷害</td><td>abl025 和暴食、祭牲一樣；ws_s32、ws_s34 現有技能沒有一樣的</td><td>三招新技能 <span class="tier tier--B">高可信</span></td></tr>
+            <tr><td>釤鐮客</td><td><code>abl025</code><br><span class="dim">live 到 abl019</span><br><code>ws_s32</code>、<code>ws_s34</code><br><span class="dim">live 到 ws_s27</span></td><td>abl025：能力技，25 米內目標周圍 5 米；ws_s32：戰技，目標周圍 5 米；ws_s34：戰技，25 米內目標周圍 5 米，魔法傷害</td><td>abl025 和暴食、祭牲一樣；ws_s32、ws_s34 現有技能沒有一樣的。abl025、ws_s34 的特效檔都沒放進 benchmark</td><td>三招新技能 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>蝰蛇劍士</td><td><code>ws_s41</code><br><span class="dim">live 到 ws_s37</span></td><td>戰技，目標周圍 5 米</td><td>現有技能沒有一樣的</td><td>新的範圍戰技 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>吟遊詩人</td><td><code>ws_s31</code>、<code>ws_s37</code>、<code>ws_s40</code><br><span class="dim">live 到 ws_s26</span></td><td>三招單體戰技，射程 25 米</td><td>現有技能沒有一樣的；live 版已經先放了 ws_s31、ws_s37 的音效檔，但沒有動作用到</td><td>三招新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>機工士</td><td><code>ws_s31</code><br><span class="dim">live 到 ws_s27</span></td><td>戰技，目標周圍 5 米</td><td>和全金屬爆發一樣</td><td>新的範圍戰技 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>舞者</td><td><code>ws_s33</code><br><span class="dim">live 到 ws_s28</span></td><td>單體戰技，武器射程</td><td>和瀑瀉這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
             <tr><td>黑魔法師</td><td><code>mgc035</code><br><span class="dim">live 到 mgc029</span></td><td>詠唱 2 秒的火屬性魔法，25 米內目標周圍 5 米</td><td>和核爆、耀星一樣</td><td>新的火屬性範圍魔法 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>赤魔法師</td><td><code>ws_s19</code>–<code>ws_s21</code><br><span class="dim">live 到 ws_s18</span></td><td>三招單體戰技，魔法傷害</td><td>和魔回刺、魔交擊斬、魔連攻一樣</td><td>近戰三連擊的新版本 <span class="tier tier--C">推測</span></td></tr>
-            <tr><td>繪靈法師</td><td><code>mgc029</code><br><span class="dim">live 到 mgc027</span><br>詠唱動作 <code>magic_pt15</code><br><span class="dim">live 到 pt13</span></td><td>詠唱 3 秒，對自己</td><td>和三種彩繪（動物、風景、武器）一樣</td><td>新的彩繪類技能 <span class="tier tier--B">高可信</span></td></tr>
+            <tr><td>赤魔法師</td><td><code>ws_s19</code>–<code>ws_s21</code><br><span class="dim">live 到 ws_s18</span></td><td>三招單體戰技，魔法傷害</td><td>和魔回刺、魔交擊斬、魔連攻一樣，身體動畫也完全相同，只有特效是新的</td><td>近戰三連擊的另一個特效版本 <span class="tier tier--C">推測</span></td></tr>
+            <tr><td>繪靈法師</td><td><code>mgc029</code><br><span class="dim">live 到 mgc027</span><br>詠唱動作 <code>magic_pt15</code><br><span class="dim">live 到 pt13</span></td><td>詠唱 3 秒，對自己</td><td>和三種彩繪（動物、風景、武器）一樣。特效表另外多了 6 個詠唱特效 <code>cmbr_castx14c</code>–<code>19c</code>：live 版的 00–12 每個對應一到兩招彩色魔法或彩繪（13 沒用到），新的這幾個只有 14 有檔案，就是這招用的</td><td>新的彩繪類技能 <span class="tier tier--B">高可信</span><br>可能還有其他要詠唱的新技能 <span class="tier tier--C">推測</span></td></tr>
           </tbody>
         </table>
       </div>
       <p class="table-note">這些動作是 benchmark 動畫裡 NPC 用的（技能表 #52883–52931、#53813–53815，不是玩家技能，名稱也被清空），動作名稱都多了 <code>_bm</code> 結尾，完整路徑像 <code>ability/swd_knight/abl036_bm</code>，上表只寫編號。「技能參數」是這些 NPC 技能的類別、詠唱時間、射程、範圍和傷害屬性；「跟 live 版的技能比」是拿同職業每個現有技能逐項比對。除了騎士的 abl036 和釤鐮客的 ws_s32，benchmark 都附了動作檔（.tmb）。召喚師沒有新動作；學者這招放在秘術師、召喚師、學者共用的資料夾，詠唱動作和音效是學者的。兩個新職業的技能動作見<a href="#jobs">新職業</a>。</p>
       <div class="cards">
+        <article class="card">
+          <h4>身體動畫逐一比對</h4>
+          <p>把每個新動作的動畫檔（.pap）跟 live 版全部 1249 個玩家技能動畫逐位元組比對。21 個是全新的動畫；機工士 ws_s31、釤鐮客 ws_s32 沒有動畫檔；7 個沿用現有動畫、只換了特效：赤魔法師 ws_s19–21 是魔回刺、魔交擊斬、魔連攻的動畫，龍騎士 ws_s34 是龍眼蒼穹、ws_s36 是雲蒸龍變的動畫，學者 mgc049 是鼓舞激勵之策的動畫，占星術士 mgc034 是占星現有的施法動畫。兩個新職業的 8 招也都是全新動畫。</p>
+          <ul class="tags"><li>21 個全新</li><li>7 個沿用</li><li>2 個沒有動畫檔</li></ul>
+        </article>
         <article class="card card--B">
           <h4>為什麼大多判成新技能</h4>
           <p>live 版還留著 5.0、6.0、7.0 benchmark 的同類動作（也是 <code>_bm</code> 結尾）。跟後來正式上線的技能對照：5.0 的 23 個裡至少 17 個、6.0 的 21 個裡 18 個、7.0 的 40 個裡 39 個，是那個資料片的新技能或新職業的技能；其餘是現有技能換動作（例如 5.0 的占卜、鑽頭、日珥斬），或沒有用在任何技能上。</p>
@@ -618,15 +656,15 @@ code { font-family: var(--mono); }
         </article>
         <article class="card card--C">
           <h4>參數只能當參考</h4>
-          <p>以前 benchmark 裡的這些技能，有 43 個參數跟現在的正式版完全一樣，15 個不一樣，多半是詠唱時間或距離，例如 5.0 benchmark 的絕望詠唱 3 秒、現在是 2 秒，絕峰箭射程 16 米、現在是 25 米。可能是上線前調整的，也可能是之後的版本改的。</p>
+          <p>以前 benchmark 裡的這些技能，有 43 個參數跟現在的正式版完全一樣，15 個不一樣，多半是詠唱時間或距離，例如 5.0 benchmark 的絕望詠唱 3 秒、現在是 2 秒，絕峰箭射程 16 米、現在是 25 米。可能是上線前調整的，也可能是之後的版本改的。這些 NPC 版本也沒有冷卻時間、MP 消耗和學習等級，所以新技能的這幾項都看不到。</p>
         </article>
         <article class="card card--C">
           <h4>三招一組的前例</h4>
-          <p>龍騎士 ws_s34–36 和赤魔法師 ws_s19–21 都是一次三招，參數跟現有連擊一樣或很接近。7.0 的武僧也是這樣：7.0 benchmark 裡的 ws_s20–22，上線後是 Lv92 取代原本連擊的猿舞連擊、龍顎正拳、豹襲崩拳。所以這兩組可能是 Lv101 以後取代現有連擊的新招，但也可能只是現有連擊換動作。</p>
+          <p>龍騎士 ws_s34–36 和赤魔法師 ws_s19–21 都是一次三招，參數跟現有連擊一樣或很接近。7.0 的武僧也是這樣：7.0 benchmark 裡的 ws_s20–22，上線後是 Lv92 取代原本連擊的猿舞連擊、龍顎正拳、豹襲崩拳。這三招都是全新的動畫，沒有沿用連擊、正拳、崩拳的動畫。赤魔法師這組不一樣：動畫和現在的魔回刺、魔交擊斬、魔連攻完全相同，只換了特效；live 版的回刺和魔回刺也是同一個動畫配不同特效，所以這組比較像近戰三連擊再多一種特效版本，例如高等級的強化版。龍騎士這組一招是新動畫、兩招借用現有動畫，看不出是哪一種。</p>
         </article>
         <article class="card">
           <h4>benchmark 也用了現有技能的動作</h4>
-          <p>騎士的武裝戍衛、白魔法師的閃灼、賢者的箭毒II、龍騎士的高跳和 PvP 極限技衝天、吟遊詩人的爆發射擊、釤鐮客的夜遊魂衣和交錯收割：這些動作 live 版本來就有，只是複製一份加上 <code>_bm</code> 給 benchmark 用，不代表技能有改。</p>
+          <p>騎士的武裝戍衛、白魔法師的閃灼、賢者的箭毒II、龍騎士的高跳和 PvP 極限技衝天、吟遊詩人的爆發射擊、釤鐮客的夜遊魂衣和交錯收割：這些動作 live 版本來就有，只是複製一份加上 <code>_bm</code> 給 benchmark 用，不代表技能有改。動畫也比對過：高跳、箭毒II、爆發射擊、夜遊魂衣、交錯收割和 live 版完全相同；閃灼、衝天、武裝戍衛是同一套動作的 benchmark 版本（名稱多了 <code>_bm</code>，或持續段不同）。爆發射擊的特效也只是複製一份，用的貼圖全部同名。</p>
         </article>
       </div>
     </div>
@@ -803,8 +841,8 @@ code { font-family: var(--mono); }
         </article>
         <article class="card">
           <h4>坦克在職業表裡分成兩類</h4>
-          <p>ClassJob 的 JobType 欄，live 版四個坦克都是 1。benchmark 裡戰士、暗黑騎士、絕槍戰士（和斧術士）改成新的 7，只有騎士（和劍術士）維持 1。補師本來就用這欄分成兩類：白魔法師、占星術士是 2，學者、賢者是 6。這個分類在遊戲裡用在哪裡，資料看不出來。</p>
-          <ul class="tags"><li>ClassJob JobType</li><li>#21・#32・#37：1 → 7</li></ul>
+          <p>ClassJob 的 JobType 欄，live 版四個坦克都是 1。benchmark 裡戰士、暗黑騎士、絕槍戰士改成新的 7，只有騎士維持 1。補師本來就用這欄分成兩類：白魔法師、占星術士是 2，學者、賢者是 6。基本職業大多是 0，只有幻術士跟白魔法師一樣是 2；benchmark 讓劍術士從 0 變成 1、斧術士從 0 變成 7，跟著各自的進階職業。這個分類在遊戲裡用在哪裡，資料看不出來。</p>
+          <ul class="tags"><li>ClassJob JobType</li><li>#21・#32・#37：1 → 7</li><li>#1：0 → 1</li><li>#3：0 → 7</li></ul>
         </article>
         <article class="card">
           <h4>新表 ActionSkin：傳送和上坐騎的新演出</h4>
@@ -1099,7 +1137,7 @@ code { font-family: var(--mono); }
     <div class="method">
       <div>
         <h3>方法</h3>
-        <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。技能相關的另外三步：資料表先對齊欄位、只比數值，避免 benchmark 清空的文字被當成改動；動作表（ActionTimeline）的動作名稱另外逐列比對；ActionScaling 則用 live 版技能說明裡的等級條件，算出每個等級的數字來對。</p>
+        <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。技能相關的另外三步：資料表先對齊欄位、只比數值，避免 benchmark 清空的文字被當成改動；動作表（ActionTimeline）的動作名稱另外逐列比對，新動作的動畫檔（.pap）再跟 live 版的玩家技能動畫逐位元組比對；ActionScaling 則用 live 版技能說明裡的等級條件，算出每個等級的數字來對。</p>
       </div>
       <div>
         <h3>確認不是新內容</h3>
@@ -1109,6 +1147,7 @@ code { font-family: var(--mono); }
           <li>benchmark 服裝選單裡的沃·克勞德、總冠軍等系列裝備，live 版本來就有。</li>
           <li>NPC 用的十字弓 w3332 和它的 NPC 動作，live 版都已經有了。</li>
           <li>benchmark 動畫用的技能裡，有些動作只是 live 版現有動作加上 <code>_bm</code> 結尾，不算新動作。</li>
+          <li>兩邊都有的 492 個技能動作檔（.tmb），478 個完全相同，其餘 14 個只差在共用的命中特效和受擊動作。</li>
           <li>配方等級表（RecipeLevelTable）的難度數字在 benchmark 全是佔位的 100，只有等級欄是真的。</li>
           <li>BaseParam 裡各裝備部位的屬性比例，在 benchmark 裡全被清成 0：是 benchmark 拿掉的資料，不是 8.0 的改動。</li>
           <li>排除的雜湊誤判：<code>ui/map/f7a3/06/f7a306_d.tex</code> 打開後格式是亂的；掃描時命中的 w3205/b0160、w3301/b0263 等，其實是動作檔、時間軸檔或貼圖。</li>
@@ -1121,6 +1160,7 @@ code { font-family: var(--mono); }
           <li><code>.d</code> 包裡的 ex6 路徑跟主包一樣，但內容比較舊（10/01 的版本），用途不明。</li>
           <li>有 9 個 EXH、5 個 EXD 沒列在 root.exl 裡，大多是空的。</li>
           <li>技能名稱和說明被清空了，新技能的本體資料也是空的。ActionScaling 只有 28 列能確定是哪個現有技能，其餘看不出是哪一招。</li>
+          <li>benchmark 沒有職業量表的介面檔（<code>ui/uld/jobhud*</code>），量表有沒有改看不到。</li>
           <li>比對基準只有國際服 2026.11.25 版。</li>
         </ul>
       </div>
