@@ -87,6 +87,10 @@ code { font-family: var(--mono); }
 .mapfig img { display: block; width: 100%; height: auto; }
 .mapfig figcaption { margin-top: 8px; font-size: 13px; color: var(--silver); }
 @media (max-width: 720px) { .zonemap__figs { grid-template-columns: 1fr; } }
+.clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.clips video { display: block; width: 100%; height: auto; background: #000; }
+.clips b { font-weight: 600; color: var(--rime); }
+.clips code { color: var(--glacier); }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
@@ -495,6 +499,7 @@ code { font-family: var(--mono); }
           <dt>動作</dt><dd>ResidentMotionType 第 13 列（坦克組）多了 <code>bt_mko_mko</code>。<code>mko_mko</code> 跟戰輪 <code>chk_chk</code> 是同一種雙持命名；<code>mko</code> 在 live 版完全找不到。</dd>
           <dt>技能</dt><dd>benchmark 動畫用的技能裡有 6 個是它的：3 個戰技 <code>ws/bt_mko_mko/ws_s01</code>–<code>ws_s03</code>、1 個詠唱 1.5 秒的直線範圍招式 <code>magic/mko_bastion/mgc001</code>（射程 25 米、25 米直線範圍；動作放在 magic 資料夾，但技能類別是戰技），和 2 個能力技 <code>ability/mko_bastion/abl001</code>、<code>abl007</code>。現有職業的技能動作資料夾都叫「武器代號_職業名」，例如 <code>swd_knight</code>、<code>2km_reaper</code>，所以 <code>bastion</code> 應該是它的內部名稱，不一定是正式名稱。</dd>
           <dt>裝備</dt><dd><code>e0941</code>，展示 NPC 1059021。</dd>
+          <dt>過場</dt><dd>benchmark 過場裡放 mko 技能的時候，鏡頭拍到的角色手臂上就是上面這兩把武器，見<a href="#clip-mko">過場片段</a>。</dd>
         </dl>
       </article>
 
@@ -526,6 +531,7 @@ code { font-family: var(--mono); }
           <dt>特效</dt><dd>極限技 <code>2cb_lbk_lp_c0v</code>，另有 <code>ab_2cb017_lp0v</code>、<code>vfx/benchmark80/magic/mgc_2cb_001</code>。</dd>
           <dt>技能</dt><dd>benchmark 動畫用的技能裡有 3 個是它的：能力技 <code>ability/2cb_zephyr/abl007</code>、詠唱 3 秒的單體戰技 <code>magic/2cb_zephyr/mgc001</code>，和三級極限技 <code>limitbreak/lbk_zephyr_lv3</code>。這招詠唱 4.5 秒、射程 30 米、30 米直線範圍，跟射手天箭、衛星光束等現有遠程物理的三級極限技完全一樣。內部名稱看起來是 <code>zephyr</code>。</dd>
           <dt>裝備</dt><dd><code>e0942</code>，展示 NPC 1059031。</dd>
+          <dt>過場</dt><dd>benchmark 過場裡放 2cb 技能的，應該是一個戴護目鏡、拿十字弓的貓魅族角色，但她施法時沒入鏡，手上的十字弓也不是 <code>w3301</code>，見<a href="#clip-2cb">過場片段</a>。</dd>
         </dl>
       </article>
     </div>
@@ -554,7 +560,7 @@ code { font-family: var(--mono); }
     <header class="head">
       <p class="eyebrow">Job Actions</p>
       <h2>職業技能改動</h2>
-      <p class="lede">兩邊共有的 557 張資料表都逐列比對過（先對齊欄位、只比數值），另外加查新增的 ActionScaling、ActionSkin 兩張表和動作檔名。名稱和說明文字在 benchmark 裡被清空了，下面的名稱是用 live 版同一列對回去的，中文名沿用國服譯名（取自國服資料，轉成繁體字），表格裡附英文名方便對照。新技能本身的資料也是空的，所以只看得到它們的 ID、動作和數值，看不到名稱和效果。</p>
+      <p class="lede">兩邊共有的 557 張資料表都逐列比對過（先對齊欄位、只比數值），另外加查新增的 ActionScaling、ActionSkin 兩張表和動作檔名。名稱和說明文字在 benchmark 裡被清空了，下面的名稱是用 live 版同一列對回去的，中文名沿用國服譯名（取自國服資料，轉成繁體字），表格裡附英文名方便對照。新技能本身的資料也是空的，所以只看得到它們的 ID、動作和數值，看不到名稱和效果說明；動作和特效的實際樣子見<a href="#clips">過場片段</a>。</p>
     </header>
 
     <div class="band">
@@ -623,6 +629,77 @@ code { font-family: var(--mono); }
           <p>騎士的武裝戍衛、白魔法師的閃灼、賢者的箭毒II、龍騎士的高跳和 PvP 極限技衝天、吟遊詩人的爆發射擊、釤鐮客的夜遊魂衣和交錯收割：這些動作 live 版本來就有，只是複製一份加上 <code>_bm</code> 給 benchmark 用，不代表技能有改。</p>
         </article>
       </div>
+    </div>
+
+    <div class="band" id="clips">
+      <h3 class="band__title">新技能在 benchmark 過場裡的實際畫面</h3>
+      <div class="clips">
+        <figure class="mapfig">
+          <video src="assets/clips/drg-abl035.mp4" poster="assets/clips/drg-abl035.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>龍騎士</b> <code>abl035</code>：天上降下一整排藍色光槍，插滿地面。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/rdm-mnk-vpr.mp4" poster="assets/clips/rdm-mnk-vpr.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>赤魔法師</b> <code>ws_s21</code>、<b>武僧</b> <code>ws_s39</code>、<b>蝰蛇劍士</b> <code>ws_s41</code>：三招在 1 秒內接連放出。紅衣的赤魔法師和紅色魔法陣看得到，後面兩道火焰弧光分不出是誰的。赤魔法師前兩招 <code>ws_s19</code>、<code>ws_s20</code> 放的時候，鏡頭在拍敵人。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/sam-whm.mp4" poster="assets/clips/sam-whm.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>武士</b> <code>ws_s30</code>：武士在畫面左邊，很小，看不太清楚。前景的白魔法師和騎士放的是現有技能閃灼、武裝戍衛的 benchmark 版。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/war-dnc-whm.mp4" poster="assets/clips/war-dnc-whm.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>戰士</b> <code>ws_s23</code>、<b>舞者</b> <code>ws_s33</code>、<b>白魔法師</b> <code>mgc020</code>：白魔法師舉杖、杖頂出現光球最清楚；戰士和舞者在後方，看不太清楚。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/brd.mp4" poster="assets/clips/brd.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>吟遊詩人</b> <code>ws_s40</code>、<code>ws_s31</code>、<code>ws_s37</code>：拉弓射出藍白色的雷光箭，三招中間穿插現有技能爆發射擊的 benchmark 版。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/nin-abl045.mp4" poster="assets/clips/nin-abl045.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>忍者</b> <code>abl045</code>：紫色雷柱劈下，忍者在右下角。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/gnb-ws_s27.mp4" poster="assets/clips/gnb-ws_s27.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>絕槍戰士</b> <code>ws_s27</code>：在畫面左邊揮劍。前景是拿畫筆的繪靈法師，這時也放了第一次 <code>mgc029</code>。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/pct-mgc029.mp4" poster="assets/clips/pct-mgc029.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>繪靈法師</b> <code>mgc029</code>：揮畫筆畫出一隻展開雙翼的冰藍色生物。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/sch-mgc049.mp4" poster="assets/clips/sch-mgc049.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>學者</b> <code>mgc049</code>：火焰巨像前出現一顆藍色的泡泡狀護罩。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/sge.mp4" poster="assets/clips/sge.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>賢者</b> <code>mgc031</code>：右邊穿藍袍、身邊浮著賢具的就是賢者。先放現有技能箭毒II的 benchmark 版，1.4 秒後放 <code>mgc031</code>，最後打在巨像身上的綠色爆裂應該就是它。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/ast-mgc034.mp4" poster="assets/clips/ast-mgc034.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>占星術士</b> <code>mgc034</code>：手上浮出藍色的天球儀，只有 1 秒。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/drg-ws_s34-36.mp4" poster="assets/clips/drg-ws_s34-36.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>龍騎士</b> <code>ws_s34</code>–<code>ws_s36</code>：三招槍擊連段，帶紅色的突刺和斬擊。同一時間 mko 也在放 <code>ws_s01</code>–<code>ws_s03</code>，但不在鏡頭裡。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/drk-ws_s24.mp4" poster="assets/clips/drk-ws_s24.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>暗黑騎士</b> <code>ws_s24</code>：人在畫面左邊，放完後出現紅黑色的爆裂。</figcaption>
+        </figure>
+        <figure class="mapfig">
+          <video src="assets/clips/blm-mgc035.mp4" poster="assets/clips/blm-mgc035.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>黑魔法師</b> <code>mgc035</code>：天上出現一顆黑色火球，外面繞著光環。</figcaption>
+        </figure>
+        <figure class="mapfig" id="clip-mko">
+          <video src="assets/clips/mko.mp4" poster="assets/clips/mko.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>新坦克 mko</b> <code>abl001</code>、<code>mgc001</code>：身前出現藍色的符文法陣。手臂上的雙持武器就是 <code>w3202</code>／<code>w3252</code>，看得到三根砲管和雕花盾面。2cb 這時也放了 <code>abl007</code> 和兩次 <code>mgc001</code>，但人沒入鏡。</figcaption>
+        </figure>
+        <figure class="mapfig" id="clip-2cb">
+          <video src="assets/clips/2cb.mp4" poster="assets/clips/2cb.webp" width="960" height="540" controls loop playsinline preload="none"></video>
+          <figcaption><b>新遠程物理 2cb</b>：過場檔裡放 2cb 詠唱和 <code>mgc001</code> 的角色，接著就做這段吹口哨、舉十字弓的動作，所以應該就是這個戴護目鏡、拿十字弓的貓魅族；她施法時沒入鏡。這段動作和天上飛過的大鳥都是過場專用的，不是技能。手上的十字弓也不是 <code>w3301</code>。</figcaption>
+        </figure>
+      </div>
+      <p class="table-note">片段是在本機跑 benchmark 時，只錄 benchmark 視窗、關掉 UI 錄下來的。兩段戰鬥過場（<code>benchm00820</code>、<code>benchm00840</code>）的時間軸記著每個技能在第幾格放出，片段就照這個時間剪，所以「這時放了哪一招」是資料寫的；招式效果有沒有在鏡頭裡、看不看得出是誰放的，才是看畫面判斷的。機工士的 <code>ws_s31</code> 有放，但鏡頭在拍敵人，所以沒剪。騎士的 <code>abl036</code>、釤鐮客的 <code>abl025</code>、<code>ws_s32</code>、<code>ws_s34</code> 和 2cb 的三級極限技 <code>lbk_zephyr_lv3</code>，兩段過場都沒用到；其中 <code>abl036</code>、<code>ws_s32</code>、<code>lbk_zephyr_lv3</code> 連動作檔都沒有，極限技只有起手和持續動作 <code>lbk_zephyr_start</code>、<code>lbk_zephyr_loop</code>。</p>
     </div>
 
     <div class="band">
