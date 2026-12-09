@@ -77,6 +77,16 @@ code { font-family: var(--mono); }
 .plate img { width: 100%; height: auto; }
 .zoomable { cursor: zoom-in; }
 .plate > .plain, .picker > .plain { display: block; width: 100%; }
+.zonemaps { display: grid; gap: 40px; margin: 34px 0 8px; }
+.zonemap h3 { margin: 0; font: 600 22px/1.4 var(--serif); }
+.zonemap h3 code { font-size: .85em; font-weight: 500; color: var(--glacier); }
+.zonemap > p { margin: 8px 0 14px; max-width: 72ch; color: rgba(228, 237, 242, .82); }
+.zonemap__figs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.mapfig { margin: 0; padding: 10px 10px 8px; border: 1px solid var(--line); background: var(--abyss); }
+.mapfig > .plain { display: block; width: 100%; }
+.mapfig img { display: block; width: 100%; height: auto; }
+.mapfig figcaption { margin-top: 8px; font-size: 13px; color: var(--silver); }
+@media (max-width: 720px) { .zonemap__figs { grid-template-columns: 1fr; } }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
@@ -377,9 +387,9 @@ code { font-family: var(--mono); }
         </article>
         <article class="card">
           <h4>新地圖資料夾 bg/ex6</h4>
-          <p>城鎮 v7t1、野外 v7f1、v7f3、q7f2 四張圖的場景配置是完整的，但 benchmark 裡沒有任何新區域的地圖貼圖。</p>
+          <p>城鎮 v7t1、野外 v7f1、v7f3、q7f2 四張圖的地形、貼圖和建築都在，有用它們渲染的俯視圖；遊戲內的 2D 地圖圖檔則沒有。</p>
           <ul class="tags"><li>bg/ex6/01_vsl_v7</li><li>02_qts_q7</li><li>03_zon_z7</li></ul>
-          <a class="more" href="#world">看地圖代號 →</a>
+          <a class="more" href="#world">看俯視圖 →</a>
         </article>
         <article class="card">
           <h4>修理材料改成同一種新道具</h4>
@@ -870,22 +880,97 @@ code { font-family: var(--mono); }
     <header class="head">
       <p class="eyebrow">World</p>
       <h2>新地圖資料夾 bg/ex6</h2>
-      <p class="lede">四張圖的場景配置是完整的，但 benchmark 裡沒有任何新區域的地圖貼圖，地名也被清空了，所以只有代號。</p>
+      <p class="lede">四張圖的地形、地形貼圖和建築都在 benchmark 裡，下面是用它們渲染的俯視圖。遊戲內的 2D 地圖圖檔沒有，地名也被清空了，所以只有代號。</p>
     </header>
     <div class="table-scroll">
       <table class="maps">
         <thead><tr><th scope="col">資料夾</th><th scope="col">代號</th><th scope="col">類型</th><th scope="col">benchmark 裡有什麼</th></tr></thead>
         <tbody>
-          <tr><td rowspan="4"><code>01_vsl_v7</code></td><td><code>v7t1</code></td><td>城鎮</td><td>完整的場景配置</td></tr>
-          <tr><td><code>v7f1</code></td><td>野外：瀑布和水域</td><td>完整的場景配置</td></tr>
-          <tr><td><code>v7f3</code></td><td>野外：火山和熔岩</td><td>完整的場景配置</td></tr>
+          <tr><td rowspan="4"><code>01_vsl_v7</code></td><td><code>v7t1</code></td><td>城鎮</td><td>地形、貼圖、建築都在</td></tr>
+          <tr><td><code>v7f1</code></td><td>野外：瀑布和水域</td><td>地形、貼圖、建築都在</td></tr>
+          <tr><td><code>v7f3</code></td><td>野外：火山和熔岩</td><td>地形、貼圖、建築都在</td></tr>
           <tr><td><code>v7f2</code>、<code>v7d3</code>、<code>v7d5</code>、<code>v7fa</code>、<code>v7fb</code></td><td class="dim">v7d3 是副本，其他不明</td><td class="dim">只有其他檔案指向它們的引用</td></tr>
-          <tr><td><code>02_qts_q7</code></td><td><code>q7f2</code></td><td>野外：冰雪地形</td><td>完整的場景配置</td></tr>
+          <tr><td><code>02_qts_q7</code></td><td><code>q7f2</code></td><td>野外：冰雪地形</td><td>地形、貼圖、建築都在</td></tr>
           <tr><td><code>03_zon_z7</code></td><td><code>z7r2</code>、<code>z7r3</code>、<code>z7r4</code></td><td>零式或大型任務</td><td class="dim">只出現在特效和 ExportedSG 的引用裡</td></tr>
         </tbody>
       </table>
     </div>
     <p class="table-note">類型依 FF14 的代號慣例判讀（t 城鎮、f 野外、d 副本、r 大型任務）；地形是從場景內容看出來的。</p>
+    <div class="zonemaps">
+      <article class="zonemap">
+        <h3><code>v7t1</code> 城鎮</h3>
+        <p>盾形的城鎮。北端有鳥形的巨大雕像和藍色水池，中央的圓形城區被白色的肋骨狀拱架罩住。右圖切掉 150 公尺以上的拱架，看得到底下的街道、建築和停靠的飛空艇（模型在 ship 圖層）。</p>
+        <div class="zonemap__figs">
+          <figure class="mapfig">
+            <button class="plain zoomable" type="button" data-zoom="assets/maps/v7t1_full.webp" data-caption="v7t1 城鎮：從正上方看，北方朝上，每像素 0.6 公尺">
+              <img src="assets/maps/v7t1_full_s.webp" width="1100" height="1735" loading="lazy" alt="v7t1 城鎮從正上方看：盾形結構，北端有鳥形雕像和藍色水池，中央城區被白色拱架罩住">
+            </button>
+            <figcaption>從正上方看 · 每像素 0.6 公尺 · <a href="assets/maps/v7t1_full.webp" target="_blank" rel="noopener">原尺寸</a></figcaption>
+          </figure>
+          <figure class="mapfig">
+            <button class="plain zoomable" type="button" data-zoom="assets/maps/v7t1_cut.webp" data-caption="v7t1 城鎮：切掉 150 公尺以上，北方朝上，每像素 0.4 公尺">
+              <img src="assets/maps/v7t1_cut_s.webp" width="1100" height="1125" loading="lazy" alt="v7t1 城鎮切掉高處拱架後：圓形城區裡的街道、建築和停靠的飛空艇">
+            </button>
+            <figcaption>切掉 150 公尺以上 · 每像素 0.4 公尺 · <a href="assets/maps/v7t1_cut.webp" target="_blank" rel="noopener">原尺寸</a></figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="zonemap">
+        <h3><code>v7f1</code> 野外</h3>
+        <p>被白金色牆圍住的原野，有步道、村落和兩座湖，中央的湖心有一座水晶塔。右圖是整個結構：原野像是在一個巨大的船形結構上，南端看得到 v7t1 城鎮的鳥形雕像和藍色水池。</p>
+        <div class="zonemap__figs">
+          <figure class="mapfig">
+            <button class="plain zoomable" type="button" data-zoom="assets/maps/v7f1_field.webp" data-caption="v7f1 野外：原野，北方朝上，每像素 1 公尺">
+              <img src="assets/maps/v7f1_field_s.webp" width="1100" height="1430" loading="lazy" alt="v7f1 原野：牆圍住的草原、步道、村落，中央湖心有水晶塔，東南還有一座湖">
+            </button>
+            <figcaption>原野 · 每像素 1 公尺 · <a href="assets/maps/v7f1_field.webp" target="_blank" rel="noopener">原尺寸</a></figcaption>
+          </figure>
+          <figure class="mapfig">
+            <button class="plain zoomable" type="button" data-zoom="assets/maps/v7f1_whole.webp" data-caption="v7f1 野外：整個結構（含遠景模型），北方朝上，每像素 3 公尺">
+              <img src="assets/maps/v7f1_whole_s.webp" width="1066" height="1933" loading="lazy" alt="v7f1 整個結構：船形的巨大結構，北端是尖的，南端是 v7t1 城鎮">
+            </button>
+            <figcaption>整個結構（含遠景模型） · 每像素 3 公尺 · <a href="assets/maps/v7f1_whole.webp" target="_blank" rel="noopener">原尺寸</a></figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="zonemap">
+        <h3><code>v7f3</code> 野外</h3>
+        <p>棕色的火山地形，有發光的岩漿河，東西兩側排著高塔，北邊有兩塊圓形林地。右圖是整個結構：南邊接著一座巨大的圓形機械，中心是發紅光的核心。</p>
+        <div class="zonemap__figs">
+          <figure class="mapfig">
+            <button class="plain zoomable" type="button" data-zoom="assets/maps/v7f3_field.webp" data-caption="v7f3 野外：火山區，北方朝上，每像素 1 公尺">
+              <img src="assets/maps/v7f3_field_s.webp" width="1100" height="1075" loading="lazy" alt="v7f3 火山區：棕色地形、發光的岩漿河、兩側的高塔和北邊的圓形林地">
+            </button>
+            <figcaption>火山區 · 每像素 1 公尺 · <a href="assets/maps/v7f3_field.webp" target="_blank" rel="noopener">原尺寸</a></figcaption>
+          </figure>
+          <figure class="mapfig">
+            <button class="plain zoomable" type="button" data-zoom="assets/maps/v7f3_whole.webp" data-caption="v7f3 野外：整個結構（含遠景模型），北方朝上，每像素 5 公尺">
+              <img src="assets/maps/v7f3_whole_s.webp" width="1100" height="1467" loading="lazy" alt="v7f3 整個結構：北邊是火山區，南邊是巨大的圓形機械，中心發紅光">
+            </button>
+            <figcaption>整個結構（含遠景模型） · 每像素 5 公尺 · <a href="assets/maps/v7f3_whole.webp" target="_blank" rel="noopener">原尺寸</a></figcaption>
+          </figure>
+        </div>
+      </article>
+      <article class="zonemap">
+        <h3><code>q7f2</code> 野外</h3>
+        <p>雪原上爬滿一棵巨樹（模型代號 ygg）的樹根，還有一片樹林、西南角的圓形聚落和東邊的冰湖。從正上方看，巨樹的樹冠幾乎蓋住整張圖（右圖），所以左圖切掉 350 公尺以上。</p>
+        <div class="zonemap__figs">
+          <figure class="mapfig">
+            <button class="plain zoomable" type="button" data-zoom="assets/maps/q7f2_field.webp" data-caption="q7f2 野外：切掉 350 公尺以上，北方朝上，每像素 1.2 公尺">
+              <img src="assets/maps/q7f2_field_s.webp" width="1100" height="1220" loading="lazy" alt="q7f2 切掉高處後：巨樹樹根爬滿雪原，有樹林、圓形聚落和冰湖">
+            </button>
+            <figcaption>切掉 350 公尺以上 · 每像素 1.2 公尺 · <a href="assets/maps/q7f2_field.webp" target="_blank" rel="noopener">原尺寸</a></figcaption>
+          </figure>
+          <figure class="mapfig">
+            <button class="plain zoomable" type="button" data-zoom="assets/maps/q7f2_whole.webp" data-caption="q7f2 野外：從正上方看，北方朝上，每像素 4 公尺">
+              <img src="assets/maps/q7f2_whole_s.webp" width="1000" height="1000" loading="lazy" alt="q7f2 從正上方看：巨樹的樹冠蓋住大半張圖">
+            </button>
+            <figcaption>從正上方看 · 每像素 4 公尺 · <a href="assets/maps/q7f2_whole.webp" target="_blank" rel="noopener">原尺寸</a></figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+    <p class="table-note">俯視圖是用 benchmark 裡的地形區塊（bgplate）、地形貼圖和 bg.lgb 擺放的建築物件自己寫程式渲染的，不是遊戲截圖：北方朝上，太陽從西北照。遊戲的水面不在這些配置檔裡（現行版本的區域也一樣），v7f1 的湖面是依 water_range 物件的水位（約 −0.6 公尺）畫上去的，顏色是示意。「整個結構」那兩張包含遠景用的低細節模型，只用來看整體形狀。瀑布等特效、角色和 NPC 都沒有畫。點圖可以放大，「原尺寸」開完整解析度。</p>
     <div class="cards">
       <article class="card">
         <h4>新怪物和戰鬥特效</h4>
