@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<meta name="description" content="FF14 8.0 EVERCOLD benchmark 拆包整理（非官方）：新職業、職業技能改動、34 套職業裝、44 件新武器、角色創建、新地圖、新怪物與新圖示。">
+<meta name="description" content="FF14 8.0 EVERCOLD benchmark 拆包整理（非官方）：新職業、8.0 新技能的線索、職業技能改動、34 套職業裝、44 件新武器、角色創建、新地圖、新怪物與新圖示。">
 <title>EVERCOLD｜FF14 8.0 benchmark 拆包整理（非官方）</title>
 <style>
 :root {
@@ -285,8 +285,10 @@ code { font-family: var(--mono); }
     <p class="hero__dek">把 benchmark 的資料包和資料表，逐一跟國際服 live 版（2026.11.25）比對，整理出 8.0 確實有的東西。每一條都標了可信度。這是非官方整理，正式版可能不同。</p>
     <ul class="ledger" aria-label="拆包摘要：證據與結論">
       <li><code>Lobby #680・RecipeLevelTable・GatheringItemLevelConvertTable・ActionScaling</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">等級上限 110<span class="tier tier--A">確定</span></span></li>
-      <li><code>ResidentMotionType：bt_mko_mko・bt_2cb_emp</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">兩個新戰鬥職業：坦克、遠程物理<span class="tier tier--B">高可信</span></span></li>
+      <li><code>ResidentMotionType・ActionTimeline：mko_bastion・2cb_zephyr</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">兩個新戰鬥職業：坦克、遠程物理<span class="tier tier--B">高可信</span></span></li>
       <li><code>Action：Recast100ms</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">五個坦克減傷的冷卻縮短<span class="tier tier--A">確定</span></span></li>
+      <li><code>ActionTimeline：live 版沒有的技能動作</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">20 個現有職業都有新的技能動作<span class="tier tier--A">確定</span></span></li>
+      <li><code>ClassJobActionUI：296 個未公開的技能 ID</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">8 個職業多了一整組新技能 ID<span class="tier tier--B">高可信</span></span></li>
       <li><code>ENpcBase #1059016–1059057：e0920–e0953</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">每個職業一套新裝，共 34 套<span class="tier tier--A">確定</span></span></li>
       <li><code>chara/weapon/：benchmark 有、live 沒有</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">44 件新武器模型<span class="tier tier--A">確定</span></span></li>
       <li><code>CharaMakeType：3536 欄 → 93 欄</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">角色創建系統大改<span class="tier tier--A">確定</span></span></li>
@@ -321,6 +323,18 @@ code { font-family: var(--mono); }
           <p>鐵壁和壁壘 90 秒 → 60 秒，神聖領域 420 秒 → 330 秒，行屍走肉 300 秒 → 270 秒，超火流星 360 秒 → 300 秒。另外三個製作技能的資料列被停用，捕魚人 Angler's Art 的疊層上限改成 15 層。</p>
           <ul class="tags"><li>Action Recast100ms</li><li>CraftAction</li><li>Status #2778</li></ul>
           <a class="more" href="#skills">看技能改動 →</a>
+        </article>
+        <article class="card">
+          <h4>20 個現有職業都有新的技能動作</h4>
+          <p>動作表（ActionTimeline）裡有 30 個 live 版沒有的職業技能動作，大多也附了動作檔。除了召喚師，每個現有戰鬥職業都有 1–4 個，編號大多比 live 版該職業最大的編號還大，例如龍騎士 <code>ws_s34</code>–<code>ws_s36</code>、赤魔法師 <code>ws_s19</code>–<code>ws_s21</code>。兩個新職業也有自己的技能動作。</p>
+          <ul class="tags"><li>ActionTimeline</li><li>chara/action/*.tmb</li></ul>
+          <a class="more" href="#skills">看各職業的新動作 →</a>
+        </article>
+        <article class="card">
+          <h4>技能數值表一路到 Lv110</h4>
+          <p>新增的 ActionScaling 表記錄「從幾級起數值變成多少」。其中 28 列只對得上一個現有技能，數字跟 live 版技能說明一樣，例如 Holy Spirit 300 → 350（Lv84）→ 400（Lv94）；81 列有 Lv101–110 的數值，例如 Full Metal Field 900 → 965（Lv107）。</p>
+          <ul class="tags"><li>ActionScaling</li><li>149 列有資料</li></ul>
+          <a class="more" href="#skills">看技能數值 →</a>
         </article>
         <article class="card">
           <h4>兩種全新的武器模型</h4>
@@ -362,6 +376,11 @@ code { font-family: var(--mono); }
           <ul class="tags"><li>bg/ex6/01_vsl_v7</li><li>02_qts_q7</li><li>03_zon_z7</li></ul>
           <a class="more" href="#world">看地圖代號 →</a>
         </article>
+        <article class="card">
+          <h4>修理材料改成同一種新道具</h4>
+          <p>修理材料表（ItemRepairResource）在 live 版是 1–8 級暗物質，每級各用一種；benchmark 全部改成同一個新道具（#52738，live 版是空白列），7、8 級要 2 個，其他 1 個。修理價格表（ItemRepairPrice）的 101 列數字全部變小，例如 10 → 5、120 → 60，另外新增 10 列。隨機任務的職能獎勵表也有 2 列改了：獎勵從 Cracked Novacluster ×1、Cracked Prismaticluster ×2 換成兩個 live 版沒有的新道具，數量不變；領取條件的等級代號從 6（Lv90 以上）變成 7，照順序應該是 Lv100 以上。</p>
+          <ul class="tags"><li>ItemRepairResource</li><li>ItemRepairPrice</li><li>ContentRouletteRoleBonus</li></ul>
+        </article>
       </div>
     </div>
 
@@ -370,7 +389,7 @@ code { font-family: var(--mono); }
       <div class="cards">
         <article class="card card--B">
           <h4>8.0 新增兩個戰鬥職業</h4>
-          <p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。資料裡沒有職業名稱；ClassJob 第 44、45 列雖然是空白預留列，但 live 版本來就有，不能當成證據。</p>
+          <p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。兩者都有自己的技能動作，資料夾叫 <code>mko_bastion</code> 和 <code>2cb_zephyr</code>；十字弓職業還有一個 LB3，規格跟現有遠程物理的 LB3 一樣。資料裡沒有正式的職業名稱；ClassJob 第 44、45 列雖然是空白預留列，但 live 版本來就有，不能當成證據。</p>
           <a class="more" href="#jobs">看新職業 →</a>
         </article>
         <article class="card card--B">
@@ -384,6 +403,11 @@ code { font-family: var(--mono); }
         <article class="card card--B">
           <h4>沒有新的生產或採集職業</h4>
           <p>34 套剛好是 21 個現有戰鬥職、2 個新職、8 個生產職和 3 個採集職的總和。</p>
+        </article>
+        <article class="card card--B">
+          <h4>8 個職業多了一整組新技能 ID</h4>
+          <p>列出各職業技能的表（ClassJobActionUI）裡，騎士、戰士、龍騎士、吟遊詩人、白魔法師、黑魔法師、學者、忍者各多了 34–49 個技能，扣掉重複計算的職能技能共 296 個 ID。這些 ID 在 live 版是空白預留列，名稱和效果都看不到；數量跟現在整套技能差不多，也有連段位置和升級關係。</p>
+          <a class="more" href="#skills">看技能清單的變化 →</a>
         </article>
       </div>
     </div>
@@ -411,6 +435,11 @@ code { font-family: var(--mono); }
           <h4>w3202 的造型</h4>
           <p>看起來像臂盾或巨型拳套，但這只是從模型外形判斷的。</p>
         </article>
+        <article class="card card--C">
+          <h4>傳送和上坐騎的演出可以換</h4>
+          <p>新表 ActionSkin 把「坐騎召喚」和「傳送」各連到 2 組新演出，用到 live 版沒有的傳送特效。看起來像可以替換技能外觀的系統，但用途是推測的。</p>
+          <a class="more" href="#skills">看細節 →</a>
+        </article>
       </div>
     </div>
   </div>
@@ -421,7 +450,7 @@ code { font-family: var(--mono); }
     <header class="head">
       <p class="eyebrow">New Jobs</p>
       <h2>兩個新戰鬥職業</h2>
-      <p class="lede">資料裡沒有職業名稱，只有動作代號、全新的武器模型，和穿著新裝的展示 NPC。下面的武器和裝備都是用 benchmark 的模型重建的。</p>
+      <p class="lede">資料裡沒有正式的職業名稱，只有動作代號、技能動作的資料夾名、全新的武器模型，和穿著新裝的展示 NPC。下面的武器和裝備都是用 benchmark 的模型重建的。</p>
     </header>
     <div class="newjobs">
       <article class="newjob">
@@ -449,6 +478,7 @@ code { font-family: var(--mono); }
         <dl class="facts">
           <dt>武器</dt><dd><code>w3202/b0001</code>（右手）＋ <code>w3252/b0001</code>（左手）。兩把網格幾乎一樣（頂點 1635 對 1632），外框約 0.47×1.61×0.23 m；w3252 沒有自己的材質，用的是 w3202 的。</dd>
           <dt>動作</dt><dd>ResidentMotionType 第 13 列（坦克組）多了 <code>bt_mko_mko</code>。<code>mko_mko</code> 跟戰輪 <code>chk_chk</code> 是同一種雙持命名；<code>mko</code> 在 live 版完全找不到。</dd>
+          <dt>技能</dt><dd>benchmark 動畫用的技能裡有 6 個是它的：3 個戰技 <code>ws/bt_mko_mko/ws_s01</code>–<code>ws_s03</code>、1 個詠唱 1.5 秒的直線範圍招式 <code>magic/mko_bastion/mgc001</code>（射程 25 米、25 米直線範圍；動作放在 magic 資料夾，但技能類別是戰技），和 2 個能力技 <code>ability/mko_bastion/abl001</code>、<code>abl007</code>。現有職業的技能動作資料夾都叫「武器代號_職業名」，例如 <code>swd_knight</code>、<code>2km_reaper</code>，所以 <code>bastion</code> 應該是它的內部名稱，不一定是正式名稱。</dd>
           <dt>裝備</dt><dd><code>e0941</code>，展示 NPC 1059021。</dd>
         </dl>
       </article>
@@ -479,6 +509,7 @@ code { font-family: var(--mono); }
           <dt>武器</dt><dd><code>w3301/b0001</code>：弓臂、弦、弩身上的弩箭，兩側各掛 4 支備用弩箭，約 0.29×0.97×0.74 m。</dd>
           <dt>動作</dt><dd>ResidentMotionType 第 15 列（遠程物理組）多了 <code>bt_2cb_emp</code>。<code>2</code> 代表雙手武器，跟弓 <code>2bw</code>、槍 <code>2gn</code> 同一套命名。</dd>
           <dt>特效</dt><dd>極限技 <code>2cb_lbk_lp_c0v</code>，另有 <code>ab_2cb017_lp0v</code>、<code>vfx/benchmark80/magic/mgc_2cb_001</code>。</dd>
+          <dt>技能</dt><dd>benchmark 動畫用的技能裡有 3 個是它的：能力技 <code>ability/2cb_zephyr/abl007</code>、詠唱 3 秒的單體戰技 <code>magic/2cb_zephyr/mgc001</code>，和 LB3 <code>limitbreak/lbk_zephyr_lv3</code>。這個 LB3 詠唱 4.5 秒、射程 30 米、30 米直線範圍，跟 Sagittarius Arrow、Satellite Beam 等現有遠程物理 LB3 完全一樣。內部名稱看起來是 <code>zephyr</code>。</dd>
           <dt>裝備</dt><dd><code>e0942</code>，展示 NPC 1059031。</dd>
         </dl>
       </article>
@@ -508,7 +539,7 @@ code { font-family: var(--mono); }
     <header class="head">
       <p class="eyebrow">Job Actions</p>
       <h2>職業技能改動</h2>
-      <p class="lede">把技能（Action）、製作技能（CraftAction）、特性（Trait）、狀態（Status）和職業（ClassJob）這幾張表跟 live 版逐列比對，只列數值真的不同的地方。名稱和說明文字在 benchmark 裡被清空了，下面的名稱是用 live 版同一列對回去的：中文名沿用國服譯名，查不到的保留英文。威力（傷害數值）本來就不在客戶端資料裡，所以看不到傷害調整。</p>
+      <p class="lede">兩邊共有的 557 張資料表都逐列比對過（先對齊欄位、只比數值），另外加查新增的 ActionScaling、ActionSkin 兩張表和動作檔名。名稱和說明文字在 benchmark 裡被清空了，下面的名稱是用 live 版同一列對回去的：中文名沿用國服譯名，查不到的保留英文。新技能本身的資料也是空的，所以只看得到它們的 ID、動作和數值，看不到名稱和效果。</p>
     </header>
 
     <div class="band">
@@ -529,12 +560,109 @@ code { font-family: var(--mono); }
     </div>
 
     <div class="band">
+      <h3 class="band__title"><span class="tier tier--A">確定</span>20 個現有職業都有新的技能動作</h3>
+      <div class="table-scroll">
+        <table class="maps">
+          <thead><tr><th scope="col">職業</th><th scope="col">benchmark 裡的新動作</th><th scope="col">live 版同類最大編號</th></tr></thead>
+          <tbody>
+            <tr><td>騎士</td><td><code>ability/swd_knight/abl036</code></td><td><code>abl033</code></td></tr>
+            <tr><td>戰士</td><td><code>ws/bt_2ax_emp/ws_s23</code></td><td><code>ws_s19</code></td></tr>
+            <tr><td>暗黑騎士</td><td><code>ws/bt_2sw_emp/ws_s24</code></td><td><code>ws_s22</code></td></tr>
+            <tr><td>絕槍戰士</td><td><code>ws/bt_2gb_emp/ws_s27</code></td><td><code>ws_s24</code></td></tr>
+            <tr><td>白魔法師</td><td><code>magic/cnj_white/mgc020</code></td><td><code>mgc022</code>（但沒有 020）</td></tr>
+            <tr><td>學者</td><td><code>magic/swl_summon/mgc049</code></td><td><code>mgc054</code>（但沒有 049）</td></tr>
+            <tr><td>占星術士</td><td><code>magic/2gl_astro/mgc034</code></td><td><code>mgc032</code></td></tr>
+            <tr><td>賢者</td><td><code>magic/2ff_sage/mgc031</code>、<code>mgc032</code></td><td><code>mgc038</code>（但沒有這兩個）</td></tr>
+            <tr><td>武僧</td><td><code>ws/bt_clw_clw/ws_s39</code></td><td><code>ws_s35</code></td></tr>
+            <tr><td>龍騎士</td><td><code>ability/2sp_dragoon/abl035</code>、<code>ws/bt_2sp_emp/ws_s34</code>–<code>ws_s36</code></td><td><code>abl032</code>、<code>ws_s25</code></td></tr>
+            <tr><td>忍者</td><td><code>ability/dgr_ninja/abl045</code></td><td><code>abl043</code></td></tr>
+            <tr><td>武士</td><td><code>ws/bt_2kt_emp/ws_s30</code></td><td><code>ws_s18</code></td></tr>
+            <tr><td>釤鐮客</td><td><code>ws/bt_2km_emp/ws_s32</code>、<code>ws_s34</code>、<code>ability/2km_reaper/abl025</code></td><td><code>ws_s27</code>、<code>abl019</code></td></tr>
+            <tr><td>蝰蛇劍士</td><td><code>ws/bt_bld_bld/ws_s41</code></td><td><code>ws_s37</code></td></tr>
+            <tr><td>吟遊詩人</td><td><code>ws/bt_2bw_emp/ws_s31</code>、<code>ws_s37</code>、<code>ws_s40</code></td><td><code>ws_s26</code></td></tr>
+            <tr><td>機工士</td><td><code>ws/bt_2gn_emp/ws_s31</code></td><td><code>ws_s27</code></td></tr>
+            <tr><td>舞者</td><td><code>ws/bt_chk_chk/ws_s33</code></td><td><code>ws_s28</code></td></tr>
+            <tr><td>黑魔法師</td><td><code>magic/thm_black/mgc035</code></td><td><code>mgc029</code></td></tr>
+            <tr><td>赤魔法師</td><td><code>ws/bt_2rp_emp/ws_s19</code>–<code>ws_s21</code></td><td><code>ws_s18</code></td></tr>
+            <tr><td>繪靈法師</td><td><code>magic/brs_pictomancer/mgc029</code>，另有新的詠唱動作 <code>battle/magic_pt15</code></td><td><code>mgc027</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">benchmark 動畫裡的 NPC 會用這些動作（技能表 #52883–52931、#53813–53815，都不是玩家技能，名稱也被清空了）。這批動作名稱都多了 <code>_bm</code> 結尾，上表省略；除了騎士的 abl036 和釤鐮客的 ws_s32，benchmark 裡都有對應的動作檔（.tmb）。同一批裡也有 live 版本來就有的動作，例如吟遊詩人的 <code>ws_s15</code>，那些不算。召喚師沒有新動作；學者這一招用的是秘術師、召喚師、學者共用的書類資料夾，詠唱動作是學者的。兩個新職業的技能動作見<a href="#jobs">新職業</a>。</p>
+    </div>
+
+    <div class="band">
+      <h3 class="band__title"><span class="tier tier--A">確定</span>新表 ActionScaling：技能數值隨等級提升，一路到 Lv110</h3>
+      <div class="table-scroll">
+        <table class="maps">
+          <thead><tr><th scope="col">技能</th><th scope="col">職業</th><th scope="col">ActionScaling 的數值</th><th scope="col">列</th></tr></thead>
+          <tbody>
+            <tr><td>Pitch Perfect</td><td>吟遊詩人</td><td>Lv52：100／220／360，其他目標少一半（50／110／180）</td><td><code>#2–7</code></td></tr>
+            <tr><td>Apex Arrow</td><td>吟遊詩人</td><td>Lv80：100、500 → Lv94：140、700</td><td><code>#8–9</code></td></tr>
+            <tr><td>Holy Spirit</td><td>騎士</td><td>Lv64：300 → Lv84：350 → Lv94：400</td><td><code>#23</code></td></tr>
+            <tr><td>Six-sided Star</td><td>武僧</td><td>Lv80：710 → Lv94：780</td><td><code>#29</code></td></tr>
+            <tr><td>Full Metal Field</td><td>機工士</td><td>Lv100：900 → <strong>Lv107：965</strong></td><td><code>#67</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">每列是「從 Lv X 起數值變成 Y」。live 版的技能說明裡有「Lv94 起威力變成多少」這種等級條件，用它算出每個等級說明裡的數字，再跟這張表比；上面幾列都對得上，所以這是威力這類的數值。全表 351 列、149 列有資料：28 列只對得上一個現有技能（上表是其中幾列），20 列對得上好幾招、分不出是哪一招（多半只有一個數字），85 列對不上，16 列從 Lv105 或 Lv110 才開始。</p>
+      <div class="cards">
+        <article class="card">
+          <h4>64 列到 Lv101–110 再提升</h4>
+          <p>這些列在 Lv100 以前就有數值，到 Lv101–110 又變高，例如上表的 Full Metal Field；只有 1 列到 Lv105 數字沒變。有一列 Lv100 是 1000、Lv109 變 1080，對得上暗黑騎士的 Disesteem 或龍騎士的 Starcross，分不出是哪一個。</p>
+          <ul class="tags"><li>加上下一張卡的 16 列，共 81 列有 Lv101–110 的數值</li></ul>
+        </article>
+        <article class="card">
+          <h4>16 列從 Lv105 或 Lv110 才開始</h4>
+          <p>現有技能最晚在 Lv100 學會，所以這些多半是新等級才學到的技能，或新等級才加上的效果。數值例如 Lv110 的 1770、1120、545，Lv105 的 700、350、175。</p>
+          <ul class="tags"><li>ActionScaling #36–61 之間 12 列</li><li>#125・#130・#143・#145</li></ul>
+        </article>
+        <article class="card card--C">
+          <h4>85 列對不上現有任何技能</h4>
+          <p>很多列有 4–7 個分段，落在 57、67、85、93 這種不整齊的等級，可能是改過的數值、新技能，或根本不是玩家技能，對不出是哪一招。另有 11 列在低等級都是 150，到 Lv100 才變成正式的數字，150 看起來像佔位值。</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="band">
+      <h3 class="band__title"><span class="tier tier--B">高可信</span>8 個職業多了一整組新技能 ID</h3>
+      <div class="table-scroll">
+        <table class="maps maps--nums">
+          <thead><tr><th scope="col">職業</th><th scope="col">新增技能 ID</th><th scope="col">其中職能用</th><th scope="col">職業自己的</th><th scope="col">live 版整套</th><th scope="col">主要 ID 段</th></tr></thead>
+          <tbody>
+            <tr><td>騎士</td><td>49</td><td>7</td><td>42</td><td>38</td><td><code>#43481–43509</code></td></tr>
+            <tr><td>戰士</td><td>34</td><td>7</td><td>27</td><td>32</td><td><code>#45309–45331</code></td></tr>
+            <tr><td>龍騎士</td><td>39</td><td>4</td><td>35</td><td>33</td><td><code>#45218–45250</code></td></tr>
+            <tr><td>吟遊詩人</td><td>37</td><td>5</td><td>32</td><td>34</td><td><code>#45251–45285</code></td></tr>
+            <tr><td>白魔法師</td><td>36</td><td>3</td><td>33</td><td>36</td><td><code>#45131–45164</code></td></tr>
+            <tr><td>黑魔法師</td><td>39</td><td>3</td><td>36</td><td>34</td><td><code>#47399–47432</code></td></tr>
+            <tr><td>學者</td><td>42</td><td>3</td><td>39</td><td>54*</td><td><code>#47259–47295</code></td></tr>
+            <tr><td>忍者</td><td>39</td><td>4</td><td>35</td><td>42</td><td><code>#47330–47365</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">資料表是 ClassJobActionUI（遊戲裡列出各職業技能的表）。「live 版整套」是基本職業加特職在這張表裡的技能數，*學者含秘術師的技能。新 ID 在 live 版是空白預留列，benchmark 的技能表裡也是空的，所以名稱、效果、威力都看不到。舊技能也都還在清單裡，所以不能說舊技能會被拿掉。其他 13 個戰鬥職業沒有新增。</p>
+      <div class="cards">
+        <article class="card card--B">
+          <h4>連段結構跟現在不一樣</h4>
+          <p>這張表記錄了連段位置和「升級成某招」的關係。騎士的範圍連段從 2 段變成 3 段，每段都有升級版；龍騎士連段的第 2、3 招各有 3 層升級，現在是 2 層；吟遊詩人、白魔法師、學者的新技能也有連段位置，現在這三個職業完全沒有。這是開發中的資料，正式版可能不同。</p>
+          <ul class="tags"><li>ComboTreeLayout</li><li>BaseAction</li></ul>
+        </article>
+        <article class="card card--B">
+          <h4>職能技能也有一組新 ID</h4>
+          <p><code>#45553–45566</code> 和 <code>#50468</code>、<code>#50562–50563</code> 這 17 個 ID 依職能分配：坦克 7 個、近戰 4 個、遠程物理 5 個、法系 3 個、治療 3 個，有些職能共用同一個 ID，例如 <code>#45556</code> 坦克、近戰、遠程都有。live 版這張表不列職能技能，所以這是新的；但它不一定列出全部職能技能，不能因此說職能技能變少。</p>
+          <ul class="tags"><li>#45553–45566</li><li>#50468・#50562–50563</li></ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="band">
       <h3 class="band__title"><span class="tier tier--A">確定</span>其他有直接資料證據的改動</h3>
       <div class="cards">
         <article class="card">
           <h4>中級加工、上級加工、精密製作被停用</h4>
-          <p>八個製作職業的這三招，都被改成 live 版停用列的格式：不屬於任何職業、等級 1、不耗 CP、圖示 786。精密製作的 Lv94 強化特性也被清空了。live 版有兩種先例：Piece by Piece、Standard Synthesis 是真的移除；上級加工、Byregot's Blessing、Rapid Synthesis 則是舊列停用、在新列重做。製作技能表另外新增了 32 列（剛好 8 個職業 × 4），但內容是空的，所以還看不出是哪一種。</p>
-          <ul class="tags"><li>CraftAction 24 列</li><li>Trait #548–555</li><li>CraftAction +32 列</li></ul>
+          <p>八個製作職業的這三招，都被改成 live 版停用列的格式：不屬於任何職業、等級 1、不耗 CP、圖示 786。精密製作的 Lv94 強化特性也被清空了。live 版有兩種先例：Piece by Piece、Standard Synthesis 是真的移除；上級加工、Byregot's Blessing、Rapid Synthesis 則是舊列停用、在新列重做。各職業的技能清單也拿掉了這三招，多了製作技能表新增的 4 招（8 個職業 × 4 = 32 列）：1 招排在進展類最後，1 招排在品質類的 Great Strides 前面，另外 2 招跟 Daring Touch 一樣不放在技能欄裡。新招的內容是空的，所以還是看不出這三招是移除還是重做。</p>
+          <ul class="tags"><li>CraftAction 24 列</li><li>Trait #548–555</li><li>CraftAction #100483–100514</li><li>ClassJobActionUI</li></ul>
         </article>
         <article class="card">
           <h4>採集量提升還在時不能再用</h4>
@@ -547,9 +675,19 @@ code { font-family: var(--mono); }
           <ul class="tags"><li>Status #2778</li><li>MaxStacks 10 → 15</li></ul>
         </article>
         <article class="card">
+          <h4>採集職業各多一個新技能</h4>
+          <p>技能清單裡，採礦工、園藝工各多一個新技能，排在 Luck of the Mountaineer、Luck of the Pioneer 後面；捕魚人多一個，插在 Identical Cast 和 Release 之間。三個都是 live 版沒有的新 ID，內容是空的。另外 ActionSetting（看起來是「接續技要不要取代原按鈕」的設定，現有 33 組，例如 Jump → Mirage Dive）多了兩組：採礦工 Solid Reason → Wise to the World、園藝工 Ageless Words → Wise to the World。</p>
+          <ul class="tags"><li>ClassJobActionUI</li><li>Action #52398・#52411・#52412</li><li>ActionSetting #34–35</li></ul>
+        </article>
+        <article class="card">
           <h4>坦克在職業表裡分成兩類</h4>
           <p>ClassJob 的 JobType 欄，live 版四個坦克都是 1。benchmark 裡戰士、暗黑騎士、絕槍戰士（和斧術士）改成新的 7，只有騎士（和劍術士）維持 1。補師本來就用這欄分成兩類：白魔法師、占星術士是 2，學者、賢者是 6。這個分類在遊戲裡用在哪裡，資料看不出來。</p>
           <ul class="tags"><li>ClassJob JobType</li><li>#21・#32・#37：1 → 7</li></ul>
+        </article>
+        <article class="card">
+          <h4>新表 ActionSkin：傳送和上坐騎的新演出</h4>
+          <p>技能表多了一欄，把「坐騎召喚」和「傳送」連到這張表，各有 2 組新演出：新的動作編號，加上 live 版沒有的傳送特效 <code>terepo_cast1</code>、<code>terepo_cast2</code>（另外還有 <code>pop_tlep2</code>、<code>pop_tlep3</code> 兩個新的傳送特效）。騎士的 Rage of Halone、Royal Authority 也連了一組，但指向的是現有動作，像是測試資料。看起來是可以替換技能演出的系統。</p>
+          <ul class="tags"><li>ActionSkin</li><li>Action #4・#5・#21・#3539</li><li>ActionCastVFX #909–910</li></ul>
         </article>
       </div>
     </div>
@@ -572,10 +710,20 @@ code { font-family: var(--mono); }
           <p>忍者 Lv62 特性 Shukiho（提高忍氣）的 Value 欄從 6 改成 0。說明裡寫的是忍氣 +5，跟 6 對不上，所以看不出這欄改了什麼。</p>
           <ul class="tags"><li>Trait #165</li><li>Value 6 → 0</li></ul>
         </article>
+        <article class="card card--C">
+          <h4>PvP 表多了兩個職業的位置</h4>
+          <p>PvPBaseParamValue 多了第 22、23 列。live 版的 21 列剛好對上現在能打 PvP 的 21 個戰鬥職業，所以多的兩列可能是給新職業的。PvPInitialSelectActionTrait 多了第 20、21 列，數值分別跟近戰、法系的列一樣，看起來是補上 7.0 的蝰蛇劍士和繪靈法師。</p>
+          <ul class="tags"><li>PvPBaseParamValue #22–23</li><li>PvPInitialSelectActionTrait #20–21</li></ul>
+        </article>
+        <article class="card card--C">
+          <h4>零星改動</h4>
+          <p>限定職業 Beastmaster 的技能替換表（ReplaceAction）那一列在 benchmark 是空的，可能只是 benchmark 拿掉的資料；寵物表（Pet）一個未命名欄位的值，從三個沒有名字的舊列移到 Eos 和 Carbuncle；ActionParam 改了 3 列、新增 37 列，但看不出是哪些技能在用。</p>
+          <ul class="tags"><li>ReplaceAction #44</li><li>Pet</li><li>ActionParam</li></ul>
+        </article>
       </div>
     </div>
 
-    <p class="not-new">benchmark 裡沒有 Lv101–110 的新技能和新特性：技能表新增的 3200 列只有 52 列有內容，而且都不是玩家技能；特性表新增的 178 列全是空的。職業表也沒有新增職業，所以兩個新職業的技能還不在資料裡。</p>
+    <p class="not-new">新技能的本體資料都是空的：技能表新增的 3200 列只有 52 列有內容，都是 benchmark 動畫裡 NPC 用的；特性表新增的 178 列全是空的；職業表也沒有新增職業。所以 Lv101–110 的新技能和兩個新職業的技能，只能從上面的技能 ID、動作和數值表看出它們存在，看不到名稱和效果。</p>
   </div>
 </section>
 
@@ -754,7 +902,7 @@ code { font-family: var(--mono); }
     <div class="method">
       <div>
         <h3>方法</h3>
-        <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。</p>
+        <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。技能相關的另外三步：資料表先對齊欄位、只比數值，避免 benchmark 清空的文字被當成改動；動作表（ActionTimeline）的動作名稱另外逐列比對；ActionScaling 則用 live 版技能說明裡的等級條件，算出每個等級的數字來對。</p>
       </div>
       <div>
         <h3>確認不是新內容</h3>
@@ -763,6 +911,8 @@ code { font-family: var(--mono); }
           <li>126000 號段的簡中、韓文圖示：國際服本來就沒有這兩種語言的版本。</li>
           <li>benchmark 服裝選單裡的 War Cloud's、Grand Champion's 等裝備，live 版本來就有。</li>
           <li>NPC 用的十字弓 w3332 和它的 NPC 動作，live 版都已經有了。</li>
+          <li>benchmark 動畫用的技能裡，有些動作只是 live 版現有動作加上 <code>_bm</code> 結尾，不算新動作。</li>
+          <li>配方等級表（RecipeLevelTable）的難度數字在 benchmark 全是佔位的 100，只有等級欄是真的。</li>
           <li>BaseParam 裡各裝備部位的屬性比例，在 benchmark 裡全被清成 0：是 benchmark 拿掉的資料，不是 8.0 的改動。</li>
           <li>排除的雜湊誤判：<code>ui/map/f7a3/06/f7a306_d.tex</code> 打開後格式是亂的；掃描時命中的 w3205/b0160、w3301/b0263 等，其實是動作檔、時間軸檔或貼圖。</li>
         </ul>
@@ -773,7 +923,7 @@ code { font-family: var(--mono); }
           <li>任務、道具、地名的文字幾乎都被清空了，拿不到新職業名、地名和劇情。</li>
           <li><code>.d</code> 包裡的 ex6 路徑跟主包一樣，但內容比較舊（10/01 的版本），用途不明。</li>
           <li>有 9 個 EXH、5 個 EXD 沒列在 root.exl 裡，大多是空的。</li>
-          <li>技能名稱和說明被清空了；威力不在客戶端資料裡，看不到傷害調整。</li>
+          <li>技能名稱和說明被清空了，新技能的本體資料也是空的。ActionScaling 只有 28 列能確定是哪個現有技能，其餘看不出是哪一招。</li>
           <li>比對基準只有國際服 2026.11.25 版。</li>
         </ul>
       </div>
