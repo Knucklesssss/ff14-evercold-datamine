@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
-<meta name="description" content="FF14 8.0 EVERCOLD benchmark 拆包整理（非官方）：新職業、34 套職業裝、44 件新武器、角色創建、新地圖與新圖示。">
+<meta name="description" content="FF14 8.0 EVERCOLD benchmark 拆包整理（非官方）：新職業、職業技能改動、34 套職業裝、44 件新武器、角色創建、新地圖、新怪物與新圖示。">
 <title>EVERCOLD｜FF14 8.0 benchmark 拆包整理（非官方）</title>
 <style>
 :root {
@@ -197,6 +197,7 @@ code { font-family: var(--mono); }
 .maps tbody tr:last-child > * { border-bottom: 0; }
 .maps code { font-size: 13px; color: var(--glacier); }
 .maps .dim { color: var(--silver); }
+.maps--nums th, .maps--nums td:not(:first-child) { white-space: nowrap; }
 .table-note { margin: 12px 0 0; font-size: 13.5px; color: var(--silver); }
 .table-scroll + .table-note + .cards { margin-top: 40px; }
 
@@ -262,6 +263,7 @@ code { font-family: var(--mono); }
   <nav class="bar__nav" aria-label="章節">
     <a href="#overview">結論</a>
     <a href="#jobs">新職業</a>
+    <a href="#skills">技能</a>
     <a href="#armory">職業裝</a>
     <a href="#weapons">武器</a>
     <a href="#charamake">創角</a>
@@ -284,6 +286,7 @@ code { font-family: var(--mono); }
     <ul class="ledger" aria-label="拆包摘要：證據與結論">
       <li><code>Lobby #680・RecipeLevelTable・GatheringItemLevelConvertTable・ActionScaling</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">等級上限 110<span class="tier tier--A">確定</span></span></li>
       <li><code>ResidentMotionType：bt_mko_mko・bt_2cb_emp</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">兩個新戰鬥職業：坦克、遠程物理<span class="tier tier--B">高可信</span></span></li>
+      <li><code>Action：Recast100ms</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">五個坦克減傷的冷卻縮短<span class="tier tier--A">確定</span></span></li>
       <li><code>ENpcBase #1059016–1059057：e0920–e0953</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">每個職業一套新裝，共 34 套<span class="tier tier--A">確定</span></span></li>
       <li><code>chara/weapon/：benchmark 有、live 沒有</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">44 件新武器模型<span class="tier tier--A">確定</span></span></li>
       <li><code>CharaMakeType：3536 欄 → 93 欄</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">角色創建系統大改<span class="tier tier--A">確定</span></span></li>
@@ -312,6 +315,12 @@ code { font-family: var(--mono); }
           <h4>等級上限 110</h4>
           <p>四個來源互相印證：Lobby 第 680 列寫「Job-specific Gear (Level 110)」（live 版是 Level 100，日、簡、韓文版也都改了）；RecipeLevelTable 第 800–910 列，職業等級一路到 110；GatheringItemLevelConvertTable 第 771–830 列對應 101–110；新增的 ActionScaling 表，等級分段也到 110。</p>
           <ul class="tags"><li>Lobby #680</li><li>RecipeLevelTable #800–910</li><li>GatheringItemLevelConvertTable #771–830</li><li>ActionScaling</li></ul>
+        </article>
+        <article class="card">
+          <h4>坦克減傷的冷卻時間縮短</h4>
+          <p>鐵壁和壁壘 90 秒 → 60 秒，神聖領域 420 秒 → 330 秒，行屍走肉 300 秒 → 270 秒，超火流星 360 秒 → 300 秒。另外三個製作技能的資料列被停用，捕魚人 Angler's Art 的疊層上限改成 15 層。</p>
+          <ul class="tags"><li>Action Recast100ms</li><li>CraftAction</li><li>Status #2778</li></ul>
+          <a class="more" href="#skills">看技能改動 →</a>
         </article>
         <article class="card">
           <h4>兩種全新的武器模型</h4>
@@ -494,7 +503,83 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section" id="armory">
+<section class="section" id="skills">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Job Actions</p>
+      <h2>職業技能改動</h2>
+      <p class="lede">把技能（Action）、製作技能（CraftAction）、特性（Trait）、狀態（Status）和職業（ClassJob）這幾張表跟 live 版逐列比對，只列數值真的不同的地方。名稱和說明文字在 benchmark 裡被清空了，下面的名稱是用 live 版同一列對回去的：中文名沿用國服譯名，查不到的保留英文。威力（傷害數值）本來就不在客戶端資料裡，所以看不到傷害調整。</p>
+    </header>
+
+    <div class="band">
+      <h3 class="band__title"><span class="tier tier--A">確定</span>坦克減傷的冷卻時間縮短</h3>
+      <div class="table-scroll">
+        <table class="maps maps--nums">
+          <thead><tr><th scope="col">技能</th><th scope="col">職業</th><th scope="col">live 版</th><th scope="col">benchmark</th><th scope="col">縮短</th><th scope="col">Action 列</th></tr></thead>
+          <tbody>
+            <tr><td>鐵壁 Rampart</td><td>坦克共通</td><td>90 秒</td><td>60 秒</td><td>30 秒</td><td><code>#7531</code></td></tr>
+            <tr><td>壁壘 Bulwark</td><td>騎士</td><td>90 秒</td><td>60 秒</td><td>30 秒</td><td><code>#22</code></td></tr>
+            <tr><td>神聖領域 Hallowed Ground</td><td>騎士</td><td>420 秒</td><td>330 秒</td><td>90 秒</td><td><code>#30</code></td></tr>
+            <tr><td>行屍走肉 Living Dead</td><td>暗黑騎士</td><td>300 秒</td><td>270 秒</td><td>30 秒</td><td><code>#3638</code></td></tr>
+            <tr><td>超火流星 Superbolide</td><td>絕槍戰士</td><td>360 秒</td><td>300 秒</td><td>60 秒</td><td><code>#16152</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">欄位是 Recast100ms（單位 0.1 秒）。所有玩家技能裡，冷卻時間有變的只有這五招；戰士的死鬥 Holmgang 維持 240 秒，其他坦克減傷、雪仇和親疏自行也都沒變。</p>
+    </div>
+
+    <div class="band">
+      <h3 class="band__title"><span class="tier tier--A">確定</span>其他有直接資料證據的改動</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>中級加工、上級加工、精密製作被停用</h4>
+          <p>八個製作職業的這三招，都被改成 live 版停用列的格式：不屬於任何職業、等級 1、不耗 CP、圖示 786。精密製作的 Lv94 強化特性也被清空了。live 版有兩種先例：Piece by Piece、Standard Synthesis 是真的移除；上級加工、Byregot's Blessing、Rapid Synthesis 則是舊列停用、在新列重做。製作技能表另外新增了 32 列（剛好 8 個職業 × 4），但內容是空的，所以還看不出是哪一種。</p>
+          <ul class="tags"><li>CraftAction 24 列</li><li>Trait #548–555</li><li>CraftAction +32 列</li></ul>
+        </article>
+        <article class="card">
+          <h4>採集量提升還在時不能再用</h4>
+          <p>園藝工的 Blessed Harvest、Blessed Harvest II 和採礦工的 King's Yield、King's Yield II，多了一個使用條件：「採集量提升」狀態（Gathering Yield Up）還在時不能用。這種條件在 live 版的意思是「某個狀態還在時不能用」，例如黑魔法師的 Ley Lines 在 Ley Lines 效果中不能再放。</p>
+          <ul class="tags"><li>Action #222・#224・#239・#241</li><li>SecondaryCostType 0 → 46</li><li>Status #219</li></ul>
+        </article>
+        <article class="card">
+          <h4>捕魚人的 Angler's Art 最多 15 層</h4>
+          <p>狀態 Angler's Art 的疊層上限從 10 層改成 15 層。它的圖示也換成一組新編號（217167 → 220241），應該是為了放多出來的層數圖。</p>
+          <ul class="tags"><li>Status #2778</li><li>MaxStacks 10 → 15</li></ul>
+        </article>
+        <article class="card">
+          <h4>坦克在職業表裡分成兩類</h4>
+          <p>ClassJob 的 JobType 欄，live 版四個坦克都是 1。benchmark 裡戰士、暗黑騎士、絕槍戰士（和斧術士）改成新的 7，只有騎士（和劍術士）維持 1。補師本來就用這欄分成兩類：白魔法師、占星術士是 2，學者、賢者是 6。這個分類在遊戲裡用在哪裡，資料看不出來。</p>
+          <ul class="tags"><li>ClassJob JobType</li><li>#21・#32・#37：1 → 7</li></ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="band">
+      <h3 class="band__title">數值有變，但看不出遊戲裡的效果</h3>
+      <div class="cards">
+        <article class="card card--C">
+          <h4>挑釁、突進和大召喚被歸成同一類</h4>
+          <p>挑釁、暗黑騎士的突進 Shadowstride、絕槍戰士的突進 Trajectory，以及召喚師的 Summon Bahamut、Summon Phoenix、Summon Solar Bahamut，技能表第 47 欄從 1 改成 0。這欄在社群欄位表（EXDSchema）裡還沒有名字。live 版裡一般攻擊技能是 1、自身增益是 2；武僧、龍騎士、蝰蛇劍士的突進，和召喚師召喚三神的技能，本來就是 0。</p>
+          <ul class="tags"><li>Action #7533・#36926・#36934</li><li>#7427・#25831・#36992</li><li>Unknown4：1 → 0</li></ul>
+        </article>
+        <article class="card card--C">
+          <h4>36 個技能、8 個狀態換了圖示編號</h4>
+          <p>騎士 7 個、武僧 13 個、占星術士 16 個技能，以及騎士、吟遊詩人各 4 個狀態，圖示都換到新的編號。新編號在 live 版沒有圖，benchmark 也沒有附職業技能的圖示，所以看不出有沒有重畫。</p>
+          <ul class="tags"><li>Action Icon</li><li>Status Icon</li></ul>
+        </article>
+        <article class="card card--C">
+          <h4>忍者特性 Shukiho 的數值欄改成 0</h4>
+          <p>忍者 Lv62 特性 Shukiho（提高忍氣）的 Value 欄從 6 改成 0。說明裡寫的是忍氣 +5，跟 6 對不上，所以看不出這欄改了什麼。</p>
+          <ul class="tags"><li>Trait #165</li><li>Value 6 → 0</li></ul>
+        </article>
+      </div>
+    </div>
+
+    <p class="not-new">benchmark 裡沒有 Lv101–110 的新技能和新特性：技能表新增的 3200 列只有 52 列有內容，而且都不是玩家技能；特性表新增的 178 列全是空的。職業表也沒有新增職業，所以兩個新職業的技能還不在資料裡。</p>
+  </div>
+</section>
+
+<section class="section section--alt" id="armory">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Armory</p>
@@ -541,7 +626,7 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section section--alt" id="weapons">
+<section class="section" id="weapons">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Weapons</p>
@@ -552,7 +637,7 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section" id="charamake">
+<section class="section section--alt" id="charamake">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Character Creation</p>
@@ -597,7 +682,7 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section section--alt" id="world">
+<section class="section" id="world">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">World</p>
@@ -635,7 +720,7 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section" id="monsters">
+<section class="section section--alt" id="monsters">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Bestiary</p>
@@ -646,7 +731,7 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section section--alt" id="icons">
+<section class="section" id="icons">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Interface</p>
@@ -660,7 +745,7 @@ code { font-family: var(--mono); }
   </div>
 </section>
 
-<section class="section" id="method">
+<section class="section section--alt" id="method">
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Method</p>
@@ -678,6 +763,7 @@ code { font-family: var(--mono); }
           <li>126000 號段的簡中、韓文圖示：國際服本來就沒有這兩種語言的版本。</li>
           <li>benchmark 服裝選單裡的 War Cloud's、Grand Champion's 等裝備，live 版本來就有。</li>
           <li>NPC 用的十字弓 w3332 和它的 NPC 動作，live 版都已經有了。</li>
+          <li>BaseParam 裡各裝備部位的屬性比例，在 benchmark 裡全被清成 0：是 benchmark 拿掉的資料，不是 8.0 的改動。</li>
           <li>排除的雜湊誤判：<code>ui/map/f7a3/06/f7a306_d.tex</code> 打開後格式是亂的；掃描時命中的 w3205/b0160、w3301/b0263 等，其實是動作檔、時間軸檔或貼圖。</li>
         </ul>
       </div>
@@ -687,6 +773,7 @@ code { font-family: var(--mono); }
           <li>任務、道具、地名的文字幾乎都被清空了，拿不到新職業名、地名和劇情。</li>
           <li><code>.d</code> 包裡的 ex6 路徑跟主包一樣，但內容比較舊（10/01 的版本），用途不明。</li>
           <li>有 9 個 EXH、5 個 EXD 沒列在 root.exl 裡，大多是空的。</li>
+          <li>技能名稱和說明被清空了；威力不在客戶端資料裡，看不到傷害調整。</li>
           <li>比對基準只有國際服 2026.11.25 版。</li>
         </ul>
       </div>
