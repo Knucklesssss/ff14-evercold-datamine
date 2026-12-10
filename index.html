@@ -651,7 +651,7 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
         <article class="card">
           <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>8</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>1</b><small>種修理材料</small></p></div>
           <h4>修理材料改成同一種新道具</h4>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>修理材料表（ItemRepairResource）在 live 版是 1–8 級暗物質，每級各用一種；benchmark 全部改成同一個新道具（#52738，live 版是空白列），7、8 級要 2 個，其他 1 個。修理價格表（ItemRepairPrice）的 101 列數字全部變小，例如 10 → 5、120 → 60，另外新增 10 列。隨機任務的職能獎勵表也有 2 列改了：獎勵從惰性炸裂狀晶簇 ×1、惰性多棱晶簇 ×2 換成兩個 live 版沒有的新道具，數量不變；領取條件的等級代號從 6（Lv90 以上）變成 7，照順序應該是 Lv100 以上。</p><ul class="tags"><li>ItemRepairResource</li><li>ItemRepairPrice</li><li>ContentRouletteRoleBonus</li></ul></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>修理材料表（ItemRepairResource）在 live 版是 1–8 級暗物質，每級各用一種；benchmark 全部改成同一個新道具（#52738，live 版是空白列），7、8 級要 2 個，其他 1 個。修理價格表（ItemRepairPrice）的 101 列數字全部變小，例如 10 → 5、120 → 60，另外新增 10 列。Lv91–92 的 87 件裝備（#41913–41999）修理等級從 8 改成 9，修理材料表也多了空的第 9、10 級；8 級暗物質（#33916）的價格欄也改了（PriceMid 280 → 99999、PriceLow 5 → 280）。隨機任務的職能獎勵表也有 2 列改了：獎勵從惰性炸裂狀晶簇 ×1、惰性多棱晶簇 ×2 換成兩個 live 版沒有的新道具，數量不變；領取條件的等級代號從 6（Lv90 以上）變成 7，照順序應該是 Lv100 以上。</p><ul class="tags"><li>ItemRepairResource</li><li>ItemRepairPrice</li><li>ContentRouletteRoleBonus</li></ul></div></details>
         </article>
         <article class="card">
           <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>795</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>925</b><small>裝等</small></p></div>
@@ -701,8 +701,26 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <div class="viz"><ul class="codes"><li>g_SamplerDecal1</li><li>g_SamplerDecal2</li><li>g_SamplerLipMask</li></ul></div>
           <h4>皮膚和頭髮的著色器多了新貼圖槽</h4>
           <p class="lead">對上創角的三層彩繪和唇形</p>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>benchmark 的皮膚著色器（skin.shpk）比 live 版多了 <code>g_SamplerDecal1</code>、<code>g_SamplerDecal2</code>、<code>g_SamplerLipMask</code> 三個貼圖槽，頭髮著色器（hair.shpk）也多了 <code>g_SamplerDecal1</code>、<code>g_SamplerDecal2</code>。這剛好對上創角新字串裡的「臉部彩繪變成三層」「唇形」和「頭髮分成底色、挑染、花紋三層」（高可信），表示新選項不只有介面文字，畫面那邊也做好了。</p><ul class="tags"><li>skin.shpk</li><li>hair.shpk</li></ul></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>benchmark 的皮膚著色器（skin.shpk）比 live 版多了 <code>g_SamplerDecal1</code>、<code>g_SamplerDecal2</code>、<code>g_SamplerLipMask</code> 三個貼圖槽，頭髮著色器（hair.shpk）也多了 <code>g_SamplerDecal1</code>、<code>g_SamplerDecal2</code>。這剛好對上創角新字串裡的「臉部彩繪變成三層」「唇形」和「頭髮分成底色、挑染、花紋三層」（高可信），表示新選項不只有介面文字，畫面那邊也做好了。主程式也多了對應的貼圖路徑，見創角區。</p><ul class="tags"><li>skin.shpk</li><li>hair.shpk</li></ul></div></details>
           <a class="more" href="#charamake">看創角的新選項 →</a>
+        </article>
+        <article class="card">
+          <div class="viz"><div class="stats"><p><b>276</b><span>個道具</span></p><p><b>264</b><span>個副本</span></p></div></div>
+          <h4>道具多了「從哪個副本拿」的資料</h4>
+          <p class="lead">新表 DistributionInfo：幻卡、圖騰、樂譜都有</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>benchmark 才有的新表 DistributionInfo，每列是一個道具，底下列出能拿到它的副本（ContentFinderCondition）。共 276 個道具、264 個副本：九宮幻卡 132 張、圖騰 41 個、樂譜 10 個，其他 93 個是 Gordian Manifesto 書頁、Faded Copy 系列之類的副本掉落物。內容對得上現有的取得方式，例如幻卡 Tonberry Card → the Wanderer's Palace 和它的 Hard 版、Lindwurm Card → AAC Heavyweight M4 和零式、Totem of Naught → the Unmaking (Extreme)、Mad Harlequin's Totem → Dancing Mad (Ultimate)。看起來 8.0 會在遊戲裡標出這些道具從哪個副本拿（推測）。</p><ul class="tags"><li>DistributionInfo</li><li>ContentFinderCondition</li></ul></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>10</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>42</b><small>個採集點有晶簇</small></p></div>
+          <h4>32 個採集點多了晶簇</h4>
+          <p class="lead">Lv60–100 的採集點，只多了晶簇</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>採集點表（GatheringPointBase）有 32 列改了：道具順序重排，再加一種晶簇（火 7、土 8、風 7、雷 6、冰 3、水 1），其他道具沒有增減。這 32 個採集點的等級是 Lv60（12 個）、70（6）、80（6）、90（4）、100（4）。有晶簇的採集點從 10 個變成 42 個。</p><ul class="tags"><li>GatheringPointBase</li><li>GatheringItem</li></ul></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><ul class="codes"><li>v7t1 VFX_001</li><li>v7f1_div12</li><li>v7f3_u0_furnace</li></ul></div>
+          <h4>場景會跟著任務進度改變</h4>
+          <p class="lead">16 組場景物件跟著新任務切換</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>場景切換表（ZoneSharedGroup）多了 16 組有內容的設定，每組寫「某個任務做到第幾步，就切換某個場景物件」，用到的任務（#71114–71210）在 live 版都還沒有。對得上 benchmark 場景檔的有 3 組：v7t1 城鎮的特效 <code>VFX_001</code>（任務 #71184）、v7f1 的一塊場景 <code>v7f1_div12</code>（#71124）、v7f3 的熔爐 <code>v7f3_u0_furnace</code>（#71162，在第二條分歧路線上）。其他 13 組在這 4 張新地圖的場景檔裡找不到對應物件。</p><ul class="tags"><li>ZoneSharedGroup #68–76</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -756,13 +774,13 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <div class="viz"><div class="branch"><p><code>#71129–71146</code><span aria-hidden="true"></span></p><p><code>#71147–71164</code><span aria-hidden="true"></span></p><p><code>#71165–71182</code><span aria-hidden="true"></span></p></div></div>
           <h4>一段分成三條路線的任務</h4>
           <p class="lead">三條路線，各 18 個新任務</p>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新表 QuestBranchGroup 有一組資料，分成三條，每條是 18 個連號的新任務：#71129–71146、#71147–71164、#71165–71182。主程式也多了任務腳本用的函式 <code>GetQuestBranchCompletedRoute</code>（已完成的路線）、<code>GetQuestBranchOrderValue</code> 和 <code>GetQuestFutureBranchOrderValue</code>（路線的順序），看起來是三條可以自己決定先後的任務路線（推測）。任務文字被清空了，看不出是不是主線。</p><ul class="tags"><li>QuestBranchGroup</li><li>Quest #71129–71182</li><li>GetQuestBranch*</li></ul></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新表 QuestBranchGroup 有一組資料，分成三條，每條是 18 個連號的新任務：#71129–71146、#71147–71164、#71165–71182。主程式也多了任務腳本用的函式 <code>GetQuestBranchCompletedRoute</code>（已完成的路線）、<code>GetQuestBranchOrderValue</code> 和 <code>GetQuestFutureBranchOrderValue</code>（路線的順序），看起來是三條可以自己決定先後的任務路線（推測）。任務文字被清空了，看不出是不是主線。另有新表 QuestBranchReward，列號剛好就是這 54 個任務，每個任務 3 格，內容全是空的，像是分支任務的獎勵設定（推測）。</p><ul class="tags"><li>QuestBranchGroup</li><li>QuestBranchReward</li><li>Quest #71129–71182</li><li>GetQuestBranch*</li></ul></div></details>
         </article>
         <article class="card card--B">
           <div class="viz"><ul class="codes"><li>v7fa_fan30_o0r1</li><li>v7fb_lockon01_c0a1</li></ul></div>
           <h4>v7fa、v7fb 是兩個新的討伐戰場地</h4>
           <p class="lead">跟 7.0 的 Everkeep（x6fa）同一種代號</p>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>live 版的場地代號，f 後面接數字的是野外（例如 x6f1–x6f3），接字母的幾乎都是討伐戰：7.0 的 y6fa 是 Worqor Lar Dor、x6fa 是 Everkeep、x6fb 是 Interphos。benchmark 新增 19 個範圍提示（Omen）和 14 個鎖定標記（Lockon），其中 4 個是這兩個場地專用的：<code>v7fa_fan30_o0r1</code>、<code>v7fa_fan120_50_0r1</code>、<code>v7fb_omen01_c0a1</code>、<code>v7fb_lockon01_c0a1</code>，所以這兩個場地確實有戰鬥。場景和特效檔都沒放進 benchmark。</p><ul class="tags"><li>Omen #780・#786</li><li>Lockon #728・#736</li></ul></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>live 版的場地代號，f 後面接數字的是野外（例如 x6f1–x6f3），接字母的幾乎都是討伐戰：7.0 的 y6fa 是 Worqor Lar Dor、x6fa 是 Everkeep、x6fb 是 Interphos。benchmark 新增 19 個範圍提示（Omen）和 14 個鎖定標記（Lockon），其中 4 個是這兩個場地專用的：<code>v7fa_fan30_o0r1</code>、<code>v7fa_fan120_50_0r1</code>、<code>v7fb_omen01_c0a1</code>、<code>v7fb_lockon01_c0a1</code>，所以這兩個場地確實有戰鬥。連線特效表（Channeling）也多了 3 個 v7fa 專用的：<code>chn_v7fa_eth_soil_r1</code>、<code>chn_v7fa_eth_rail_r1</code>、<code>chn_v7fa_eth_clock_r1</code>。場景和特效檔都沒放進 benchmark。</p><ul class="tags"><li>Omen #780・#786</li><li>Lockon #728・#736</li><li>Channeling #444–446</li></ul></div></details>
           <a class="more" href="#world">看地圖代號 →</a>
         </article>
         <article class="card card--B">
@@ -777,6 +795,26 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <p class="lead">坐騎表本身還是空的</p>
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>坐騎騎乘表（MountCustomize）的 #186–189 有依種族調整的騎乘縮放（例如 110、99、112），live 版的坐騎最多只用到 #184；#190–200 全是預設的 100，像預留的空位。坐騎表本身新增的 10 列是空的，所以看不出是哪幾隻坐騎。</p><ul class="tags"><li>MountCustomize #186–200</li></ul></div></details>
         </article>
+        <article class="card card--B">
+          <div class="viz"><ul class="codes"><li>contact%04d_c%04d_base.tex</li><li>g_SamplerIrisContactMask</li></ul></div>
+          <h4>瞳孔多一層「隱形眼鏡」貼圖</h4>
+          <p class="lead">每款依種族各有底色和遮罩</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式新增著色器參數 <code>g_SamplerIrisContactMask</code>、<code>g_SamplerIrisContactBaseColor</code>、<code>g_IrisConstantParam</code> 和開關 <code>EnableIrisContact</code>（On、Off、UvScroll），還有一組新的貼圖路徑 <code>chara/common/texture/contact/contact%04d_c%04d_base.tex</code> 和 <code>_mask.tex</code>：每款 contact 依種族代號各有一張底色、一張遮罩。live 版都沒有。參數名稱和貼圖路徑都指向疊在虹膜上的一層隱形眼鏡花紋（高可信）；UvScroll 字面是貼圖能捲動，花紋會不會動還是推測。benchmark 的眼睛著色器（iris.shpk）裡還沒有這些名稱，貼圖也沒放進來。</p><ul class="tags"><li>主程式字串</li><li>chara/common/texture/contact/</li></ul></div></details>
+          <a class="more" href="#charamake">看創角的新選項 →</a>
+        </article>
+        <article class="card card--B">
+          <div class="viz"><button class="plain zoomable" type="button" data-zoom="assets/maps/v7f3_tt1349.webp" data-caption="地圖 #1349 的 32 個新放置點疊在 v7f3 俯視圖上（1 像素約 1 公尺，上方是北）：金色是 NPC、藍色是物件、紅色是怪物、白色是其他"><img src="assets/maps/v7f3_tt1349_s.webp" alt="v7f3 北邊的營地和田野，新放置點標成彩色圓圈" loading="lazy"></button><p class="legend"><span><i style="--k:#e3b45a"></i>NPC</span><span><i style="--k:#5fb4e6"></i>物件</span><span><i style="--k:#e06a5a"></i>怪物</span><span><i style="--k:#e8e8e8"></i>其他</span></p></div>
+          <h4>v7f3 已經擺好 NPC</h4>
+          <p class="lead">地圖 #1349 的 32 個新放置點都落在 v7f3 上</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>位置表（Level）新增 135 個放置點，其中 32 個屬於地圖 #1349：20 個 NPC、6 個物件、1 個怪物、5 個其他點。#1349 在 benchmark 的地圖表裡是空的，但這 32 個點的 3D 座標，離 v7f3 場景物件的距離中位數只有 5.7 公尺；把點隨機平移 ±300 公尺再算是 38 公尺，換成另外三張新地圖是 99–216 公尺，所以 #1349 就是 v7f3（高可信）。其中 27 點集中在北邊的台地和東側田野，就是圖中這一角。另有 20 點屬於地圖 #1350，對不上已畫出的 4 張地圖；其餘 83 點加在舊區域，其中舊格利達尼亞就有 52 點。</p><ul class="tags"><li>Level</li><li>TerritoryType #1349</li><li>v7f3</li></ul></div></details>
+          <a class="more" href="#world">看 v7f3 俯視圖 →</a>
+        </article>
+        <article class="card card--B">
+          <div class="viz"><div class="stats"><p><b>#1353</b><span>新主城的地圖編號</span></p><p><b>+1・+3</b><span>玩家搜尋的地區、子地區</span></p></div></div>
+          <h4>新主城有旅館，玩家搜尋多了新地區</h4>
+          <p class="lead">新地區底下有 3 個子地區</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>benchmark 才有的新表 InnCityTransferFilter 列了 9 張地圖：8 個有旅館的主城（利姆薩・羅敏薩、烏爾達哈、格里達尼亞、伊修加德、黃金港、水晶都、舊薩雷安、圖萊尤拉）加上 #1353。#1353 在 live 和 benchmark 的地圖表裡都是空列，看起來就是 8.0 的新主城（高可信）。玩家搜尋的地區表（PlayerSearchLocation）多了 1 個地區、子地區表多了 3 個，名稱都是空的；原本排最後的「Elsewhere」往後挪了 1 位和 3 位，剛好空出新地區和 3 個子地區的位置。7.0 的 Tural 是 4 個子地區（Tuliyollal、Yok Tural、Xak Tural、Solution Nine）。</p><ul class="tags"><li>InnCityTransferFilter</li><li>PlayerSearchLocation #12</li><li>PlayerSearchSubLocation #36–38</li></ul></div></details>
+        </article>
       </div>
     </div>
 
@@ -787,12 +825,12 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <div class="viz"><ul class="codes"><li>BuildupGear*</li><li>AnywhereEquipEnhancement</li><li>LeveV2*</li><li>MakouCraftWorks*</li><li>Activity*</li><li>AutoMoveTerritoryLink</li></ul></div>
           <h4>新系統（只有表名）</h4>
           <p class="lead">內容大多是空的</p>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>BuildupGear*、AnywhereEquipEnhancement、LeveV2*、MakouCraftWorks*、Activity*、AutoMoveTerritoryLink。字面像可成長裝備、理符改版等，但內容大多是空的，全是看名字猜的。頭目連戰、任務分支和隨機任務獎勵的新表有資料，寫在上面。</p></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>BuildupGear*、AnywhereEquipEnhancement、LeveV2*、MakouCraftWorks*、Activity*、AutoMoveTerritoryLink。字面像可成長裝備、理符改版等，但內容大多是空的，全是看名字猜的。其中 MakouCraftWorks 在主程式也多了對應的介面 <code>MakouCraftworksSupply</code>，跟 live 版交納製作品的 <code>SharlayanCraftworksSupply</code> 等介面同一種命名，像是新的交納玩法（推測）；這兩張表本身是空的。頭目連戰、任務分支和隨機任務獎勵的新表有資料，寫在上面。</p></div></details>
         </article>
         <article class="card card--C">
           <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>12</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>18</b><small>列（MateriaGrade）</small></p></div>
           <h4>魔晶石可能有新等級</h4>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>Materia 表從 33 欄變成 65 欄、從 1417 列變成 4012 列；MateriaGrade 從 12 列變成 18 列。</p></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>Materia 表從 33 欄變成 65 欄、從 1417 列變成 4012 列；MateriaGrade 從 12 列變成 18 列。MateriaGrade 的取回率欄（ReturnRate）XI 從 80 改成 100、XII 從 40 改成 100；另外多了一組禁斷成功率，VI、VIII、X、XII 這幾級在 live 只有第 1 個禁斷位置有機率（17%），新的這組第 2–4 個位置也有 10、7、5%，用途不明。機率陣列也都從 4 格加長成 5 格，第 5 格目前都是 0。</p></div></details>
         </article>
         <article class="card card--C">
           <div class="viz"><dl class="tally"><div><dt>任務</dt><dd>+307</dd></div><div><dt>副本設定</dt><dd>+270</dd></div><div><dt>地名</dt><dd>+189</dd></div><div><dt>眼鏡</dt><dd>+120</dd></div><div><dt>以太之光</dt><dd>+40</dd></div><div><dt>稱號</dt><dd>+31</dd></div><div><dt>寵物</dt><dd>+24</dd></div><div><dt>坐騎</dt><dd>+10</dd></div><div><dt>情感動作</dt><dd>+10</dd></div></dl></div>
@@ -830,14 +868,21 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了 <code>ColorantPet</code>、<code>ColorantColoringSelectorPet</code> 兩個介面名稱；live 版只有替裝備染色的 <code>ColorantColoringSelector</code>。另外寵物表（Pet）有一欄的值在 benchmark 改到寶石獸（0）和朝日小仙女（1），像是可染色寵物的編號。介面檔沒放進 benchmark，只能從名稱推。</p><ul class="tags"><li>ColorantPet</li><li>Pet</li></ul></div></details>
         </article>
         <article class="card card--C">
-          <div class="viz"><ul class="codes"><li>g_SamplerIrisContactMask</li><li>EnableIrisContactUvScroll</li></ul></div>
-          <h4>瞳孔可能多一層會動的花紋</h4>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式新增 <code>g_SamplerIrisContactMask</code>、<code>g_SamplerIrisContactBaseColor</code>、<code>g_IrisConstantParam</code> 三個著色器參數，和開關 <code>EnableIrisContact</code>（On、Off、UvScroll），live 版都沒有。字面是疊在虹膜上的一層：一張遮罩、一張底色，貼圖還能捲動。不過 benchmark 的眼睛著色器（iris.shpk）裡還沒有這些名稱，只有程式這邊先準備好了。</p><ul class="tags"><li>主程式字串</li><li>iris.shpk</li></ul></div></details>
-        </article>
-        <article class="card card--C">
           <div class="viz"><ul class="codes"><li>MapType #6</li><li>Map #1295–1297</li></ul></div>
           <h4>多了一種新的地圖類型</h4>
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>地圖類型表（MapType）多了第 6 種，指向新地圖 #1295；MapExclusive 也多了「類型 2」的 3 張地圖 #1295–1297。live 版這張表只有「類型 1」，是艾歐澤亞、源初世界和海德林的世界地圖。這 3 張地圖在 benchmark 是空的，可能是新地區的總覽地圖。</p><ul class="tags"><li>MapType #6</li><li>MapExclusive #4–6</li></ul></div></details>
+        </article>
+        <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>cft_spbase0c</li><li>gat_fvr_01c</li><li>fis_gizibaku0c</li></ul></div>
+          <h4>製作、採集、釣魚各有新特效</h4>
+          <p class="lead">只有檔名，特效檔沒放進來</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了 5 個生活職業特效的路徑，兩邊的遊戲檔裡都沒有這些檔案：製作 <code>cft_spbase0c</code>、<code>cft_spbase_b_0c</code>，採集 <code>gat_bst_01c</code>、<code>gat_fvr_01c</code>，釣魚 <code>fis_gizibaku0c</code>。它們跟 live 版已有的製作、採集、釣魚特效列在一起，都在 <code>vfx/live/</code> 底下。名字的意思看不出來（bst、fvr 字面像 boost、fever，只是猜測）。</p><ul class="tags"><li>主程式字串</li><li>vfx/live/</li></ul></div></details>
+        </article>
+        <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>MDGActionInfo</li><li>MDGCastBar</li></ul></div>
+          <h4>新玩法代號 MDG</h4>
+          <p class="lead">有自己的技能資訊和詠唱條</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了 <code>MDGActionInfo</code> 和 <code>MDGCastBar</code> 兩個介面名稱，live 版沒有任何 MDG 開頭的介面。live 版特殊玩法的介面都用自己的代號開頭，例如無人島的 MJI、Occult Crescent 的 MKD。MDG 有自己的技能資訊和詠唱條，像是要用專用技能的新玩法，但看不出是什麼內容。</p><ul class="tags"><li>主程式字串</li></ul></div></details>
         </article>
         <article class="card card--C">
           <div class="viz"><ul class="codes"><li>Treasure +65</li><li>JournalGenre</li><li>IsQuestSkipped</li><li>InstanceContentType #24</li></ul></div>
@@ -998,7 +1043,7 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           </tbody>
         </table>
       </div>
-      <p class="table-note">欄位是 Recast100ms（單位 0.1 秒）。所有玩家技能裡，冷卻時間有變的只有這五招；戰士的死鬥維持 240 秒，其他坦克減傷、雪仇和親疏自行也都沒變。</p></div></details>
+      <p class="table-note">欄位是 Recast100ms（單位 0.1 秒）。所有玩家技能裡，冷卻時間有變的只有這五招；戰士的死鬥維持 240 秒，其他坦克減傷、雪仇和親疏自行也都沒變。整張技能表也逐列比過：玩家技能的詠唱時間一個都沒改，充能次數（MaxCharges）和冷卻群組也沒改；PvP、青魔法師、馴獸師的技能一欄都沒動。時間有改的另外只有 3 個 NPC 招式：#17329 Sanctified Stone 詠唱 0 → 5 秒、#49377 Smashing Stamp 詠唱 2.6 → 2.0 秒（ExtraCastTime 0.4 → 1.0 秒，加起來一樣是 3 秒）、#50514「残影」冷卻 30 → 0 秒。</p></div></details>
     </div>
 
     <div class="band">
@@ -1070,6 +1115,104 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
 
 
     <div class="band">
+      <h3 class="band__title"><span class="tier tier--A">確定</span>新招式的詠唱和動作時間</h3>
+      <div class="cards">
+        <article class="card">
+          <div class="viz"><ul class="bars" aria-label="新招式的詠唱時間（秒）"><li title="2cb 三級極限技（#52930）：4.5 秒"><span>極限技</span><span class="bars__t"><i style="--v:100.0%"></i></span><b>4.5 秒</b></li><li title="2cb 的 mgc001（#52929）：3 秒"><span>2cb</span><span class="bars__t"><i style="--v:66.7%"></i></span><b>3 秒</b></li><li title="繪靈法師 mgc029（#52927）：3 秒"><span>繪靈</span><span class="bars__t"><i style="--v:66.7%"></i></span><b>3 秒</b></li><li title="黑魔法師 mgc035（#52922）：2 秒"><span>黑魔</span><span class="bars__t"><i style="--v:44.4%"></i></span><b>2 秒</b></li><li title="mko 的 mgc001（#52892）：1.5 秒"><span>mko</span><span class="bars__t"><i style="--v:33.3%"></i></span><b>1.5 秒</b></li><li title="學者 mgc049（#52898）：1.5 秒"><span>學者</span><span class="bars__t"><i style="--v:33.3%"></i></span><b>1.5 秒</b></li><li title="白魔法師 mgc006（#52897，live 現有動作）：1.5 秒"><span>白魔</span><span class="bars__t"><i style="--v:33.3%"></i></span><b>1.5 秒</b></li></ul></div>
+          <h4>7 個新招式要詠唱</h4>
+          <p class="lead">最長是 2cb 的三級極限技 4.5 秒</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>benchmark 新增的 52 個招式列（#52883–53815）裡，有詠唱時間的是 7 個：2cb 三級極限技 4.5 秒、2cb 的 mgc001 3.0 秒、繪靈法師 mgc029 3.0 秒、黑魔法師 mgc035 2.0 秒，mko 的 mgc001、學者 mgc049、白魔法師 mgc006 各 1.5 秒（白魔這列用的是 live 現有的動作，沒有 _bm 新版），其他都是瞬發。這些是 benchmark 過場用的 NPC 版本，冷卻、充能、消耗和學習等級全是空的，所以看不到新招式的冷卻時間。</p><ul class="tags"><li>Action #52883–53815</li><li>Cast100ms</li></ul></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><ul class="codes"><li>mko 1000 ms</li><li>繪靈 3233 ms</li><li>2cb 1133 ms</li><li>極限技 2267 ms</li></ul></div>
+          <h4>4 個新的詠唱動作</h4>
+          <p class="lead">詠唱動作表原本空著的 #197–200 填上了</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>詠唱動作表（ActionCastTimeline）在 live 版空著的 #197–200，benchmark 填進了新的詠唱動作，括號裡是起手段的長度：<code>battle/magic_mko_start_bm</code>（1000 ms）、<code>battle/magic_pt15_start_bm</code>（繪靈法師，3233 ms）、<code>battle/magic_zph_start_bm</code>（2cb，1133 ms）、<code>limitbreak/lbk_zephyr_start_bm</code>（2cb 極限技，2267 ms）。從命名看，接在後面的循環段分別是 2000、2400、1167、1000 ms。#198–200 還掛了詠唱特效；mko 的招式另外透過 ActionCastVFX 掛了詠唱特效 <code>bpb_mgc01_cast_c0k1</code>。</p><ul class="tags"><li>ActionCastTimeline #197–200</li><li>ActionCastVFX</li></ul></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><div class="stats"><p><b>6</b><span>招時間軸跟現有技能一樣</span></p><p><b>11</b><span>招身體動畫跟現有技能相同</span></p></div></div>
+          <h4>不少新動作的時間跟現有技能一樣</h4>
+          <p class="lead">赤魔三招、龍騎兩招、學者一招，格數完全相同</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>時間軸總長跟網站對照的 live 技能完全相同的有 6 招：赤魔法師 ws_s19、ws_s20、ws_s21（對照魔回刺 59 格、魔交擊斬 57 格、魔連攻 63 格），龍騎士 ws_s34、ws_s36（龍眼蒼穹 64 格、雲蒸龍變 82 格），學者 mgc049（鼓舞激勵之策 70 格，音效也在同一格）。42 個有身體動畫的技能和極限技動作裡，11 個跟 live 現有技能逐位元組相同，例如占星術士的新動作用的就是星體爆轟的動作。其餘 31 個是新的或另存的動畫，長度 1533–3533 ms，中位數 2333 ms。</p><ul class="tags"><li>.tmb</li><li>.pap</li></ul></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><ul class="codes"><li>黑魔 4667 ms</li><li>賢者 4333 ms</li><li>戰士 3533 ms</li></ul></div>
+          <h4>3 招的時間軸比對照技能長 1 秒以上</h4>
+          <p class="lead">不代表硬直比較長</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>黑魔法師 mgc035 的時間軸 4667 ms（對照核爆 2000 ms、耀星 1500 ms）、賢者 mgc031 4333 ms（對照箭毒 2867 ms）、戰士 ws_s23 3533 ms（對照重劈 1400 ms，這招連身體動畫也是 3533 ms）。時間軸總長是動作檔記的長度，有時比最後一個事件長很多（黑魔這招最後一個事件在 1133 ms），所以只能說動作檔比較長，看不出實際出手或硬直有沒有變長。</p><ul class="tags"><li>.tmb</li></ul></div></details>
+        </article>
+      </div>
+      <details class="ev ev--panel"><summary>看全部 60 個動作的時間</summary><div class="ev__body"><div class="table-scroll">
+        <table class="maps maps--wide">
+          <thead><tr><th scope="col">動作檔</th><th scope="col">職業</th><th scope="col">類別</th><th scope="col">詠唱</th><th scope="col">身體動畫（ms）</th><th scope="col">時間軸（ms）</th><th scope="col">對照的 live 技能（時間軸 ms）</th></tr></thead>
+          <tbody>
+            <tr><td><code>ability/2cb_zephyr/abl007_bm</code></td><td>新遠程物理 2cb</td><td>技能</td><td>瞬發</td><td>2333</td><td>3000</td><td>—</td></tr>
+            <tr><td><code>ability/2km_reaper/abl004_bm</code></td><td>釤鐮客</td><td>技能</td><td>瞬發</td><td>3100</td><td>3100</td><td>身體動畫同夜遊魂衣</td></tr>
+            <tr><td><code>ability/2km_reaper/abl025_bm</code></td><td>釤鐮客</td><td>技能</td><td>瞬發</td><td>2267</td><td>2400</td><td>暴食 3200、祭牲 1667</td></tr>
+            <tr><td><code>ability/2sp_dragoon/abl029_bm</code></td><td>龍騎士</td><td>技能</td><td>瞬發</td><td>1367</td><td>1600</td><td>身體動畫同高跳、跳躍</td></tr>
+            <tr><td><code>ability/2sp_dragoon/abl035_bm</code></td><td>龍騎士</td><td>技能</td><td>瞬發</td><td>2333</td><td>2800</td><td>—</td></tr>
+            <tr><td><code>ability/dgr_ninja/abl045_bm</code></td><td>忍者</td><td>技能</td><td>瞬發</td><td>2133</td><td>2100</td><td>火遁之術 2267、劫火滅卻之術 1633</td></tr>
+            <tr><td><code>ability/mko_bastion/abl001_bm</code></td><td>新坦克 mko</td><td>技能</td><td>瞬發</td><td>2000</td><td>2000</td><td>—</td></tr>
+            <tr><td><code>ability/mko_bastion/abl007_bm</code></td><td>新坦克 mko</td><td>技能</td><td>瞬發</td><td>2233</td><td>2400</td><td>—</td></tr>
+            <tr><td><code>ability/pvp_common/abl024_start_bm</code></td><td>PvP 共通</td><td>起手／循環段</td><td>瞬發</td><td>3633</td><td>3633</td><td>—</td></tr>
+            <tr><td><code>ability/pvp_common/abl025_loop_bm</code></td><td>PvP 共通</td><td>起手／循環段</td><td>—</td><td>100</td><td>100</td><td>—</td></tr>
+            <tr><td><code>ability/swd_knight/abl020_start_bm</code></td><td>騎士</td><td>起手／循環段</td><td>瞬發</td><td>2500</td><td>—</td><td>身體動畫同武裝戍衛</td></tr>
+            <tr><td><code>ability/swd_knight/abl021_loop_bm</code></td><td>騎士</td><td>起手／循環段</td><td>—</td><td>1500</td><td>1500</td><td>—</td></tr>
+            <tr><td><code>ability/swd_knight/abl036_bm</code></td><td>騎士</td><td>技能</td><td>瞬發</td><td>2333</td><td>—</td><td>聖光幕簾 2200</td></tr>
+            <tr><td><code>battle/idle_rrp_bm</code></td><td>—</td><td>待機動作</td><td>—</td><td>—</td><td>3133</td><td>—</td></tr>
+            <tr><td><code>battle/magic_mko_loop_bm</code></td><td>新坦克 mko</td><td>詠唱動作</td><td>—</td><td>—</td><td>2000</td><td>—</td></tr>
+            <tr><td><code>battle/magic_mko_start_bm</code></td><td>新坦克 mko</td><td>詠唱動作</td><td>—</td><td>1000</td><td>1000</td><td>—</td></tr>
+            <tr><td><code>battle/magic_pt15_loop_bm</code></td><td>繪靈法師</td><td>詠唱動作</td><td>—</td><td>2400</td><td>2400</td><td>—</td></tr>
+            <tr><td><code>battle/magic_pt15_start_bm</code></td><td>繪靈法師</td><td>詠唱動作</td><td>—</td><td>833、2400</td><td>3233</td><td>—</td></tr>
+            <tr><td><code>battle/magic_zph_loop_bm</code></td><td>新遠程物理 2cb</td><td>詠唱動作</td><td>—</td><td>1167</td><td>1167</td><td>—</td></tr>
+            <tr><td><code>battle/magic_zph_start_bm</code></td><td>新遠程物理 2cb</td><td>詠唱動作</td><td>—</td><td>1133</td><td>1133</td><td>—</td></tr>
+            <tr><td><code>limitbreak/lbk_zephyr_loop_bm</code></td><td>新遠程物理 2cb</td><td>極限技</td><td>—</td><td>—</td><td>1000</td><td>—</td></tr>
+            <tr><td><code>limitbreak/lbk_zephyr_lv3_bm</code></td><td>新遠程物理 2cb</td><td>極限技</td><td>4.5 秒</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td><code>limitbreak/lbk_zephyr_start_bm</code></td><td>新遠程物理 2cb</td><td>極限技</td><td>—</td><td>—</td><td>2267</td><td>—</td></tr>
+            <tr><td><code>magic/2cb_zephyr/mgc001_bm</code></td><td>新遠程物理 2cb</td><td>技能</td><td>3 秒</td><td>1700</td><td>2333</td><td>—</td></tr>
+            <tr><td><code>magic/2ff_sage/mgc018_bm</code></td><td>賢者</td><td>技能</td><td>瞬發</td><td>1933</td><td>2700</td><td>身體動畫同箭毒、箭毒II</td></tr>
+            <tr><td><code>magic/2ff_sage/mgc031_bm</code></td><td>賢者</td><td>技能</td><td>瞬發</td><td>1900</td><td>4333</td><td>箭毒 2867</td></tr>
+            <tr><td><code>magic/2ff_sage/mgc032_bm</code></td><td>賢者</td><td>技能</td><td>瞬發</td><td>1600</td><td>2333</td><td>均衡注藥III 4033</td></tr>
+            <tr><td><code>magic/2gl_astro/mgc034_bm</code></td><td>占星術士</td><td>技能</td><td>瞬發</td><td>1500</td><td>1500</td><td>身體動畫同星體爆轟；大宇宙 2467</td></tr>
+            <tr><td><code>magic/brs_pictomancer/mgc029_bm</code></td><td>繪靈法師</td><td>技能</td><td>3 秒</td><td>2500</td><td>2300</td><td>絨球彩繪 1500、星空彩繪 1500、重錘彩繪 1667</td></tr>
+            <tr><td><code>magic/cnj_white/mgc006_bm</code></td><td>白魔法師</td><td>技能</td><td>瞬發</td><td>1533</td><td>1533</td><td>—</td></tr>
+            <tr><td><code>magic/cnj_white/mgc020_bm</code></td><td>白魔法師</td><td>技能</td><td>瞬發</td><td>2500</td><td>2500</td><td>天輝 2200</td></tr>
+            <tr><td><code>magic/mko_bastion/mgc001_bm</code></td><td>新坦克 mko</td><td>技能</td><td>1.5 秒</td><td>2267</td><td>2133</td><td>—</td></tr>
+            <tr><td><code>magic/swl_summon/mgc049_bm</code></td><td>學者</td><td>技能</td><td>1.5 秒</td><td>1667</td><td>2333</td><td>鼓舞激勵之策 2333、醫術 1667</td></tr>
+            <tr><td><code>magic/thm_black/mgc035_bm</code></td><td>黑魔法師</td><td>技能</td><td>2 秒</td><td>2533</td><td>4667</td><td>核爆 2000、耀星 1500</td></tr>
+            <tr><td><code>mon_sp/d1090/mon_sp008_bm</code></td><td>怪物</td><td>怪物招式</td><td>瞬發</td><td>—</td><td>4000</td><td>—</td></tr>
+            <tr><td><code>mon_sp/m7102/mon_sp006_bm</code></td><td>怪物</td><td>怪物招式</td><td>瞬發</td><td>—</td><td>4667</td><td>—</td></tr>
+            <tr><td><code>ws/bt_2ax_emp/ws_s23_bm</code></td><td>戰士</td><td>技能</td><td>瞬發</td><td>3533</td><td>3533</td><td>重劈 1400</td></tr>
+            <tr><td><code>ws/bt_2bw_emp/ws_s15_bm</code></td><td>吟遊詩人</td><td>技能</td><td>瞬發</td><td>2000</td><td>2333</td><td>身體動畫同輝煌箭、爆發射擊、強力射擊</td></tr>
+            <tr><td><code>ws/bt_2bw_emp/ws_s31_bm</code></td><td>吟遊詩人</td><td>技能</td><td>瞬發</td><td>2067</td><td>2067</td><td>—</td></tr>
+            <tr><td><code>ws/bt_2bw_emp/ws_s37_bm</code></td><td>吟遊詩人</td><td>技能</td><td>瞬發</td><td>2000</td><td>2000</td><td>—</td></tr>
+            <tr><td><code>ws/bt_2bw_emp/ws_s40_bm</code></td><td>吟遊詩人</td><td>技能</td><td>瞬發</td><td>2500</td><td>2500</td><td>—</td></tr>
+            <tr><td><code>ws/bt_2gb_emp/ws_s27_bm</code></td><td>絕槍戰士</td><td>技能</td><td>瞬發</td><td>2367</td><td>2367</td><td>利刃斬 2000</td></tr>
+            <tr><td><code>ws/bt_2gn_emp/ws_s31_bm</code></td><td>機工士</td><td>技能</td><td>瞬發</td><td>—</td><td>2667</td><td>全金屬爆發 2700</td></tr>
+            <tr><td><code>ws/bt_2km_emp/ws_s14_bm</code></td><td>釤鐮客</td><td>技能</td><td>瞬發</td><td>3100</td><td>3100</td><td>身體動畫同交錯收割</td></tr>
+            <tr><td><code>ws/bt_2km_emp/ws_s32_bm</code></td><td>釤鐮客</td><td>技能</td><td>瞬發</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td><code>ws/bt_2km_emp/ws_s34_bm</code></td><td>釤鐮客</td><td>技能</td><td>瞬發</td><td>2567</td><td>2267</td><td>—</td></tr>
+            <tr><td><code>ws/bt_2kt_emp/ws_s30_bm</code></td><td>武士</td><td>技能</td><td>瞬發</td><td>3000</td><td>3000</td><td>刃風 2133</td></tr>
+            <tr><td><code>ws/bt_2rp_emp/ws_s19_bm</code></td><td>赤魔法師</td><td>技能</td><td>瞬發</td><td>1967</td><td>1967</td><td>身體動畫同回刺、魔回刺；魔回刺 1967</td></tr>
+            <tr><td><code>ws/bt_2rp_emp/ws_s20_bm</code></td><td>赤魔法師</td><td>技能</td><td>瞬發</td><td>1900</td><td>1900</td><td>身體動畫同交擊斬、魔交擊斬；魔交擊斬 1900</td></tr>
+            <tr><td><code>ws/bt_2rp_emp/ws_s21_bm</code></td><td>赤魔法師</td><td>技能</td><td>瞬發</td><td>2100</td><td>2100</td><td>身體動畫同魔連攻；魔連攻 2100</td></tr>
+            <tr><td><code>ws/bt_2sp_emp/ws_s34_bm</code></td><td>龍騎士</td><td>技能</td><td>瞬發</td><td>2133</td><td>2133</td><td>身體動畫同龍眼蒼穹；龍眼蒼穹 2133</td></tr>
+            <tr><td><code>ws/bt_2sp_emp/ws_s35_bm</code></td><td>龍騎士</td><td>技能</td><td>瞬發</td><td>2067</td><td>2067</td><td>山境酷刑 2167</td></tr>
+            <tr><td><code>ws/bt_2sp_emp/ws_s36_bm</code></td><td>龍騎士</td><td>技能</td><td>瞬發</td><td>2667</td><td>2733</td><td>身體動畫同雲蒸龍變；雲蒸龍變 2733</td></tr>
+            <tr><td><code>ws/bt_2sw_emp/ws_s24_bm</code></td><td>暗黑騎士</td><td>技能</td><td>瞬發</td><td>2833</td><td>2833</td><td>重斬 3000</td></tr>
+            <tr><td><code>ws/bt_bld_bld/ws_s41_bm</code></td><td>蝰蛇劍士</td><td>技能</td><td>瞬發</td><td>2433</td><td>2733</td><td>—</td></tr>
+            <tr><td><code>ws/bt_chk_chk/ws_s33_bm</code></td><td>舞者</td><td>技能</td><td>瞬發</td><td>2500</td><td>3000</td><td>瀑瀉 2367</td></tr>
+            <tr><td><code>ws/bt_clw_clw/ws_s39_bm</code></td><td>武僧</td><td>技能</td><td>瞬發</td><td>2633</td><td>2833</td><td>連擊 2333</td></tr>
+            <tr><td><code>ws/bt_mko_mko/ws_s01_bm</code></td><td>新坦克 mko</td><td>技能</td><td>瞬發</td><td>2333</td><td>2333</td><td>—</td></tr>
+            <tr><td><code>ws/bt_mko_mko/ws_s02_bm</code></td><td>新坦克 mko</td><td>技能</td><td>瞬發</td><td>2333</td><td>2333</td><td>—</td></tr>
+            <tr><td><code>ws/bt_mko_mko/ws_s03_bm</code></td><td>新坦克 mko</td><td>技能</td><td>瞬發</td><td>2900</td><td>2900</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">詠唱來自技能表的 Cast100ms；身體動畫是 .pap 裡 Havok 動畫的長度；時間軸是 .tmb 檔頭記的總長（每秒 30 格）。兩個解析器都先用 live 版驗證過：945 個技能動作檔全部解析成功，734 個身體動畫檔的 778 段長度全部吻合。這些都是客戶端的動畫資料，不是伺服器端的動畫硬直；新招式的冷卻、充能在 benchmark 裡是空的。</p></div></details>
+    </div>
+
+    <div class="band">
       <h3 class="band__title"><span class="tier tier--A">確定</span>新表 ActionScaling：技能數值隨等級提升，一路到 Lv110</h3>
       <figure class="panel"><figcaption class="panel__cap">149 列有數值，對上現有技能的只有 23 列</figcaption><div class="seg" style="--cols:23fr 18fr 108fr" role="img" aria-label="ActionScaling 149 列有數值的列：23 列對上現有技能，18 列分不出或不算，108 列對不上"><span style="--k:#c2963f;--t:var(--night)" title="對上現有技能：23（15%）">23</span><span style="--k:#8b98a3;--t:var(--night)" title="分不出或不算：18（12%）">18</span><span style="--k:#4c9cd2;--t:var(--night)" title="對不上現有技能：108（72%）">108</span></div><p class="legend"><span><i style="--k:#c2963f"></i>對上現有技能</span><span><i style="--k:#8b98a3"></i>分不出或不算</span><span><i style="--k:#4c9cd2"></i>對不上現有技能</span></p></figure>
       <figure class="panel"><figcaption class="panel__cap">對上的 13 個現有技能，Lv100 以後都沒有新的分段</figcaption><p class="legend"><span><i style="--k:#c2963f"></i>對上現有技能（每個點是「從這級起數值改變」）</span><span><i style="--k:#4c9cd2"></i>對不上的列（例子）</span><span><i class="sw-zone"></i>Lv101–110</span></p><ul class="lv__rows" aria-label="技能數值從哪一級開始改變"><li style="--k:#c2963f"><span class="lv__name">超負荷車式炮塔<small>機工士</small></span><span class="lv__track"><i style="--x:35.78%" title="超負荷車式炮塔・Lv40 起：0、320"></i></span></li><li style="--k:#c2963f"><span class="lv__name">完美音調<small>吟遊詩人</small></span><span class="lv__track"><i style="--x:46.79%" title="完美音調・Lv52 起：100／220／360、50／110／180"></i></span></li><li style="--k:#c2963f"><span class="lv__name">聖靈<small>騎士</small></span><span class="lv__track"><i style="--x:57.80%" title="聖靈・Lv64 起：300"></i><i style="--x:76.15%" title="聖靈・Lv84 起：350"></i><i style="--x:85.32%" title="聖靈・Lv94 起：400"></i></span></li><li style="--k:#c2963f"><span class="lv__name">金剛極意<small>武僧</small></span><span class="lv__track"><i style="--x:57.80%" title="金剛極意・Lv64 起：100"></i></span></li><li style="--k:#c2963f"><span class="lv__name">金剛周天<small>武僧</small></span><span class="lv__track"><i style="--x:57.80%" title="金剛周天・Lv64 起：300"></i></span></li><li style="--k:#c2963f"><span class="lv__name">絕峰箭<small>吟遊詩人</small></span><span class="lv__track"><i style="--x:72.48%" title="絕峰箭・Lv80 起：100、500"></i><i style="--x:85.32%" title="絕峰箭・Lv94 起：140、700"></i></span></li><li style="--k:#c2963f"><span class="lv__name">打樁槍<small>機工士</small></span><span class="lv__track"><i style="--x:72.48%" title="打樁槍・Lv80 起：0、680"></i></span></li><li style="--k:#c2963f"><span class="lv__name">鐵臂拳<small>機工士</small></span><span class="lv__track"><i style="--x:72.48%" title="鐵臂拳・Lv80 起：0、240"></i></span></li><li style="--k:#c2963f"><span class="lv__name">滾輪衝<small>機工士</small></span><span class="lv__track"><i style="--x:72.48%" title="滾輪衝・Lv80 起：0、480"></i></span></li><li style="--k:#c2963f"><span class="lv__name">六合星導腳<small>武僧</small></span><span class="lv__track"><i style="--x:72.48%" title="六合星導腳・Lv80 起：710；每檔 80"></i><i style="--x:85.32%" title="六合星導腳・Lv94 起：780"></i></span></li><li style="--k:#c2963f"><span class="lv__name">王室對撞機<small>機工士</small></span><span class="lv__track"><i style="--x:77.98%" title="王室對撞機・Lv86 起：0、780"></i></span></li><li style="--k:#c2963f"><span class="lv__name">大豐收<small>釤鐮客</small></span><span class="lv__track"><i style="--x:79.82%" title="大豐收・Lv88 起：720、每檔 40"></i></span></li><li style="--k:#c2963f"><span class="lv__name">光明神的返場餘音<small>吟遊詩人</small></span><span class="lv__track"><i style="--x:90.83%" title="光明神的返場餘音・Lv100 起：700／800／1100"></i></span></li><li class="lv__first" style="--k:#4c9cd2"><span class="lv__name">#34<small>對不上現有技能</small></span><span class="lv__track"><i style="--x:44.95%" title="#34・Lv50 起：1165"></i><i style="--x:54.13%" title="#34・Lv60 起：1145"></i><i style="--x:63.30%" title="#34・Lv70 起：1345"></i><i style="--x:72.48%" title="#34・Lv80 起：1220"></i><i style="--x:81.65%" title="#34・Lv90 起：1405"></i><i style="--x:90.83%" title="#34・Lv100 起：1630"></i><i style="--x:95.41%" title="#34・Lv105 起：1630"></i></span></li><li style="--k:#4c9cd2"><span class="lv__name">#36<small>對不上現有技能</small></span><span class="lv__track"><i style="--x:100.00%" title="#36・Lv110 起：1770"></i></span></li><li class="lv__axis" aria-hidden="true"><span></span><span class="ticks"><span style="--x:0.00%">1</span><span style="--x:22.02%">25</span><span style="--x:44.95%">50</span><span style="--x:67.89%">75</span><span style="--x:90.83%">100</span></span></li></ul></figure>
@@ -1117,6 +1260,12 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <h4>92 列對不上任何現有技能</h4>
           <p class="lead">分段落在 57、67、85、93 這種不整齊的等級</p>
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>很多列有 4–7 個分段，落在 57、67、85、93 這種不整齊的等級；現有技能的威力只在少數特性等級提高。有幾組數字一樣、分段只差 1–2 級（#75 和 #80、#76 和 #82、#77 和 #81、#88 和 #89），#152–154 和 #155–157 兩組都是 325／440／555 → 470／615／750，只差從 Lv40 還是 Lv60 開始，像是不同職業的同類技能各一組。它們可能屬於下一段那些新技能 ID，但沒有資料能把兩者連起來。另有 11 列在低等級都是 150，到 Lv100 才變成正式的數字，150 看起來像佔位值。</p></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><ul class="codes"><li>getActionScaling</li><li>getBattleModeActionName</li></ul></div>
+          <h4>技能說明會直接讀這張表</h4>
+          <p class="lead">說明文字的函式多了 getActionScaling</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式裡給說明文字用的函式清單（跟 <code>sheetsub</code>、<code>levelpos</code> 放在一起）多了 <code>getActionScaling</code> 和 <code>getBattleModeActionName</code>，live 版都沒有。live 版的說明是把「Lv94 起威力變成多少」用等級分支寫死在文字裡；8.0 看起來改成由說明文字呼叫這個函式，從 ActionScaling 依等級取數值（高可信）。benchmark 的資料表也確實沒有欄位連到 ActionScaling：技能表的每一欄都拿網站已對上的 13 個技能試過，65 張新表也沒有一張同時含 2 個以上這些技能的編號（確定）。所以哪一列屬於哪個技能，應該寫在說明文字裡，而說明文字在 benchmark 被清空了（推測）。另一個新函式 <code>getBattleModeActionName</code>，加上新的事件函式 <code>GetBattleActionMode</code>，字面是「依戰鬥模式換技能名稱」，用途不明。</p><ul class="tags"><li>主程式字串</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -1241,6 +1390,11 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <h4>零星改動</h4>
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>限定職業馴獸師的技能替換表（ReplaceAction）那一列在 benchmark 是空的，可能只是 benchmark 拿掉的資料；寵物表（Pet）一個未命名欄位的值，從三個沒有名字的舊列移到朝日小仙女和寶石獸（可能跟寵物染色有關，見「拆包結論」的推測）；ActionParam 改了 3 列、新增 37 列，但看不出是哪些技能在用。</p><ul class="tags"><li>ReplaceAction #44</li><li>Pet</li><li>ActionParam</li></ul></div></details>
         </article>
+        <article class="card">
+          <div class="viz"><ul class="codes"><li>Knockback #244</li><li>Attract #128</li><li>MotionTimelineBlendTable</li></ul></div>
+          <h4>擊退、吸引和動作銜接的新數值</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>擊退表 #244 在 live 只有旗標，benchmark 填上距離 9、速度 20；吸引表 #128 改成最遠 100、速度 40、最小剩餘距離 1。動作銜接表（MotionTimelineBlendTable）多了 4 列，用到新的銜接群組 92、93，銜接長度 10、8、10 格（333、267、333 ms）。狀態 #1358 Elevated、#1416 Grounded 的 ParamModifier 從 0 變成 9066；陸行鳥搭檔的 13 個事件動作（event_buddychocobo_*）優先度 7 → 0。名稱像時間的欄位全部掃過：有改值的就是技能表、上面這幾張，和 TiltParam（81 列變 101 列，舊列大多換了內容，像是整張重排）；隨機任務和副本的時間限制變成 0，是整列被清空，不是改了時間。</p><ul class="tags"><li>Knockback</li><li>Attract</li><li>MotionTimelineBlendTable</li><li>Status</li><li>TiltParam</li></ul></div></details>
+        </article>
       </div>
     </div>
 
@@ -1355,6 +1509,18 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
         <h4>臉部彩繪 #30</h4>
         <p class="lead">另有一張新貼圖 _decal_70.tex</p>
         <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>32 組部族和性別都有，另外多了一張貼圖 <code>_decal_70.tex</code>。</p></div></details>
+      </article>
+      <article class="card">
+        <div class="viz"><ul class="codes"><li>_lip%02d_mask.tex</li><li>_decal_%d_%d.tex</li><li>contact%04d_c%04d</li></ul></div>
+        <h4>主程式裡的新貼圖路徑</h4>
+        <p class="lead">唇形、彩繪、隱形眼鏡</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了三組 live 版沒有的貼圖路徑：每張臉的唇形遮罩 <code>c%04df%04d_lip%02d_mask.tex</code>（兩位數編號，表示不只一款）；臉部彩繪 <code>_decal_%d_%d.tex</code>（live 只有一個編號的 <code>_decal_%d.tex</code>，對上彩繪變三層）；瞳孔的隱形眼鏡 <code>contact%04d_c%04d_base.tex</code>、<code>_mask.tex</code>。另有 <code>CharaMakeVersion_00</code>、<code>_01</code> 兩個開關，像是新舊兩版的外觀資料。benchmark 的臉部模型（例如 c0101f0001）也比 live 多一個用頭髮著色器的材質 <code>etc_d</code>，用途看不出來。這些新貼圖都沒放進 benchmark。</p><ul class="tags"><li>主程式字串</li><li>臉部模型 etc_d</li></ul></div></details>
+      </article>
+      <article class="card card--C">
+        <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>7</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>15</b><small>個臉部屬性</small></p></div>
+        <h4>臉部特徵的選項可能變多</h4>
+        <p class="lead">主程式支援到 atr_fv_o</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>臉部模型用 <code>atr_fv_a</code>–<code>atr_fv_g</code> 這 7 個屬性切換部件，數量剛好跟創角的 7 個臉部特徵一樣。benchmark 的主程式把這串延長到 <code>atr_fv_o</code>，共 15 個，但現有的臉部模型（benchmark 和 live 都一樣）還只有 7 個。可能是臉部特徵會變多（推測）。</p><ul class="tags"><li>主程式字串</li><li>c0101f0001_fac.mdl</li></ul></div></details>
       </article>
     </div>
   </div>
@@ -1539,7 +1705,7 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
         <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。技能相關的另外三步：資料表先對齊欄位、只比數值，避免 benchmark 清空的文字被當成改動；動作表（ActionTimeline）的動作名稱另外逐列比對，新動作的動畫檔（.pap）再跟 live 版的玩家技能動畫逐位元組比對；ActionScaling 則用 live 版技能說明裡的等級條件，算出每個等級的數字來對。主程式（ffxiv_dx11.exe）裡的介面和函式名稱，也跟 live 版主程式比對：完整的名稱在 live 版找不到，才算新的。</p>
       </details>
       <details class="mblock">
-        <summary><h3>確認不是新內容</h3><span class="mblock__n">10 項</span></summary>
+        <summary><h3>確認不是新內容</h3><span class="mblock__n">13 項</span></summary>
         <ul>
           <li>音樂包裡的 9 首都是 ARR 舊曲；37 個新音效檔都是短音效。</li>
           <li>126000 號段的簡中、韓文圖示：國際服本來就沒有這兩種語言的版本。</li>
@@ -1551,12 +1717,16 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <li>BaseParam 裡各裝備部位的屬性比例，在 benchmark 裡全被清成 0：是 benchmark 拿掉的資料，不是 8.0 的改動。</li>
           <li>部族（Tribe）的能力加成也全被清成 0，部族名稱還在：同樣是 benchmark 拿掉的資料，不代表 8.0 取消部族加成。</li>
           <li>排除的雜湊誤判：<code>ui/map/f7a3/06/f7a306_d.tex</code> 打開後格式是亂的；掃描時命中的 w3205/b0160、w3301/b0263 等，其實是動作檔、時間軸檔或貼圖。</li>
+          <li>benchmark 裡還留著文字的介面字串（Addon 49 列）和職業名稱（ClassJob）跟 live 一字不差；MonsterNote、AddonParam、Completion、PlaceName、Emote、TextCommand、BGM、GimmickJump 也沒有新內容。</li>
+          <li>隨機任務（ContentRoulette #2、#4、#8）和副本（InstanceContent #64013）的時間限制從有值變成 0，是整列被清空，不是改了時間。</li>
+          <li>common 資料包新增的 272 個檔案大多是貼圖和字型，看得出內容的都是 benchmark 自己的介面和字型，不算 8.0 的新內容。</li>
         </ul>
       </details>
       <details class="mblock" open>
-        <summary><h3>限制</h3><span class="mblock__n">6 項</span></summary>
+        <summary><h3>限制</h3><span class="mblock__n">7 項</span></summary>
         <ul>
           <li>任務、道具、地名的文字幾乎都被清空了，拿不到新職業名、地名和劇情。</li>
+          <li>技能的動作和特效時間（.tmb、.pap）是客戶端的動畫資料，不是伺服器端的動畫硬直；狀態的持續時間也由伺服器決定，客戶端資料裡沒有。</li>
           <li><code>.d</code> 包裡的 ex6 路徑跟主包一樣，但內容比較舊（10/01 的版本），用途不明。</li>
           <li>有 9 個 EXH、5 個 EXD 沒列在 root.exl 裡，大多是空的。</li>
           <li>技能名稱和說明被清空了，新技能的本體資料也是空的。ActionScaling 只有 23 列（13 個技能）能確定是哪個現有技能，其餘看不出是哪一招。</li>
