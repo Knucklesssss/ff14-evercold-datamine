@@ -311,6 +311,7 @@ code { font-family: var(--mono); }
       <li><code>ENpcBase #1059016–1059057：e0920–e0953</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">每個職業一套新裝，共 34 套<span class="tier tier--A">確定</span></span></li>
       <li><code>chara/weapon/：benchmark 有、live 沒有</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">44 件新武器模型<span class="tier tier--A">確定</span></span></li>
       <li><code>CharaMakeType：3536 欄 → 93 欄</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">角色創建系統大改<span class="tier tier--A">確定</span></span></li>
+      <li><code>ConsecutiveBossBattle・BossRushFinder</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">頭目連戰：72 個迷宮<span class="tier tier--A">確定</span></span></li>
     </ul>
     <p class="hero__credit">背景：benchmark 過場自動截圖，裁掉了左側的 logo、分數和硬體資訊。</p>
   </div>
@@ -396,6 +397,16 @@ code { font-family: var(--mono); }
           <a class="more" href="#world">看俯視圖 →</a>
         </article>
         <article class="card">
+          <h4>頭目連戰：72 個迷宮</h4>
+          <p>主程式多了 <code>BossRushFinder</code>、<code>BossRushResult</code>、<code>BossRushTutorial</code> 三個介面（字面是報名、結果、教學），live 版沒有。新表 ConsecutiveBossBattle（字面是「連續頭目戰」）有 72 列，每列指向一個現有迷宮，剛好是 Lv51 以上的全部迷宮：蒼穹之禁城 18 個、紅蓮之狂潮 15 個、暗影之逆焰 13 個、曉月之終途 13 個、金曦之遺輝 13 個，重生之境的迷宮都不在裡面。每列另外有 3 個編號，共 214 個，全都落在 benchmark 新增、內容空白的副本設定列（#1123–1343）。照編號順序看，應該是每個頭目各一筆（推測）：血戰蒼穹魔科學研究所少了最後一個頭目，試煉行路巴兒達木霸道少了中間那個，而那個頭目本來就不能直接攻擊，要靠解機制過關。</p>
+          <ul class="tags"><li>BossRushFinder・Result・Tutorial</li><li>ConsecutiveBossBattle</li><li>ContentFinderCondition #1123–1343</li></ul>
+        </article>
+        <article class="card">
+          <h4>頂級迷宮、指導者任務改到 Lv110</h4>
+          <p>隨機任務表裡，頂級迷宮和指導者任務的條件都改成：需要的資料片 5 → 6、等級 100 → 110、裝等 800（原本頂級迷宮 750、指導者任務 755）。拾級迷宮（Lv50–90 的迷宮）、行會令、滿級迷宮三個隨機任務則整列被清空，等級、獎勵和「顯示在任務搜尋器」的設定都沒了；是取消、重做，還是只是 benchmark 沒設定，看不出來。另外新表 ContentRouletteReward 有 3 列資料，列號剛好對上主線任務、頂級迷宮、指導者任務；主線任務那列的獎勵是兩個 live 版沒有的新道具（#53405、#53407）。</p>
+          <ul class="tags"><li>ContentRoulette #5・#9</li><li>#2・#4・#8 清空</li><li>ContentRouletteReward</li></ul>
+        </article>
+        <article class="card">
           <h4>修理材料改成同一種新道具</h4>
           <p>修理材料表（ItemRepairResource）在 live 版是 1–8 級暗物質，每級各用一種；benchmark 全部改成同一個新道具（#52738，live 版是空白列），7、8 級要 2 個，其他 1 個。修理價格表（ItemRepairPrice）的 101 列數字全部變小，例如 10 → 5、120 → 60，另外新增 10 列。隨機任務的職能獎勵表也有 2 列改了：獎勵從惰性炸裂狀晶簇 ×1、惰性多棱晶簇 ×2 換成兩個 live 版沒有的新道具，數量不變；領取條件的等級代號從 6（Lv90 以上）變成 7，照順序應該是 Lv100 以上。</p>
           <ul class="tags"><li>ItemRepairResource</li><li>ItemRepairPrice</li><li>ContentRouletteRoleBonus</li></ul>
@@ -430,6 +441,11 @@ code { font-family: var(--mono); }
           <p>釣餌參數表（FishingBaitParameter）從 1 欄變成 23 欄，原本的釣餌換到別的欄位；新增一張釣場對釣餌的表（FishingSpotBaitList）；魚類相關的 FishParameterReverse、SpearfishingItemReverse、FishingNoteInfo 也各多了 53–232 列。內容大多看不懂，只能說釣魚資料的結構改了。</p>
           <ul class="tags"><li>FishingBaitParameter</li><li>FishingSpotBaitList</li><li>FishingNoteInfo</li></ul>
         </article>
+        <article class="card">
+          <h4>新的畫面設定：雲的品質</h4>
+          <p>主程式和 benchmark 的設定檔都多了 <code>CloudQuality</code> 這個畫面設定，live 版沒有。著色器只多了兩個雲的陰影用的（<code>VfxCloud_TileCullingShadow</code>、<code>VfxCloud_TileCullingShadowDepth</code>），其他雲的著色器 live 版本來就有。</p>
+          <ul class="tags"><li>CloudQuality</li><li>ffxivbenchmarklauncher.ini</li></ul>
+        </article>
       </div>
     </div>
 
@@ -438,7 +454,7 @@ code { font-family: var(--mono); }
       <div class="cards">
         <article class="card card--B">
           <h4>8.0 新增兩個戰鬥職業</h4>
-          <p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。兩者都有自己的技能動作，資料夾叫 <code>mko_bastion</code> 和 <code>2cb_zephyr</code>；十字弓職業還有一個三級極限技，規格跟現有遠程物理的三級極限技一樣。資料裡沒有正式的職業名稱。ClassJob 第 44、45 列在 live 版本來就是空白預留列，但 benchmark 的市場板多了兩個武器分類，分別指向這兩列：指向第 44 列的排在絕槍戰士武器後面（坦克組最後），指向第 45 列的排在舞者武器後面（遠程物理組最後），剛好一個坦克、一個遠程物理。</p>
+          <p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。兩者都有自己的技能動作，資料夾叫 <code>mko_bastion</code> 和 <code>2cb_zephyr</code>；十字弓職業還有一個三級極限技，規格跟現有遠程物理的三級極限技一樣。資料裡沒有正式的職業名稱。ClassJob 第 44、45 列在 live 版本來就是空白預留列，但 benchmark 的市場板多了兩個武器分類，分別指向這兩列：指向第 44 列的排在絕槍戰士武器後面（坦克組最後），指向第 45 列的排在舞者武器後面（遠程物理組最後），剛好一個坦克、一個遠程物理。衣櫥的新分類也一樣，一組排在絕槍戰士後面、一組排在舞者後面。</p>
           <a class="more" href="#jobs">看新職業 →</a>
         </article>
         <article class="card card--B">
@@ -458,6 +474,16 @@ code { font-family: var(--mono); }
           <p>列出各職業技能的表（ClassJobActionUI）裡，騎士、戰士、龍騎士、吟遊詩人、白魔法師、黑魔法師、學者、忍者各多了 34–49 個技能，扣掉重複計算的職能技能共 296 個 ID。這些 ID 在 live 版是空白預留列，名稱和效果都看不到；數量跟現在整套技能差不多，也有連段位置和升級關係。</p>
           <a class="more" href="#skills">看技能清單的變化 →</a>
         </article>
+        <article class="card card--B">
+          <h4>衣櫥也替兩個新職業留了位置</h4>
+          <p>衣櫥（Cabinet）多了兩組沒有名字的分類，各 13 件，一組排在絕槍戰士後面（坦克最後），一組排在舞者後面（遠程物理最後），跟市場板的武器分類一樣。13 件也跟 7.0 的蝰蛇劍士、繪靈法師在 live 版衣櫥裡的件數和排法相同。其他 32 個職業（不含青魔法師、馴獸師）各多 6 件，騎士 7 件，都排在 7.0 職業裝後面，推測是 8.0 的職業裝；32 個加上兩個新職業，剛好是上面的 34 套。7.0 的 4 組迷宮裝備也各多 2 把武器，插在絕槍戰士和舞者的武器後面。另外還有 6 個沒有名字的新迷宮裝備分類（4 個各 79 件、2 個各 20 件）。</p>
+          <ul class="tags"><li>Cabinet</li><li>CabinetSubCategory</li><li>Item #53652–53659</li></ul>
+        </article>
+        <article class="card card--B">
+          <h4>一段分成三條路線的任務</h4>
+          <p>新表 QuestBranchGroup 有一組資料，分成三條，每條是 18 個連號的新任務：#71129–71146、#71147–71164、#71165–71182。主程式也多了任務腳本用的函式 <code>GetQuestBranchCompletedRoute</code>（已完成的路線）、<code>GetQuestBranchOrderValue</code> 和 <code>GetQuestFutureBranchOrderValue</code>（路線的順序），看起來是三條可以自己決定先後的任務路線（推測）。任務文字被清空了，看不出是不是主線。</p>
+          <ul class="tags"><li>QuestBranchGroup</li><li>Quest #71129–71182</li><li>GetQuestBranch*</li></ul>
+        </article>
       </div>
     </div>
 
@@ -466,7 +492,7 @@ code { font-family: var(--mono); }
       <div class="cards">
         <article class="card card--C">
           <h4>新系統（只有表名）</h4>
-          <p>BuildupGear*、AnywhereEquipEnhancement、LeveV2*、MakouCraftWorks*、Activity*、QuestBranch*、ConsecutiveBossBattle、ContentRouletteReward、AutoMoveTerritoryLink。字面像可成長裝備、理符改版、任務分支、連續首領戰等，但內容大多是空的，全是看名字猜的。</p>
+          <p>BuildupGear*、AnywhereEquipEnhancement、LeveV2*、MakouCraftWorks*、Activity*、AutoMoveTerritoryLink。字面像可成長裝備、理符改版等，但內容大多是空的，全是看名字猜的。頭目連戰、任務分支和隨機任務獎勵的新表有資料，寫在上面。</p>
         </article>
         <article class="card card--C">
           <h4>魔晶石可能有新等級</h4>
@@ -488,6 +514,10 @@ code { font-family: var(--mono); }
           <h4>傳送和上坐騎的演出可以換</h4>
           <p>新表 ActionSkin 把「坐騎召喚」和「傳送」各連到 2 組新演出，用到 live 版沒有的傳送特效。看起來像可以替換技能外觀的系統，但用途是推測的。</p>
           <a class="more" href="#skills">看細節 →</a>
+        </article>
+        <article class="card card--C">
+          <h4>雇員探險的新介面</h4>
+          <p>主程式多了 <code>RetainerVentureRequest</code>、<code>RetainerVentureRequestAuto</code>、<code>RetainerTaskReorder</code>、<code>RetainerTaskReorderAuto</code> 四個介面，live 版沒有。字面是「探險委託」和「重新排列雇員任務」，各有一個 Auto（自動）版本，可能跟自動派遣探險有關，但只有名稱。</p>
         </article>
       </div>
     </div>
@@ -849,6 +879,11 @@ code { font-family: var(--mono); }
           <p>技能表多了一欄，把「坐騎召喚」和「傳送」連到這張表，各有 2 組新演出：新的動作編號，加上 live 版沒有的傳送特效 <code>terepo_cast1</code>、<code>terepo_cast2</code>（另外還有 <code>pop_tlep2</code>、<code>pop_tlep3</code> 兩個新的傳送特效）。騎士的戰女神之怒、王權劍也連了一組，但指向的是現有動作，像是測試資料。看起來是可以替換技能演出的系統。</p>
           <ul class="tags"><li>ActionSkin</li><li>Action #4・#5・#21・#3539</li><li>ActionCastVFX #909–910</li></ul>
         </article>
+        <article class="card">
+          <h4>9 個職業有新版的職業量表</h4>
+          <p>主程式多了一組 <code>JobHudEv</code> 開頭的職業量表介面，live 版完全沒有，共 9 個職業：騎士、戰士、絕槍戰士、龍騎士、武士、吟遊詩人、黑魔法師、學者、賢者（內部代號 GFF）。龍騎士、吟遊詩人的 Ev 版各分成兩塊（結尾 0、1），live 版這兩個職業都只有一塊。live 版也有類似的例子：7.0 忍者量表改版後，<code>JobHudNIN1</code> 和 <code>JobHudNIN1v70</code> 兩個都留著，所以這組應該是改版後的新量表（推測）。跟上面「多了一整組新技能 ID」的 8 個職業重疊 6 個；白魔法師、忍者有新技能 ID 但沒有新量表，絕槍戰士、武士、賢者則相反。量表的介面檔沒放進來，看不到長什麼樣子；兩個新職業也還沒有量表的名稱。</p>
+          <ul class="tags"><li>JobHudEvPLD・WAR・GNB</li><li>JobHudEvDRG・SAM・BRD</li><li>JobHudEvBLM・SCH・GFF</li></ul>
+        </article>
       </div>
     </div>
 
@@ -874,6 +909,11 @@ code { font-family: var(--mono); }
           <h4>PvP 表多了兩個職業的位置</h4>
           <p>PvPBaseParamValue 多了第 22、23 列。live 版的 21 列剛好對上現在能打 PvP 的 21 個戰鬥職業，所以多的兩列可能是給新職業的。PvPInitialSelectActionTrait 多了第 20、21 列，數值分別跟近戰、法系的列一樣，看起來是補上 7.0 的蝰蛇劍士和繪靈法師。</p>
           <ul class="tags"><li>PvPBaseParamValue #22–23</li><li>PvPInitialSelectActionTrait #20–21</li></ul>
+        </article>
+        <article class="card card--C">
+          <h4>武器的距離欄 3 → 4</h4>
+          <p>道具表的 DefaultActionRange 欄（社群欄位表的名稱，字面是「預設技能距離」）：benchmark 的道具表只收了一部分道具，其中 1147 件原本是 3 的全部改成 4，是弓、槍和舞者武器以外的各類武器，加上生產採集職業的主工具；126 件弓、槍和舞者武器維持 25。是不是普通攻擊的距離變長了，看不出來。</p>
+          <ul class="tags"><li>Item DefaultActionRange</li><li>3 → 4：1147 件</li></ul>
         </article>
         <article class="card card--C">
           <h4>零星改動</h4>
@@ -1099,6 +1139,11 @@ code { font-family: var(--mono); }
         <h4>163 列新的 NPC 資料</h4>
         <p>總共有 163 列 ENpcBase 在 benchmark 裡有內容、在 live 版是空白的，包括上面的職業裝展示 NPC 和居民。</p>
       </article>
+      <article class="card">
+        <h4>天氣圖示換號、22 種新天氣</h4>
+        <p>所有天氣的圖示都換到新的編號（247001 起），但新圖示檔沒放進來。天氣表多了 22 列空白的新天氣，天氣機率表新增的 12 列已經用到其中幾種，應該是新地區的天氣（推測）。</p>
+        <ul class="tags"><li>Weather Icon</li><li>Weather +22</li><li>WeatherRate +12</li></ul>
+      </article>
     </div>
   </div>
 </section>
@@ -1137,7 +1182,7 @@ code { font-family: var(--mono); }
     <div class="method">
       <div>
         <h3>方法</h3>
-        <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。技能相關的另外三步：資料表先對齊欄位、只比數值，避免 benchmark 清空的文字被當成改動；動作表（ActionTimeline）的動作名稱另外逐列比對，新動作的動畫檔（.pap）再跟 live 版的玩家技能動畫逐位元組比對；ActionScaling 則用 live 版技能說明裡的等級條件，算出每個等級的數字來對。</p>
+        <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。技能相關的另外三步：資料表先對齊欄位、只比數值，避免 benchmark 清空的文字被當成改動；動作表（ActionTimeline）的動作名稱另外逐列比對，新動作的動畫檔（.pap）再跟 live 版的玩家技能動畫逐位元組比對；ActionScaling 則用 live 版技能說明裡的等級條件，算出每個等級的數字來對。主程式（ffxiv_dx11.exe）裡的介面和函式名稱，也跟 live 版主程式比對：完整的名稱在 live 版找不到，才算新的。</p>
       </div>
       <div>
         <h3>確認不是新內容</h3>
@@ -1150,6 +1195,7 @@ code { font-family: var(--mono); }
           <li>兩邊都有的 492 個技能動作檔（.tmb），478 個完全相同，其餘 14 個只差在共用的命中特效和受擊動作。</li>
           <li>配方等級表（RecipeLevelTable）的難度數字在 benchmark 全是佔位的 100，只有等級欄是真的。</li>
           <li>BaseParam 裡各裝備部位的屬性比例，在 benchmark 裡全被清成 0：是 benchmark 拿掉的資料，不是 8.0 的改動。</li>
+          <li>部族（Tribe）的能力加成也全被清成 0，部族名稱還在：同樣是 benchmark 拿掉的資料，不代表 8.0 取消部族加成。</li>
           <li>排除的雜湊誤判：<code>ui/map/f7a3/06/f7a306_d.tex</code> 打開後格式是亂的；掃描時命中的 w3205/b0160、w3301/b0263 等，其實是動作檔、時間軸檔或貼圖。</li>
         </ul>
       </div>
@@ -1160,7 +1206,7 @@ code { font-family: var(--mono); }
           <li><code>.d</code> 包裡的 ex6 路徑跟主包一樣，但內容比較舊（10/01 的版本），用途不明。</li>
           <li>有 9 個 EXH、5 個 EXD 沒列在 root.exl 裡，大多是空的。</li>
           <li>技能名稱和說明被清空了，新技能的本體資料也是空的。ActionScaling 只有 28 列能確定是哪個現有技能，其餘看不出是哪一招。</li>
-          <li>benchmark 沒有職業量表的介面檔（<code>ui/uld/jobhud*</code>），量表有沒有改看不到。</li>
+          <li>benchmark 沒有職業量表的介面檔（<code>ui/uld/jobhud*</code>），只能從主程式看到 9 個職業有新版量表的名稱，看不到長什麼樣子。</li>
           <li>比對基準只有國際服 2026.11.25 版。</li>
         </ul>
       </div>
