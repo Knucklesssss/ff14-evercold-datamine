@@ -540,6 +540,7 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
       <li><code>chara/weapon/：benchmark 有、live 沒有</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">44 件新武器模型<span class="tier tier--A">確定</span></span></li>
       <li><code>CharaMakeType：3536 欄 → 93 欄</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">角色創建系統大改<span class="tier tier--A">確定</span></span></li>
       <li><code>ConsecutiveBossBattle・BossRushFinder</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">頭目連戰：72 個迷宮<span class="tier tier--A">確定</span></span></li>
+      <li><code>MobHuntTarget・MountSpeed</code><span class="ledger__arrow" aria-hidden="true">→</span><span class="ledger__claim">6 張新野外地圖<span class="tier tier--B">高可信</span></span></li>
     </ul>
     <p class="hero__credit">背景：benchmark 過場自動截圖，裁掉了左側的 logo、分數和硬體資訊。</p>
   </div>
@@ -661,7 +662,8 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
         <article class="card">
           <div class="viz"><div class="stats"><p><b>+115</b><span>列狩獵目標</span></p><p><b>+162</b><span>筆狩獵委託</span></p></div></div>
           <h4>怪物狩獵分在 6 張新地圖</h4>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>狩獵目標表新增 115 列、另外填了 4 個空列，平均分在 6 張新地圖（Map #1170–1175）：每張 17–18 隻有地名的目標，另有 2 隻沒有地名。狩獵委託表也多了 162 筆。這 6 張地圖在兩個版本裡都是空的。近幾個資料片都是 6 張野外地圖，這裡剛好也是 6 張（推測）。新增的 4 列狩獵獎勵直接複製現有的數值，是佔位值。</p><ul class="tags"><li>MobHuntTarget</li><li>MobHuntOrder</li><li>Map #1170–1175</li></ul></div></details>
+          <p class="lead">坐騎速度表也剛好多了 6 列</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>狩獵目標表新增 115 列、另外填了 4 個空列，平均分在 6 張新地圖（Map #1170–1175）：每張 17–18 隻有地名的目標，另有 2 隻沒有地名。狩獵委託表也多了 162 筆。這 6 張地圖在兩個版本裡都是空的。坐騎速度表（MountSpeed）也剛好多了 6 列（#64–69），格式跟 live 版的 #51–56 一樣，而 live 那 6 列連到的正是 7.0 的 6 張野外。兩張不相干的表都指向 6 張新野外地圖（高可信）。新增的 4 列狩獵獎勵直接複製現有的數值，是佔位值。</p><ul class="tags"><li>MobHuntTarget</li><li>MobHuntOrder</li><li>Map #1170–1175</li><li>MountSpeed #64–69</li></ul></div></details>
         </article>
         <article class="card">
           <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>297</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>406</b><small>HQ 耐力上限</small></p></div>
@@ -688,6 +690,19 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <h4>新的畫面設定：雲的品質</h4>
           <p class="lead">live 版沒有這個設定</p>
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式和 benchmark 的設定檔都多了 <code>CloudQuality</code> 這個畫面設定，live 版沒有。著色器只多了兩個雲的陰影用的（<code>VfxCloud_TileCullingShadow</code>、<code>VfxCloud_TileCullingShadowDepth</code>），其他雲的著色器 live 版本來就有。</p><ul class="tags"><li>CloudQuality</li><li>ffxivbenchmarklauncher.ini</li></ul></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><div class="stats"><p><b>15</b><span>張頭目登場字卡</span></p><p><b>3</b><span>張完成橫幅</span></p><p><b>1</b><span>張詩句卡</span></p></div></div>
+          <h4>新的過場字卡 19 張</h4>
+          <p class="lead">圖檔沒放進 benchmark</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>過場字卡表（CutScreenImage）新增 17 列，另外把 2 個空列（#429–430）填上，共 19 張，圖檔都沒放進 benchmark。類型是拿 live 版同類型的圖對照判讀的：類型 26 是頭目登場時「稱號／名字」兩行的橫幅（例如 live 版的 Lightwarden／Philia），新增 15 張；類型 1 是「○○ Complete!」的完成橫幅，新增 3 張；類型 25 是紅字的詩句卡，新增 1 張。live 版的詩句卡只有兩張用 #1205xx，7.0 開場那張（#120535）就是其中之一，其他 10 張是 #1271xx；新的 #120544 跟 7.0 開場那張同一組，可能是 8.0 開場的詩句（推測）。</p><ul class="tags"><li>CutScreenImage #429–447</li><li>#181175–181189</li><li>#128607–128609</li><li>#120544</li></ul></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><ul class="codes"><li>g_SamplerDecal1</li><li>g_SamplerDecal2</li><li>g_SamplerLipMask</li></ul></div>
+          <h4>皮膚和頭髮的著色器多了新貼圖槽</h4>
+          <p class="lead">對上創角的三層彩繪和唇形</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>benchmark 的皮膚著色器（skin.shpk）比 live 版多了 <code>g_SamplerDecal1</code>、<code>g_SamplerDecal2</code>、<code>g_SamplerLipMask</code> 三個貼圖槽，頭髮著色器（hair.shpk）也多了 <code>g_SamplerDecal1</code>、<code>g_SamplerDecal2</code>。這剛好對上創角新字串裡的「臉部彩繪變成三層」「唇形」和「頭髮分成底色、挑染、花紋三層」（高可信），表示新選項不只有介面文字，畫面那邊也做好了。</p><ul class="tags"><li>skin.shpk</li><li>hair.shpk</li></ul></div></details>
+          <a class="more" href="#charamake">看創角的新選項 →</a>
         </article>
       </div>
     </div>
@@ -743,6 +758,25 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <p class="lead">三條路線，各 18 個新任務</p>
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新表 QuestBranchGroup 有一組資料，分成三條，每條是 18 個連號的新任務：#71129–71146、#71147–71164、#71165–71182。主程式也多了任務腳本用的函式 <code>GetQuestBranchCompletedRoute</code>（已完成的路線）、<code>GetQuestBranchOrderValue</code> 和 <code>GetQuestFutureBranchOrderValue</code>（路線的順序），看起來是三條可以自己決定先後的任務路線（推測）。任務文字被清空了，看不出是不是主線。</p><ul class="tags"><li>QuestBranchGroup</li><li>Quest #71129–71182</li><li>GetQuestBranch*</li></ul></div></details>
         </article>
+        <article class="card card--B">
+          <div class="viz"><ul class="codes"><li>v7fa_fan30_o0r1</li><li>v7fb_lockon01_c0a1</li></ul></div>
+          <h4>v7fa、v7fb 是兩個新的討伐戰場地</h4>
+          <p class="lead">跟 7.0 的 Everkeep（x6fa）同一種代號</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>live 版的場地代號，f 後面接數字的是野外（例如 x6f1–x6f3），接字母的幾乎都是討伐戰：7.0 的 y6fa 是 Worqor Lar Dor、x6fa 是 Everkeep、x6fb 是 Interphos。benchmark 新增 19 個範圍提示（Omen）和 14 個鎖定標記（Lockon），其中 4 個是這兩個場地專用的：<code>v7fa_fan30_o0r1</code>、<code>v7fa_fan120_50_0r1</code>、<code>v7fb_omen01_c0a1</code>、<code>v7fb_lockon01_c0a1</code>，所以這兩個場地確實有戰鬥。場景和特效檔都沒放進 benchmark。</p><ul class="tags"><li>Omen #780・#786</li><li>Lockon #728・#736</li></ul></div></details>
+          <a class="more" href="#world">看地圖代號 →</a>
+        </article>
+        <article class="card card--B">
+          <div class="viz"><ul class="codes"><li>SetEventImagePos</li><li>WaitForEventImageAnim</li><li>ShowLetterBox</li></ul></div>
+          <h4>劇情過場能疊圖片、加黑邊</h4>
+          <p class="lead">主程式多了一組事件腳本函式</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式新增一組事件腳本用的函式，live 版都沒有：<code>LoadEventImage</code>、<code>ReleaseEventImage</code>；<code>SetEventImage</code> 開頭的 Pos、Scale、Angle、Transparency、Pivot、Anchor、Priority、Visible；<code>WaitForEventImageAnim</code> 開頭的 Pos、Scale、Angle、Transparency；還有 <code>ShowLetterBox</code>、<code>HideLetterBox</code>。看名字是在劇情裡疊一張圖，讓它移動、縮放、旋轉、淡入淡出，畫面上下再加黑邊。另有新表 EventPcAdjustCamera：過場鏡頭依 16 個部族和男女，對「站著」和「坐椅子」兩種姿勢各有一組位置修正。</p><ul class="tags"><li>*EventImage*</li><li>Show／HideLetterBox</li><li>EventPcAdjustCamera</li></ul></div></details>
+        </article>
+        <article class="card card--B">
+          <div class="viz"><div class="stats"><p><b>4</b><span>組新的騎乘縮放</span></p><p><b>11</b><span>組預設值空位</span></p></div></div>
+          <h4>新坐騎的騎乘資料有 4 組</h4>
+          <p class="lead">坐騎表本身還是空的</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>坐騎騎乘表（MountCustomize）的 #186–189 有依種族調整的騎乘縮放（例如 110、99、112），live 版的坐騎最多只用到 #184；#190–200 全是預設的 100，像預留的空位。坐騎表本身新增的 10 列是空的，所以看不出是哪幾隻坐騎。</p><ul class="tags"><li>MountCustomize #186–200</li></ul></div></details>
+        </article>
       </div>
     </div>
 
@@ -789,6 +823,26 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <h4>雇員探險的新介面</h4>
           <p class="lead">可能跟自動派遣探險有關</p>
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了 <code>RetainerVentureRequest</code>、<code>RetainerVentureRequestAuto</code>、<code>RetainerTaskReorder</code>、<code>RetainerTaskReorderAuto</code> 四個介面，live 版沒有。字面是「探險委託」和「重新排列雇員任務」，各有一個 Auto（自動）版本，可能跟自動派遣探險有關，但只有名稱。</p></div></details>
+        </article>
+        <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>ColorantPet</li><li>ColorantColoringSelectorPet</li></ul></div>
+          <h4>寶石獸和小仙女可能可以染色</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了 <code>ColorantPet</code>、<code>ColorantColoringSelectorPet</code> 兩個介面名稱；live 版只有替裝備染色的 <code>ColorantColoringSelector</code>。另外寵物表（Pet）有一欄的值在 benchmark 改到寶石獸（0）和朝日小仙女（1），像是可染色寵物的編號。介面檔沒放進 benchmark，只能從名稱推。</p><ul class="tags"><li>ColorantPet</li><li>Pet</li></ul></div></details>
+        </article>
+        <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>g_SamplerIrisContactMask</li><li>EnableIrisContactUvScroll</li></ul></div>
+          <h4>瞳孔可能多一層會動的花紋</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式新增 <code>g_SamplerIrisContactMask</code>、<code>g_SamplerIrisContactBaseColor</code>、<code>g_IrisConstantParam</code> 三個著色器參數，和開關 <code>EnableIrisContact</code>（On、Off、UvScroll），live 版都沒有。字面是疊在虹膜上的一層：一張遮罩、一張底色，貼圖還能捲動。不過 benchmark 的眼睛著色器（iris.shpk）裡還沒有這些名稱，只有程式這邊先準備好了。</p><ul class="tags"><li>主程式字串</li><li>iris.shpk</li></ul></div></details>
+        </article>
+        <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>MapType #6</li><li>Map #1295–1297</li></ul></div>
+          <h4>多了一種新的地圖類型</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>地圖類型表（MapType）多了第 6 種，指向新地圖 #1295；MapExclusive 也多了「類型 2」的 3 張地圖 #1295–1297。live 版這張表只有「類型 1」，是艾歐澤亞、源初世界和海德林的世界地圖。這 3 張地圖在 benchmark 是空的，可能是新地區的總覽地圖。</p><ul class="tags"><li>MapType #6</li><li>MapExclusive #4–6</li></ul></div></details>
+        </article>
+        <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>Treasure +65</li><li>JournalGenre</li><li>IsQuestSkipped</li><li>InstanceContentType #24</li></ul></div>
+          <h4>零星線索</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>寶箱表（Treasure）新增 65 個，其中 63 個是 9 組一模一樣的配置（三種寶箱模型各 4、2、1 個），像是 9 個副本用同一套寶箱；任務日誌的類型重新編號，蠻神、巴哈姆特、水晶塔、亞歷山大等 6 個舊類型被清空、後面的往前移，另外多了 10 個分類、25 個類型，可能是整併；主程式多了 <code>IsQuestSkipped</code>、<code>GetSkippedResult</code>、<code>GetInterruptedResult</code>，可能跟略過任務有關；副本類型表（InstanceContentType）多了第 24 種，可能是頭目連戰；幾個 8.0 任務設定了專用天氣（IndividualWeather +4 列，另有新表 IndividualWeatherReplace）。</p><ul class="tags"><li>Treasure</li><li>JournalGenre・JournalCategory</li><li>InstanceContentType #24</li><li>IndividualWeather</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -1050,7 +1104,7 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <div class="viz"><div class="stats"><p><b>65</b><span>列到 Lv101–110 又變</span></p><p><b>16</b><span>列從 Lv105／110 才開始</span></p></div></div>
           <h4>81 列有 Lv101–110 的數值，都對不上現有技能</h4>
           <p class="lead">例如 Lv110 的 1770、1120、545</p>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>65 列在 Lv100 以前就有數值，到 Lv101–110 又變化（64 列變高、1 列不變）；16 列從 Lv105 或 Lv110 才開始，現有技能最晚 Lv100 學會，所以一定是新等級的數值，例如 Lv110 的 1770、1120、545，Lv105 的 700、350、175。有 4 列的 Lv100 數字碰巧跟現有技能一樣：#67 的 900（全金屬爆發、支配之心）、#79 的 1000（掠影的蔑視、渡星衝等 6 招）、#147 和 #158 的 1300（完人），但前後列都對不上，所以不算。</p><ul class="tags"><li>從 Lv105／110 開始：#36–61 之間 12 列</li><li>#125・#130・#143・#145</li></ul></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>65 列在 Lv100 以前就有數值，到 Lv101–110 又變化（64 列變高、1 列不變）；16 列從 Lv105 或 Lv110 才開始，現有技能最晚 Lv100 學會，所以一定是新等級的數值，例如 Lv110 的 1770、1120、545，Lv105 的 700、350、175。有 4 列的 Lv100 數字碰巧跟現有技能一樣：#67 的 900（全金屬爆發、支配之心）、#79 的 1000（掠影的蔑視、渡星衝等 6 招）、#147 和 #158 的 1300（完人），但前後列都對不上，所以不算。另外也確認過：benchmark 的技能、特性、狀態的名稱和說明，6 種語言（日、英、德、法、簡中、韓）全部是空的；live 版技能說明裡的等級條件最高只到 Lv100；也沒有任何技能或特性的學習等級超過 100。所以 Lv101–110 只有這些數字，沒有說明文字。改用「在哪幾級變化」來比對、不看數值，也找不到可信的對應。</p><ul class="tags"><li>從 Lv105／110 開始：#36–61 之間 12 列</li><li>#125・#130・#143・#145</li></ul></div></details>
         </article>
         <article class="card card--C">
           <div class="viz"><ul class="codes"><li>#26　100</li><li>#27　150</li><li>#28　250</li></ul></div>
@@ -1144,7 +1198,7 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <div class="viz"><div class="sets3"><div><p>只有新技能 ID</p><ul><li>白魔法師</li><li>忍者</li></ul></div><div><p>兩者都有</p><ul><li>騎士</li><li>戰士</li><li>龍騎士</li><li>吟遊詩人</li><li>黑魔法師</li><li>學者</li></ul></div><div><p>只有新量表</p><ul><li>絕槍戰士</li><li>武士</li><li>賢者</li></ul></div></div></div>
           <h4>9 個職業有新版的職業量表</h4>
           <p class="lead">量表的介面檔沒放進來，看不到樣子</p>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了一組 <code>JobHudEv</code> 開頭的職業量表介面，live 版完全沒有，共 9 個職業：騎士、戰士、絕槍戰士、龍騎士、武士、吟遊詩人、黑魔法師、學者、賢者（內部代號 GFF）。龍騎士、吟遊詩人的 Ev 版各分成兩塊（結尾 0、1），live 版這兩個職業都只有一塊。live 版也有類似的例子：7.0 忍者量表改版後，<code>JobHudNIN1</code> 和 <code>JobHudNIN1v70</code> 兩個都留著，所以這組應該是改版後的新量表（推測）。跟上面「多了一整組新技能 ID」的 8 個職業重疊 6 個；白魔法師、忍者有新技能 ID 但沒有新量表，絕槍戰士、武士、賢者則相反。量表的介面檔沒放進來，看不到長什麼樣子；兩個新職業也還沒有量表的名稱。</p><ul class="tags"><li>JobHudEvPLD・WAR・GNB</li><li>JobHudEvDRG・SAM・BRD</li><li>JobHudEvBLM・SCH・GFF</li></ul></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了一組 <code>JobHudEv</code> 開頭的職業量表介面，live 版完全沒有，共 9 個職業：騎士、戰士、絕槍戰士、龍騎士、武士、吟遊詩人、黑魔法師、學者、賢者（內部代號 GFF）。龍騎士、吟遊詩人的 Ev 版各分成兩塊（結尾 0、1），live 版這兩個職業都只有一塊。live 版也有類似的例子：7.0 忍者量表改版後，<code>JobHudNIN1</code> 和 <code>JobHudNIN1v70</code> 兩個都留著，所以這組應該是改版後的新量表（推測）。跟上面「多了一整組新技能 ID」的 8 個職業重疊 6 個；白魔法師、忍者有新技能 ID 但沒有新量表，絕槍戰士、武士、賢者則相反。量表的介面檔沒放進來，看不到長什麼樣子；兩個新職業也還沒有量表的名稱。另外新表 JobHudManualCondition 有 83 列，列出 21 個戰鬥職業和馴獸師的量表部件要學會哪個技能或特性才出現（例如機工士的量表連到「車式浮空炮塔」），兩個新職業不在表裡。</p><ul class="tags"><li>JobHudEvPLD・WAR・GNB</li><li>JobHudEvDRG・SAM・BRD</li><li>JobHudEvBLM・SCH・GFF</li><li>JobHudManualCondition</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -1185,7 +1239,7 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
         <article class="card card--C">
           <div class="viz"><ul class="codes"><li>ReplaceAction #44</li><li>Pet</li><li>ActionParam +37</li></ul></div>
           <h4>零星改動</h4>
-          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>限定職業馴獸師的技能替換表（ReplaceAction）那一列在 benchmark 是空的，可能只是 benchmark 拿掉的資料；寵物表（Pet）一個未命名欄位的值，從三個沒有名字的舊列移到朝日小仙女和寶石獸；ActionParam 改了 3 列、新增 37 列，但看不出是哪些技能在用。</p><ul class="tags"><li>ReplaceAction #44</li><li>Pet</li><li>ActionParam</li></ul></div></details>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>限定職業馴獸師的技能替換表（ReplaceAction）那一列在 benchmark 是空的，可能只是 benchmark 拿掉的資料；寵物表（Pet）一個未命名欄位的值，從三個沒有名字的舊列移到朝日小仙女和寶石獸（可能跟寵物染色有關，見「拆包結論」的推測）；ActionParam 改了 3 列、新增 37 列，但看不出是哪些技能在用。</p><ul class="tags"><li>ReplaceAction #44</li><li>Pet</li><li>ActionParam</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -1321,7 +1375,9 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
           <a class="leaf" href="#map-v7f1"><code>v7f1</code><span>野外：瀑布和水域</span></a>
           <a class="leaf" href="#map-v7f3"><code>v7f3</code><span>野外：火山和熔岩</span></a>
           <span class="leaf leaf--ref"><code>v7d3</code><span>副本</span></span>
-          <span class="leaf leaf--ref"><code>v7f2・v7d5・v7fa・v7fb</code><span>不明</span></span>
+          <span class="leaf leaf--ref"><code>v7f2</code><span>野外</span></span>
+          <span class="leaf leaf--ref"><code>v7d5</code><span>副本</span></span>
+          <span class="leaf leaf--ref"><code>v7fa・v7fb</code><span>討伐戰</span></span>
         </div></li>
         <li><code>02_qts_q7</code><div class="tree__leaves">
           <a class="leaf" href="#map-q7f2"><code>q7f2</code><span>野外：冰雪地形</span></a>
@@ -1332,7 +1388,7 @@ a.leaf:hover { background: rgba(216, 180, 106, .1); }
       </ul>
       <p class="legend"><span><i class="sw-full"></i>地形、貼圖、建築都在，點一下看俯視圖</span><span><i class="sw-ref"></i>只有其他檔案指向它的引用</span></p>
     </div>
-    <p class="table-note">類型依 FF14 的代號慣例判讀（t 城鎮、f 野外、d 副本、r 大型任務）；地形是從場景內容看出來的。z7 的三個只出現在特效和 ExportedSG 的引用裡。</p>
+    <p class="table-note">類型依 FF14 的代號慣例判讀（t 城鎮、f 野外、d 副本、r 大型任務；f 後面接字母的是討伐戰，例如 7.0 的 x6fa 是 Everkeep）；地形是從場景內容看出來的。v7fa、v7fb 也有專用的範圍提示和鎖定標記。z7 的三個只出現在特效和 ExportedSG 的引用裡。</p>
     <div class="zonemaps" data-tabs>
       <div class="tabs" role="tablist" aria-label="選擇地圖"><button class="plain tab" type="button" role="tab" id="mapt-v7t1" aria-controls="map-v7t1" aria-selected="true"><code>v7t1</code> 城鎮</button><button class="plain tab" type="button" role="tab" id="mapt-v7f1" aria-controls="map-v7f1" aria-selected="false" tabindex="-1"><code>v7f1</code> 野外</button><button class="plain tab" type="button" role="tab" id="mapt-v7f3" aria-controls="map-v7f3" aria-selected="false" tabindex="-1"><code>v7f3</code> 野外</button><button class="plain tab" type="button" role="tab" id="mapt-q7f2" aria-controls="map-q7f2" aria-selected="false" tabindex="-1"><code>q7f2</code> 野外</button></div>
       <article class="zonemap tabpanel on" role="tabpanel" id="map-v7t1" aria-labelledby="mapt-v7t1">
