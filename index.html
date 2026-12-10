@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="FF14 8.0 EVERCOLD benchmark 拆包整理（非官方）：新職業、8.0 新技能的線索、職業技能改動、34 套職業裝、44 件新武器、角色創建、新地圖、新怪物與新圖示。">
 <title>EVERCOLD｜FF14 8.0 benchmark 拆包整理（非官方）</title>
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root {
   --night: #08121c;
@@ -273,8 +274,6 @@ code { font-family: var(--mono); }
 }
 /* ---------- finding figures ---------- */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#overview .card { display: flex; flex-direction: column; }
-#overview .card .more { align-self: flex-start; }
 .viz { margin: 2px 0 16px; }
 .card .fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; line-height: 1.05; color: var(--rime); }
 .fig s { font-size: 22px; color: var(--silver); text-decoration-thickness: 1.5px; }
@@ -333,6 +332,173 @@ code { font-family: var(--mono); }
 .tally div { display: flex; flex-direction: column-reverse; }
 .tally dt { font-size: 12.5px; color: var(--silver); }
 .tally dd { margin: 0; font: 600 22px/1.15 var(--sans); color: var(--rime); }
+/* ---------- v2: tabs, panels and section figures ---------- */
+html:not(.js) [role="tablist"], html:not(.js) .expand { display: none; }
+.js [role="tabpanel"]:not(.on) { display: none; }
+.card:has(> .viz) { display: flex; flex-direction: column; }
+.card:has(> .viz) .more { align-self: flex-start; }
+.expand { margin-top: 20px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 2px; font-size: 13.5px; line-height: 1.2; color: var(--glacier); }
+.expand:hover { color: var(--rime); border-color: var(--glacier); }
+.band__hint { margin: -8px 0 16px; font-size: 14px; color: var(--silver); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { padding: 8px 14px; border: 1px solid var(--line); border-radius: 2px; color: var(--silver); font-size: 14px; line-height: 1.2; }
+.tab:hover { color: var(--rime); border-color: var(--line-strong); }
+.tab[aria-selected="true"] { color: var(--rime); border-color: var(--candle); box-shadow: inset 0 -2px 0 var(--candle); }
+.ev--panel { --c: var(--candle); margin-top: 14px; padding-top: 0; border-top: 0; }
+.ev--panel .ev__body { margin-top: 12px; }
+.ev--panel .ev__body > p { margin: 12px 0 0; font-size: 14px; color: var(--silver); }
+.ev--panel + .cards { margin-top: 28px; }
+.panel { margin: 0; padding: 22px; background: var(--abyss); border: 1px solid var(--line); }
+.panel + .panel { margin-top: 14px; }
+.panel__cap { margin: 0 0 14px; font: 600 17px/1.45 var(--serif); }
+.codes--zh li { font-family: var(--sans); }
+.codes .gone { color: var(--silver); text-decoration: line-through; border-style: dashed; }
+.seg span { background: var(--k, var(--c)); color: var(--t, var(--night)); }
+.seg .seg__none, .legend .sw-none { background: repeating-linear-gradient(135deg, rgba(139, 152, 163, .6) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px rgba(139, 152, 163, .6); }
+.seg + .legend { margin: 8px 0 0; }
+.meters { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.meters li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; color: var(--rime); }
+.meters b { font-weight: 400; color: var(--silver); white-space: nowrap; }
+.meter { display: block; height: 8px; border-radius: 4px; background: rgba(156, 195, 220, .12); overflow: hidden; }
+.meter i { display: block; width: var(--v); height: 100%; border-radius: 4px; background: var(--c, var(--candle)); }
+.ticks { position: relative; display: block; height: 1.5em; font-size: 12px; color: var(--silver); }
+.ticks span { position: absolute; left: var(--x); transform: translateX(-50%); }
+.ticks span:first-child { transform: none; }
+.dumb--lg { gap: 12px; }
+.dumb--lg li { grid-template-columns: 7.5em minmax(0, 1fr) 9.5em; font-size: 14px; }
+.dumb--lg li > span:first-child small { display: block; font-size: 12px; color: var(--silver); }
+.dumb--lg .dumb__t { height: 18px; }
+.dumb--lg .dumb__t i::before, .dumb--lg .dumb__t i::after { top: -4.5px; width: 11px; height: 11px; }
+.dumb--lg .dumb__t i::before { left: -5.5px; }
+.dumb--lg .dumb__t i::after { right: -5.5px; }
+.dumb__v b { font-weight: 600; color: var(--rime); }
+.dumb__v small { margin-left: 8px; color: var(--candle); }
+.dumb__axis { align-items: start; }
+.lv__rows { display: grid; margin: 0; padding: 0; list-style: none; }
+.lv__rows li { --k: #c2963f; display: grid; grid-template-columns: 8.2em minmax(0, 1fr); align-items: center; gap: 14px; min-height: 36px; font-size: 13.5px; line-height: 1.3; }
+.lv__name small { display: block; font-size: 11.5px; color: var(--silver); }
+.lv__track { position: relative; align-self: stretch; background: linear-gradient(90deg, transparent 91.74%, rgba(216, 180, 106, .14) 91.74%); }
+.lv__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.lv__track i { position: absolute; top: 50%; left: var(--x); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+.lv__track i::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 2px var(--abyss); }
+.lv__rows .lv__first { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-strong); }
+.lv__rows .lv__axis { min-height: 0; padding-top: 6px; }
+.legend .sw-zone { border-radius: 0; background: rgba(216, 180, 106, .35); }
+.bullet { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bullet li { display: grid; grid-template-columns: 5em minmax(0, 1fr) 4.6em; align-items: center; gap: 12px; font-size: 13.5px; }
+.bullet__t { position: relative; height: 16px; }
+.bullet__t i { position: absolute; left: 0; top: 4px; width: var(--v); height: 8px; border-radius: 0 4px 4px 0; background: var(--glacier); }
+.bullet__t b { position: absolute; top: 0; left: var(--r); width: 2px; height: 16px; margin-left: -1px; background: var(--rime); }
+.bullet__n { white-space: nowrap; color: var(--rime); }
+.bullet__n small { font-size: 12px; color: var(--silver); }
+.legend .sw-tick { width: 2px; height: 13px; border-radius: 0; background: var(--rime); vertical-align: -2px; }
+.sets3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sets3 > div { padding: 8px 8px 9px; border: 1px solid var(--line); }
+.sets3 > div:nth-child(2) { border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.card .sets3 p { margin: 0 0 6px; font-size: 11.5px; line-height: 1.35; color: var(--silver); }
+.sets3 ul { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.5; }
+.acts__picker { display: grid; gap: 8px; }
+.acts__group { display: grid; grid-template-columns: 5em minmax(0, 1fr); align-items: center; gap: 12px; }
+.acts__role { font-size: 13px; color: var(--silver); }
+.acts__jobs { display: flex; flex-wrap: wrap; gap: 6px; }
+.actbtn { --c: var(--dps); display: inline-flex; align-items: baseline; gap: 7px; padding: 9px 12px; background: var(--abyss); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 2px; color: var(--silver); font-size: 14px; line-height: 1.2; }
+.actbtn b { font: 700 12px/1 var(--latin); letter-spacing: .08em; color: var(--glacier); }
+.actbtn:hover { color: var(--rime); border-color: var(--line-strong); border-left-color: var(--c); }
+.actbtn[aria-selected="true"] { color: var(--rime); background: color-mix(in srgb, var(--c) 22%, var(--abyss)); border-color: var(--c); }
+.acts__panel { --c: var(--dps); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; margin-top: 16px; padding: 22px; background: var(--abyss); border: 1px solid var(--line); border-top: 3px solid var(--c); }
+.acts__media { display: grid; gap: 16px; align-content: start; }
+.acts__clip { margin: 0; }
+.acts__clip video { display: block; width: 100%; height: auto; background: #000; }
+.acts__clip figcaption { margin-top: 8px; font-size: 13.5px; color: var(--silver); }
+.acts__clip figcaption b { font-weight: 600; color: var(--rime); }
+.acts code, .acts__clip code { color: var(--glacier); }
+.acts__none { display: grid; place-items: center; min-height: 200px; margin: 0; padding: 20px; border: 1px dashed var(--line-strong); font-size: 14px; text-align: center; color: var(--silver); }
+.acts__job { margin: 0; font: 600 26px/1.3 var(--serif); }
+.acts__job b { display: block; margin-bottom: 6px; font: 400 13px/1 var(--latin); letter-spacing: .3em; color: var(--glacier); }
+.acts__codes { margin: 12px 0 16px; font-size: 13.5px; line-height: 1.7; color: var(--rime); }
+.acts .acts__codes code { font-size: 16px; color: var(--candle); }
+.acts .dim { color: var(--silver); }
+.acts .facts { grid-template-columns: 5.4em minmax(0, 1fr); }
+.media { display: grid; gap: 10px; }
+.media video { display: block; width: 100%; height: auto; background: #000; }
+.media .mapfig { margin: 0; }
+.spec { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 8px 14px; margin: 0; font-size: 14.5px; }
+.spec dt { color: var(--silver); }
+.spec dd { margin: 0; color: var(--rime); }
+.spec code { font-size: .92em; color: var(--glacier); }
+.chain { margin: 20px 0 0; padding: 22px; background: var(--abyss); border: 1px solid var(--line); }
+.chain figcaption { margin: 0 0 16px; font: 600 18px/1.45 var(--serif); }
+.chain__row { --c: var(--tank); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.5fr) auto minmax(0, 1fr); gap: 10px; }
+.chain__row + .chain__row { margin-top: 12px; }
+.chain__node { display: flex; flex-wrap: wrap; align-content: center; gap: 4px 10px; margin: 0; padding: 10px 14px; border: 1px solid var(--line-strong); border-left: 3px solid var(--c); font-size: 14px; }
+.chain__node small { flex-basis: 100%; font-size: 12px; color: var(--silver); }
+.chain__node code { font-size: 14px; color: var(--rime); }
+.chain__node--mid code { color: var(--candle); }
+.chain__arrow { align-self: center; color: var(--silver); }
+.chain__note { margin: 16px 0 0; font-size: 14px; color: var(--silver); }
+.tree { padding: 4px 22px 18px; background: var(--abyss); border: 1px solid var(--line); }
+.tree__root { margin: 12px 0 6px; font-size: 15px; }
+.tree__root code { color: var(--rime); }
+.tree > ul { margin: 0; padding: 0; list-style: none; }
+.tree > ul > li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+.tree > ul > li > code { padding-top: 9px; font-size: 13.5px; color: var(--glacier); }
+.tree__leaves { display: flex; flex-wrap: wrap; gap: 8px; }
+.leaf { display: inline-flex; flex-direction: column; gap: 2px; padding: 8px 12px; border: 1px solid var(--candle); border-radius: 2px; color: var(--rime); line-height: 1.3; text-decoration: none; }
+.leaf code { font-size: 14.5px; }
+.leaf > span { font-size: 12.5px; color: var(--silver); }
+a.leaf:hover { background: rgba(216, 180, 106, .1); }
+.leaf--ref { border: 1px dashed var(--line-strong); color: var(--silver); }
+.tree .legend { margin: 14px 0 0; }
+.legend .sw-full, .legend .sw-ref { border-radius: 0; background: none; }
+.legend .sw-full { box-shadow: inset 0 0 0 1.5px var(--candle); }
+.legend .sw-ref { outline: 1px dashed var(--silver); outline-offset: -1px; }
+.zonemaps[data-tabs] { gap: 18px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 22px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { padding: 16px 16px 14px; background: var(--abyss); border: 1px solid var(--line); border-top: 2px solid var(--candle); counter-increment: step; }
+.steps li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 10px; font: 400 12px/1 var(--latin); letter-spacing: .24em; color: var(--candle); }
+.steps b { display: block; font: 600 16px/1.4 var(--serif); }
+.steps span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--silver); }
+.method { grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 880px; }
+.mblock { background: var(--abyss); border: 1px solid var(--line); }
+.mblock summary { display: flex; align-items: baseline; gap: 10px; padding: 16px 20px; cursor: pointer; list-style: none; }
+.mblock summary::-webkit-details-marker { display: none; }
+.mblock summary h3 { margin: 0; }
+.mblock__n { font-size: 13px; color: var(--silver); }
+.mblock summary::after { content: "+"; margin-left: auto; font-weight: 600; color: var(--candle); }
+.mblock[open] summary::after { content: "−"; }
+.mblock summary:hover h3 { color: var(--glacier); }
+.mblock > p, .mblock > ul { margin: 0; padding: 0 20px 20px; }
+.mblock > ul { padding-left: calc(20px + 1.15em); }
+.empty { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; align-items: center; margin: 28px 0 0; padding: 20px 22px; border: 1px dashed var(--line-strong); }
+.empty__figs { display: grid; gap: 14px; }
+.empty__figs p { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 8px; margin: 0; font-size: 13px; color: var(--silver); }
+.empty__figs b { font: 600 30px/1 var(--sans); color: var(--rime); }
+.empty__figs .meter { grid-column: 1 / -1; }
+.empty > p { margin: 0; font-size: 14.5px; color: rgba(228, 237, 242, .82); }
+#wfilters { margin-bottom: 20px; }
+.wtile[hidden] { display: none; }
+@media (max-width: 960px) {
+  .acts__panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .chain__row { grid-template-columns: 1fr; }
+  .chain__arrow { justify-self: center; transform: rotate(90deg); }
+  .chain__row + .chain__row { margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--line-strong); }
+  .empty { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .acts__group { grid-template-columns: 3.4em minmax(0, 1fr); gap: 8px; }
+  .actbtn { padding: 8px 10px; }
+  .actbtn b { display: none; }
+  .acts__panel, .panel { padding: 16px; }
+  .dumb--lg li { grid-template-columns: minmax(0, 1fr) auto; }
+  .dumb--lg .dumb__t { grid-column: 1 / -1; grid-row: 2; }
+  .dumb--lg .dumb__axis > span:not(.ticks) { display: none; }
+  .dumb--lg .dumb__axis .ticks { grid-column: 1 / -1; }
+  .tree > ul > li { grid-template-columns: 1fr; gap: 8px; }
+  .tree > ul > li > code { padding-top: 0; }
+  .sets3 { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -385,6 +551,7 @@ code { font-family: var(--mono); }
       <p class="eyebrow">Findings</p>
       <h2>拆包結論</h2>
       <p class="lede">任務、道具、地名這類文字大多被清空了，很多結論是從檔名、3D 模型和數值結構推出來的，所以分成三級：<span class="tier tier--A">確定</span> 有直接的檔案證據；<span class="tier tier--B">高可信</span> 幾項證據指向同一個結論，但沒有資料表直接寫明；<span class="tier tier--C">推測</span> 只有表名或檔名。</p>
+      <button class="plain expand" type="button" data-expand="overview" data-label="全部展開證據">全部展開證據</button>
     </header>
 
     <div class="band">
@@ -606,7 +773,7 @@ code { font-family: var(--mono); }
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>有個特效叫 <code>chn_ffviiidraw02_bubble_r2</code>，字面上像 FF8 的「Draw」，證據非常薄弱。</p></div></details>
         </article>
         <article class="card card--C">
-          <div class="viz"><figure class="shot shot--full"><img src="assets/weapons/mko_3view.webp" alt="新武器 w3202、w3252 的正面、側面和背面" loading="lazy"></figure></div>
+          <div class="viz"><figure class="shot shot--full"><img src="assets/weapons/mko_3view.webp" alt="新武器 w3202、w3252 的正面、側面和俯視" loading="lazy"></figure></div>
           <h4>w3202 的造型</h4>
           <p class="lead">像臂盾或巨型拳套，只看外形</p>
           <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>看起來像臂盾或巨型拳套，但這只是從模型外形判斷的。</p></div></details>
@@ -640,25 +807,32 @@ code { font-family: var(--mono); }
         <div class="newjob__top"><span class="role">坦克</span><span class="tier tier--B">高可信</span></div>
         <h3>動作代號 <code>mko</code></h3>
         <p class="newjob__lede">左右手各拿一把的雙持武器。</p>
-        <div>
-          <p class="label">武器 w3202 ＋ w3252</p>
-          <figure class="plate">
+        <div class="media">
+          <div class="tabs" role="tablist" aria-label="mko 的武器、裝備和過場片段"><button class="plain tab" type="button" role="tab" id="nj-mko-tw" aria-controls="nj-mko-w" aria-selected="true">武器</button><button class="plain tab" type="button" role="tab" id="nj-mko-tg" aria-controls="nj-mko-g" aria-selected="false" tabindex="-1">裝備</button><button class="plain tab" type="button" role="tab" id="nj-mko-tc" aria-controls="clip-mko" aria-selected="false" tabindex="-1">過場片段</button></div>
+          <div class="tabpanel on" role="tabpanel" id="nj-mko-w" aria-labelledby="nj-mko-tw"><p class="label">武器 w3202 ＋ w3252</p><figure class="plate">
             <button class="plain zoomable" type="button" data-zoom="assets/weapons/mko_3view.webp" data-caption="新坦克（mko）武器：w3202/b0001（右手）＋ w3252/b0001（左手），正面／側面／俯視">
               <img src="assets/weapons/mko_3view.webp" alt="新坦克的雙持武器 w3202 與 w3252：正面、側面、俯視">
             </button>
             <figcaption class="views"><span>正面</span><span>側面</span><span>俯視</span></figcaption>
-          </figure>
-        </div>
-        <div>
-          <p class="label">裝備 e0941</p>
-          <figure class="plate">
+          </figure></div>
+          <div class="tabpanel" role="tabpanel" id="nj-mko-g" aria-labelledby="nj-mko-tg"><p class="label">裝備 e0941</p><figure class="plate">
             <button class="plain zoomable" type="button" data-zoom="assets/gear/e0941.webp" data-caption="新坦克（mko）裝備 e0941，正面／側面／背面">
               <img src="assets/gear/e0941.webp" alt="新坦克的裝備 e0941：正面、側面、背面">
             </button>
             <figcaption class="views"><span>正面</span><span>側面</span><span>背面</span></figcaption>
-          </figure>
+          </figure></div>
+          <div class="tabpanel" role="tabpanel" id="clip-mko" aria-labelledby="nj-mko-tc"><figure class="acts__clip"><video src="assets/clips/mko.mp4" poster="assets/clips/mko.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>新坦克 mko</b> <code>abl001</code>、<code>mgc001</code>：身前出現藍色的符文法陣。手臂上的雙持武器就是 <code>w3202</code>／<code>w3252</code>，看得到三根砲管和雕花盾面。2cb 這時也放了 <code>abl007</code> 和兩次 <code>mgc001</code>，但人沒入鏡。</figcaption></figure></div>
         </div>
-        <dl class="facts">
+        <dl class="spec">
+          <dt>動作分組</dt><dd><code>bt_mko_mko</code></dd>
+          <dt>特效代號</dt><dd><code>bpb</code></dd>
+          <dt>市場板</dt><dd>武器分類 #93 → ClassJob #44</dd>
+          <dt>技能</dt><dd>6 個：3 戰技、1 直線範圍招式、2 能力技</dd>
+          <dt>極限技</dt><dd><code>lbk_bpb_3</code>（武器的動畫）</dd>
+          <dt>職業任務</dt><dd>過場動作 <code>jobbpb00040</code></dd>
+          <dt>裝備</dt><dd><code>e0941</code>・展示 NPC 1059021</dd>
+        </dl>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><dl class="facts">
           <dt>武器</dt><dd><code>w3202/b0001</code>（右手）＋ <code>w3252/b0001</code>（左手）。兩把網格幾乎一樣（頂點 1635 對 1632），外框約 0.47×1.61×0.23 m；w3252 沒有自己的材質，用的是 w3202 的。</dd>
           <dt>動作</dt><dd>ResidentMotionType 第 13 列（坦克組）多了 <code>bt_mko_mko</code>。<code>mko_mko</code> 跟戰輪 <code>chk_chk</code> 是同一種雙持命名；<code>mko</code> 在 live 版完全找不到。</dd>
           <dt>特效</dt><dd>特效代號是 <code>bpb</code>，技能動作的特效放在 benchmark 專用的 <code>vfx/benchmark80</code> 資料夾。特效表另外列了兩個 <code>bpb_barrierbreak</code>（字面是「屏障破裂」，檔案沒放進來），和一個持續狀態用的 <code>bpb_mgc_stlp01</code>，看起來會有屏障類的技能和持續型的狀態（推測）。</dd>
@@ -666,32 +840,39 @@ code { font-family: var(--mono); }
           <dt>技能</dt><dd>benchmark 動畫用的技能裡有 6 個是它的：3 個戰技 <code>ws/bt_mko_mko/ws_s01</code>–<code>ws_s03</code>、1 個詠唱 1.5 秒的直線範圍招式 <code>magic/mko_bastion/mgc001</code>（射程 25 米、25 米直線範圍；動作放在 magic 資料夾，但技能類別是戰技），和 2 個能力技 <code>ability/mko_bastion/abl001</code>、<code>abl007</code>。現有職業的技能動作資料夾都叫「武器代號_職業名」，例如 <code>swd_knight</code>、<code>2km_reaper</code>，所以 <code>bastion</code> 應該是它的內部名稱，不一定是正式名稱。</dd>
           <dt>裝備</dt><dd><code>e0941</code>，展示 NPC 1059021。</dd>
           <dt>過場</dt><dd>benchmark 過場裡放 mko 技能的時候，鏡頭拍到的角色手臂上就是上面這兩把武器，見<a href="#clip-mko">過場片段</a>。</dd>
-        </dl>
+        </dl></div></details>
       </article>
 
       <article class="newjob newjob--ranged">
         <div class="newjob__top"><span class="role">遠程物理</span><span class="tier tier--B">高可信</span></div>
         <h3>動作代號 <code>2cb</code></h3>
         <p class="newjob__lede">十字弓，有自己的極限技特效。</p>
-        <div>
-          <p class="label">武器 w3301</p>
-          <figure class="plate">
+        <div class="media">
+          <div class="tabs" role="tablist" aria-label="2cb 的武器、裝備和過場片段"><button class="plain tab" type="button" role="tab" id="nj-2cb-tw" aria-controls="nj-2cb-w" aria-selected="true">武器</button><button class="plain tab" type="button" role="tab" id="nj-2cb-tg" aria-controls="nj-2cb-g" aria-selected="false" tabindex="-1">裝備</button><button class="plain tab" type="button" role="tab" id="nj-2cb-tc" aria-controls="clip-2cb" aria-selected="false" tabindex="-1">過場片段</button></div>
+          <div class="tabpanel on" role="tabpanel" id="nj-2cb-w" aria-labelledby="nj-2cb-tw"><p class="label">武器 w3301</p><figure class="plate">
             <button class="plain zoomable" type="button" data-zoom="assets/weapons/2cb_3view.webp" data-caption="新遠程物理（2cb）十字弓 w3301/b0001，正面／側面／俯視">
               <img src="assets/weapons/2cb_3view.webp" alt="新遠程物理職業的十字弓 w3301：正面、側面、俯視">
             </button>
             <figcaption class="views"><span>正面</span><span>側面</span><span>俯視</span></figcaption>
-          </figure>
-        </div>
-        <div>
-          <p class="label">裝備 e0942</p>
-          <figure class="plate">
+          </figure></div>
+          <div class="tabpanel" role="tabpanel" id="nj-2cb-g" aria-labelledby="nj-2cb-tg"><p class="label">裝備 e0942</p><figure class="plate">
             <button class="plain zoomable" type="button" data-zoom="assets/gear/e0942.webp" data-caption="新遠程物理（2cb）裝備 e0942，正面／側面／背面">
               <img src="assets/gear/e0942.webp" alt="新遠程物理職業的裝備 e0942：正面、側面、背面">
             </button>
             <figcaption class="views"><span>正面</span><span>側面</span><span>背面</span></figcaption>
-          </figure>
+          </figure></div>
+          <div class="tabpanel" role="tabpanel" id="clip-2cb" aria-labelledby="nj-2cb-tc"><figure class="acts__clip"><video src="assets/clips/2cb.mp4" poster="assets/clips/2cb.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>新遠程物理 2cb</b>：過場檔裡放 2cb 詠唱和 <code>mgc001</code> 的角色，接著就做這段吹口哨、舉十字弓的動作，所以應該就是這個戴護目鏡、拿十字弓的貓魅族；她施法時沒入鏡。這段動作和天上飛過的大鳥都是過場專用的，不是技能。手上的十字弓也不是 <code>w3301</code>。</figcaption></figure></div>
         </div>
-        <dl class="facts">
+        <dl class="spec">
+          <dt>動作分組</dt><dd><code>bt_2cb_emp</code></dd>
+          <dt>特效代號</dt><dd><code>rcb</code>（能力技的特效資料夾）</dd>
+          <dt>市場板</dt><dd>武器分類 #94 → ClassJob #45</dd>
+          <dt>技能</dt><dd>3 個：能力技、戰技、三級極限技</dd>
+          <dt>極限技</dt><dd><code>lbk_zephyr_lv3</code>（技能表）</dd>
+          <dt>職業任務</dt><dd>過場動作 <code>jobrcb00020</code></dd>
+          <dt>裝備</dt><dd><code>e0942</code>・展示 NPC 1059031</dd>
+        </dl>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><dl class="facts">
           <dt>武器</dt><dd><code>w3301/b0001</code>：弓臂、弦、弩身上的弩箭，兩側各掛 4 支備用弩箭，約 0.29×0.97×0.74 m。</dd>
           <dt>動作</dt><dd>ResidentMotionType 第 15 列（遠程物理組）多了 <code>bt_2cb_emp</code>。<code>2</code> 代表雙手武器，跟弓 <code>2bw</code>、槍 <code>2gn</code> 同一套命名。</dd>
           <dt>特效</dt><dd>極限技 <code>2cb_lbk_lp_c0v</code>，另有 <code>ab_2cb017_lp0v</code>、<code>vfx/benchmark80/magic/mgc_2cb_001</code>。能力技 abl007 的特效則放在正式版的職業特效資料夾 <code>vfx/rcb/</code>（釤鐮客的是 <code>vfx/rrp/</code>），所以它正式的特效代號應該是 <code>rcb</code>。</dd>
@@ -699,10 +880,27 @@ code { font-family: var(--mono); }
           <dt>技能</dt><dd>benchmark 動畫用的技能裡有 3 個是它的：能力技 <code>ability/2cb_zephyr/abl007</code>、詠唱 3 秒的單體戰技 <code>magic/2cb_zephyr/mgc001</code>，和三級極限技 <code>limitbreak/lbk_zephyr_lv3</code>。這招詠唱 4.5 秒、射程 30 米、30 米直線範圍，跟射手天箭、衛星光束等現有遠程物理的三級極限技完全一樣。內部名稱看起來是 <code>zephyr</code>。</dd>
           <dt>裝備</dt><dd><code>e0942</code>，展示 NPC 1059031。</dd>
           <dt>過場</dt><dd>benchmark 過場裡放 2cb 技能的，應該是一個戴護目鏡、拿十字弓的貓魅族角色，但她施法時沒入鏡，手上的十字弓也不是 <code>w3301</code>，見<a href="#clip-2cb">過場片段</a>。</dd>
-        </dl>
+        </dl></div></details>
       </article>
     </div>
-    <p class="caution">武器模型自己的動畫檔，把「w32xx 對應 mko、w33xx 對應 2cb」直接連起來了：w3202、w3252 的動作叫 <code>mko_atk1</code>、<code>lbk_bpb_3</code>，w3301 的叫 <code>2cb_atk</code>。十字弓這種武器本身不新：live 版已經有 NPC 用的十字弓 w3332 和它的動作；新的是玩家動作分組裡的 2cb，和全新的 w3301。</p>
+    <figure class="chain">
+      <figcaption>武器模型自己的動畫檔，把模型和代號直接連起來</figcaption>
+      <div class="chain__row" style="--c: var(--tank)">
+        <p class="chain__node"><small>武器模型</small><code>w3202＋w3252</code></p>
+        <span class="chain__arrow" aria-hidden="true">→</span>
+        <p class="chain__node chain__node--mid"><small>模型裡的動畫名稱</small><code>mko_atk1</code><code>lbk_bpb_3</code><code>bpb_emote02</code></p>
+        <span class="chain__arrow" aria-hidden="true">→</span>
+        <p class="chain__node"><small>連到的代號</small><span><code>mko</code> 動作、<code>bpb</code> 特效</span></p>
+      </div>
+      <div class="chain__row" style="--c: var(--dps)">
+        <p class="chain__node"><small>武器模型</small><code>w3301</code></p>
+        <span class="chain__arrow" aria-hidden="true">→</span>
+        <p class="chain__node chain__node--mid"><small>模型裡的動畫名稱</small><code>2cb_atk</code></p>
+        <span class="chain__arrow" aria-hidden="true">→</span>
+        <p class="chain__node"><small>連到的代號</small><span><code>2cb</code> 動作</span></p>
+      </div>
+      <p class="chain__note">十字弓這種武器本身不新：live 版已經有 NPC 用的十字弓 w3332 和它的動作；新的是玩家動作分組裡的 2cb，和全新的 w3301。</p>
+    </figure>
 
     <article class="pc">
       <figure class="plate">
@@ -727,12 +925,14 @@ code { font-family: var(--mono); }
     <header class="head">
       <p class="eyebrow">Job Actions</p>
       <h2>職業技能改動</h2>
-      <p class="lede">兩邊共有的 557 張資料表都逐列比對過（先對齊欄位、只比數值），另外加查新增的 ActionScaling、ActionSkin 兩張表和動作檔名。名稱和說明文字在 benchmark 裡被清空了，下面的名稱是用 live 版同一列對回去的，中文名沿用國服譯名（取自國服資料，轉成繁體字），表格裡附英文名方便對照。新技能本身的資料也是空的，所以只看得到它們的 ID、動作和數值，看不到名稱和效果說明；動作和特效的實際樣子見<a href="#clips">過場片段</a>。</p>
+      <p class="lede">兩邊共有的 557 張資料表都逐列比對過。名稱和說明在 benchmark 裡被清空了，下面的中文名是用 live 版同一列對回去的國服譯名；新技能本身的資料也是空的，只看得到 ID、動作和數值。</p>
+      <button class="plain expand" type="button" data-expand="skills" data-label="全部展開證據">全部展開證據</button>
     </header>
 
     <div class="band">
       <h3 class="band__title"><span class="tier tier--A">確定</span>坦克減傷的冷卻時間縮短</h3>
-      <div class="table-scroll">
+      <figure class="panel"><p class="legend"><span><i style="--k:#7a6743"></i>live 版</span><span><i style="--k:var(--candle)"></i>benchmark</span><span>單位：秒</span></p><ul class="dumb dumb--lg" aria-label="五個坦克減傷技能的冷卻時間，live 版對 benchmark"><li title="鐵壁（坦克共通）：live 90 秒 → benchmark 60 秒"><span>鐵壁<small>坦克共通</small></span><span class="dumb__t"><i style="--from:21.43%;--to:14.29%"></i></span><span class="dumb__v">90 → <b>60</b> 秒<small>−30</small></span></li><li title="壁壘（騎士）：live 90 秒 → benchmark 60 秒"><span>壁壘<small>騎士</small></span><span class="dumb__t"><i style="--from:21.43%;--to:14.29%"></i></span><span class="dumb__v">90 → <b>60</b> 秒<small>−30</small></span></li><li title="神聖領域（騎士）：live 420 秒 → benchmark 330 秒"><span>神聖領域<small>騎士</small></span><span class="dumb__t"><i style="--from:100.00%;--to:78.57%"></i></span><span class="dumb__v">420 → <b>330</b> 秒<small>−90</small></span></li><li title="行屍走肉（暗黑騎士）：live 300 秒 → benchmark 270 秒"><span>行屍走肉<small>暗黑騎士</small></span><span class="dumb__t"><i style="--from:71.43%;--to:64.29%"></i></span><span class="dumb__v">300 → <b>270</b> 秒<small>−30</small></span></li><li title="超火流星（絕槍戰士）：live 360 秒 → benchmark 300 秒"><span>超火流星<small>絕槍戰士</small></span><span class="dumb__t"><i style="--from:85.71%;--to:71.43%"></i></span><span class="dumb__v">360 → <b>300</b> 秒<small>−60</small></span></li><li class="dumb__axis" aria-hidden="true"><span></span><span class="ticks"><span style="--x:0.00%">0</span><span style="--x:28.57%">120</span><span style="--x:57.14%">240</span><span style="--x:85.71%">360</span></span><span></span></li></ul></figure>
+      <details class="ev ev--panel"><summary>看表格和說明</summary><div class="ev__body"><div class="table-scroll">
         <table class="maps maps--nums">
           <thead><tr><th scope="col">技能</th><th scope="col">職業</th><th scope="col">live 版</th><th scope="col">benchmark</th><th scope="col">縮短</th><th scope="col">Action 列</th></tr></thead>
           <tbody>
@@ -744,139 +944,82 @@ code { font-family: var(--mono); }
           </tbody>
         </table>
       </div>
-      <p class="table-note">欄位是 Recast100ms（單位 0.1 秒）。所有玩家技能裡，冷卻時間有變的只有這五招；戰士的死鬥維持 240 秒，其他坦克減傷、雪仇和親疏自行也都沒變。</p>
+      <p class="table-note">欄位是 Recast100ms（單位 0.1 秒）。所有玩家技能裡，冷卻時間有變的只有這五招；戰士的死鬥維持 240 秒，其他坦克減傷、雪仇和親疏自行也都沒變。</p></div></details>
     </div>
 
     <div class="band">
       <h3 class="band__title"><span class="tier tier--A">確定</span>20 個現有職業都有新的技能動作</h3>
-      <div class="table-scroll">
-        <table class="maps maps--wide maps--verdict">
-          <thead><tr><th scope="col">職業</th><th scope="col">新動作</th><th scope="col">benchmark 裡的技能參數</th><th scope="col">跟 live 版的技能比</th><th scope="col">推敲結果</th></tr></thead>
-          <tbody>
-            <tr><td>騎士</td><td><code>abl036</code><br><span class="dim">live 到 abl033</span></td><td>能力技，以自己為中心 30 米</td><td>和聖光幕簾完全一樣；沒有動作檔（.tmb），但有全新的身體動畫</td><td>新的團隊防禦技能，或聖光幕簾換新動作 <span class="tier tier--C">推測</span></td></tr>
-            <tr><td>戰士</td><td><code>ws_s23</code><br><span class="dim">live 到 ws_s19</span></td><td>單體戰技，武器射程</td><td>和重劈這類一般單體戰技一樣，參數太常見，對不到特定一招</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>暗黑騎士</td><td><code>ws_s24</code><br><span class="dim">live 到 ws_s22</span></td><td>單體戰技，武器射程</td><td>和重斬這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>絕槍戰士</td><td><code>ws_s27</code><br><span class="dim">live 到 ws_s24</span></td><td>單體戰技，武器射程</td><td>和利刃斬這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>白魔法師</td><td><code>mgc020</code><br><span class="dim">live 到 mgc022，但缺 020</span></td><td>瞬發單體魔法，射程 25 米</td><td>和天輝（瞬發的持續傷害魔法）一樣</td><td>新的瞬發單體魔法 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>學者</td><td><code>mgc049</code><br><span class="dim">live 到 mgc054，但缺 049</span></td><td>詠唱 1.5 秒的單體魔法，射程 30 米</td><td>和醫術一樣；身體動畫和音效都跟鼓舞激勵之策相同（live 版只有這招用這個動畫），特效是新的</td><td>鼓舞激勵之策的變化版，或新的單體治療、護盾魔法 <span class="tier tier--C">推測</span></td></tr>
-            <tr><td>占星術士</td><td><code>mgc034</code><br><span class="dim">live 到 mgc032</span></td><td>瞬發魔法，以自己為中心 20 米</td><td>和大宇宙一樣；身體動畫是占星現有的施法動畫，法術共用施法動畫很常見</td><td>新的範圍魔法，看不出是攻擊還是治療 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>賢者</td><td><code>mgc031</code>、<code>mgc032</code><br><span class="dim">live 到 mgc038，但缺這兩個</span></td><td>mgc031：瞬發，25 米內目標周圍 5 米；mgc032：瞬發單體，射程 25 米</td><td>mgc031 和箭毒一樣；mgc032 和均衡注藥III（瞬發的持續傷害魔法）一樣</td><td>新的範圍攻擊魔法、新的瞬發單體魔法 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>武僧</td><td><code>ws_s39</code><br><span class="dim">live 到 ws_s35</span></td><td>單體戰技，武器射程</td><td>和連擊這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>龍騎士</td><td><code>abl035</code><br><span class="dim">live 到 abl032</span><br><code>ws_s34</code>–<code>ws_s36</code><br><span class="dim">live 到 ws_s25</span></td><td>abl035：戰技，以自己為中心 10 米；ws_s34–36：三招戰技，15 米直線</td><td>龍騎士現在沒有以自己為中心的範圍技能。現在的範圍連擊（死天槍、音速刺、山境酷刑）是 10 米直線；ws_s34、ws_s36 的身體動畫分別和龍眼蒼穹、雲蒸龍變完全相同，特效也是從這兩招的特效改的；ws_s35 是新動畫，動作檔直接用了範圍連擊第 3 招山境酷刑的一個特效檔和音效。live 版已經先放了 abl035、ws_s34、ws_s36 的音效檔，但沒有動作用到</td><td>abl035 是新技能 <span class="tier tier--B">高可信</span><br>ws_s34–36 像是範圍連擊的新版本 <span class="tier tier--C">推測</span></td></tr>
-            <tr><td>忍者</td><td><code>abl045</code><br><span class="dim">live 到 abl043</span></td><td>能力技，25 米內目標周圍 5 米，雷屬性魔法傷害</td><td>現有的範圍忍術只有火屬性（火遁之術、劫火滅卻之術），雷遁之術是單體</td><td>新的雷屬性範圍技能 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>武士</td><td><code>ws_s30</code><br><span class="dim">live 到 ws_s18</span></td><td>單體戰技，武器射程</td><td>和刃風這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>釤鐮客</td><td><code>abl025</code><br><span class="dim">live 到 abl019</span><br><code>ws_s32</code>、<code>ws_s34</code><br><span class="dim">live 到 ws_s27</span></td><td>abl025：能力技，25 米內目標周圍 5 米；ws_s32：戰技，目標周圍 5 米；ws_s34：戰技，25 米內目標周圍 5 米，魔法傷害</td><td>abl025 和暴食、祭牲一樣；ws_s32、ws_s34 現有技能沒有一樣的。abl025、ws_s34 的特效檔都沒放進 benchmark</td><td>三招新技能 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>蝰蛇劍士</td><td><code>ws_s41</code><br><span class="dim">live 到 ws_s37</span></td><td>戰技，目標周圍 5 米</td><td>現有技能沒有一樣的</td><td>新的範圍戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>吟遊詩人</td><td><code>ws_s31</code>、<code>ws_s37</code>、<code>ws_s40</code><br><span class="dim">live 到 ws_s26</span></td><td>三招單體戰技，射程 25 米</td><td>現有技能沒有一樣的；live 版已經先放了 ws_s31、ws_s37 的音效檔，但沒有動作用到</td><td>三招新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>機工士</td><td><code>ws_s31</code><br><span class="dim">live 到 ws_s27</span></td><td>戰技，目標周圍 5 米</td><td>和全金屬爆發一樣</td><td>新的範圍戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>舞者</td><td><code>ws_s33</code><br><span class="dim">live 到 ws_s28</span></td><td>單體戰技，武器射程</td><td>和瀑瀉這類一般單體戰技一樣</td><td>新的單體戰技 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>黑魔法師</td><td><code>mgc035</code><br><span class="dim">live 到 mgc029</span></td><td>詠唱 2 秒的火屬性魔法，25 米內目標周圍 5 米</td><td>和核爆、耀星一樣</td><td>新的火屬性範圍魔法 <span class="tier tier--B">高可信</span></td></tr>
-            <tr><td>赤魔法師</td><td><code>ws_s19</code>–<code>ws_s21</code><br><span class="dim">live 到 ws_s18</span></td><td>三招單體戰技，魔法傷害</td><td>和魔回刺、魔交擊斬、魔連攻一樣，身體動畫也完全相同，只有特效是新的</td><td>近戰三連擊的另一個特效版本 <span class="tier tier--C">推測</span></td></tr>
-            <tr><td>繪靈法師</td><td><code>mgc029</code><br><span class="dim">live 到 mgc027</span><br>詠唱動作 <code>magic_pt15</code><br><span class="dim">live 到 pt13</span></td><td>詠唱 3 秒，對自己</td><td>和三種彩繪（動物、風景、武器）一樣。特效表另外多了 6 個詠唱特效 <code>cmbr_castx14c</code>–<code>19c</code>：live 版的 00–12 每個對應一到兩招彩色魔法或彩繪（13 沒用到），新的這幾個只有 14 有檔案，就是這招用的</td><td>新的彩繪類技能 <span class="tier tier--B">高可信</span><br>可能還有其他要詠唱的新技能 <span class="tier tier--C">推測</span></td></tr>
-          </tbody>
-        </table>
+      <p class="band__hint">選一個職業，看它的新動作、過場片段和推敲結果。</p>
+      <div class="acts" id="clips">
+        <div class="acts__picker" role="tablist" aria-label="選擇職業">
+          <div class="acts__group" role="presentation"><span class="acts__role" aria-hidden="true">坦克</span><div class="acts__jobs" role="presentation"><button class="plain actbtn" type="button" role="tab" id="actt-pld" aria-controls="act-pld" aria-selected="false" tabindex="-1" style="--c:var(--tank)"><b>PLD</b>騎士</button><button class="plain actbtn" type="button" role="tab" id="actt-war" aria-controls="act-war" aria-selected="false" tabindex="-1" style="--c:var(--tank)"><b>WAR</b>戰士</button><button class="plain actbtn" type="button" role="tab" id="actt-drk" aria-controls="act-drk" aria-selected="false" tabindex="-1" style="--c:var(--tank)"><b>DRK</b>暗黑騎士</button><button class="plain actbtn" type="button" role="tab" id="actt-gnb" aria-controls="act-gnb" aria-selected="false" tabindex="-1" style="--c:var(--tank)"><b>GNB</b>絕槍戰士</button></div></div>
+          <div class="acts__group" role="presentation"><span class="acts__role" aria-hidden="true">補師</span><div class="acts__jobs" role="presentation"><button class="plain actbtn" type="button" role="tab" id="actt-whm" aria-controls="act-whm" aria-selected="false" tabindex="-1" style="--c:var(--healer)"><b>WHM</b>白魔法師</button><button class="plain actbtn" type="button" role="tab" id="actt-sch" aria-controls="act-sch" aria-selected="false" tabindex="-1" style="--c:var(--healer)"><b>SCH</b>學者</button><button class="plain actbtn" type="button" role="tab" id="actt-ast" aria-controls="act-ast" aria-selected="false" tabindex="-1" style="--c:var(--healer)"><b>AST</b>占星術士</button><button class="plain actbtn" type="button" role="tab" id="actt-sge" aria-controls="act-sge" aria-selected="false" tabindex="-1" style="--c:var(--healer)"><b>SGE</b>賢者</button></div></div>
+          <div class="acts__group" role="presentation"><span class="acts__role" aria-hidden="true">近戰</span><div class="acts__jobs" role="presentation"><button class="plain actbtn" type="button" role="tab" id="actt-mnk" aria-controls="act-mnk" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>MNK</b>武僧</button><button class="plain actbtn" type="button" role="tab" id="actt-drg" aria-controls="act-drg" aria-selected="true" style="--c:var(--dps)"><b>DRG</b>龍騎士</button><button class="plain actbtn" type="button" role="tab" id="actt-nin" aria-controls="act-nin" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>NIN</b>忍者</button><button class="plain actbtn" type="button" role="tab" id="actt-sam" aria-controls="act-sam" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>SAM</b>武士</button><button class="plain actbtn" type="button" role="tab" id="actt-rpr" aria-controls="act-rpr" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>RPR</b>釤鐮客</button><button class="plain actbtn" type="button" role="tab" id="actt-vpr" aria-controls="act-vpr" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>VPR</b>蝰蛇劍士</button></div></div>
+          <div class="acts__group" role="presentation"><span class="acts__role" aria-hidden="true">遠程物理</span><div class="acts__jobs" role="presentation"><button class="plain actbtn" type="button" role="tab" id="actt-brd" aria-controls="act-brd" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>BRD</b>吟遊詩人</button><button class="plain actbtn" type="button" role="tab" id="actt-mch" aria-controls="act-mch" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>MCH</b>機工士</button><button class="plain actbtn" type="button" role="tab" id="actt-dnc" aria-controls="act-dnc" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>DNC</b>舞者</button></div></div>
+          <div class="acts__group" role="presentation"><span class="acts__role" aria-hidden="true">法系</span><div class="acts__jobs" role="presentation"><button class="plain actbtn" type="button" role="tab" id="actt-blm" aria-controls="act-blm" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>BLM</b>黑魔法師</button><button class="plain actbtn" type="button" role="tab" id="actt-rdm" aria-controls="act-rdm" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>RDM</b>赤魔法師</button><button class="plain actbtn" type="button" role="tab" id="actt-pct" aria-controls="act-pct" aria-selected="false" tabindex="-1" style="--c:var(--dps)"><b>PCT</b>繪靈法師</button></div></div>
+        </div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-pld" aria-labelledby="actt-pld" style="--c:var(--tank)"><div class="acts__media"><p class="acts__none">abl036 在兩段戰鬥過場裡都沒用到，也沒有動作檔（.tmb）。</p></div><div class="acts__info"><p class="acts__job"><b>PLD</b>騎士</p><p class="acts__codes"><code>abl036</code><br><span class="dim">live 到 abl033</span></p><dl class="facts"><dt>參數</dt><dd>能力技，以自己為中心 30 米</dd><dt>比對 live 版</dt><dd>和聖光幕簾完全一樣；沒有動作檔（.tmb），但有全新的身體動畫</dd><dt>推敲</dt><dd>新的團隊防禦技能，或聖光幕簾換新動作 <span class="tier tier--C">推測</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-war" aria-labelledby="actt-war" style="--c:var(--tank)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/war-dnc-whm.mp4" poster="assets/clips/war-dnc-whm.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>戰士</b> <code>ws_s23</code>、<b>舞者</b> <code>ws_s33</code>、<b>白魔法師</b> <code>mgc020</code>：白魔法師舉杖、杖頂出現光球最清楚；戰士和舞者在後方，看不太清楚。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>WAR</b>戰士</p><p class="acts__codes"><code>ws_s23</code><br><span class="dim">live 到 ws_s19</span></p><dl class="facts"><dt>參數</dt><dd>單體戰技，武器射程</dd><dt>比對 live 版</dt><dd>和重劈這類一般單體戰技一樣，參數太常見，對不到特定一招</dd><dt>推敲</dt><dd>新的單體戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-drk" aria-labelledby="actt-drk" style="--c:var(--tank)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/drk-ws_s24.mp4" poster="assets/clips/drk-ws_s24.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>暗黑騎士</b> <code>ws_s24</code>：人在畫面左邊，放完後出現紅黑色的爆裂。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>DRK</b>暗黑騎士</p><p class="acts__codes"><code>ws_s24</code><br><span class="dim">live 到 ws_s22</span></p><dl class="facts"><dt>參數</dt><dd>單體戰技，武器射程</dd><dt>比對 live 版</dt><dd>和重斬這類一般單體戰技一樣</dd><dt>推敲</dt><dd>新的單體戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-gnb" aria-labelledby="actt-gnb" style="--c:var(--tank)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/gnb-ws_s27.mp4" poster="assets/clips/gnb-ws_s27.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>絕槍戰士</b> <code>ws_s27</code>：在畫面左邊揮劍。前景是拿畫筆的繪靈法師，這時也放了第一次 <code>mgc029</code>。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>GNB</b>絕槍戰士</p><p class="acts__codes"><code>ws_s27</code><br><span class="dim">live 到 ws_s24</span></p><dl class="facts"><dt>參數</dt><dd>單體戰技，武器射程</dd><dt>比對 live 版</dt><dd>和利刃斬這類一般單體戰技一樣</dd><dt>推敲</dt><dd>新的單體戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-whm" aria-labelledby="actt-whm" style="--c:var(--healer)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/war-dnc-whm.mp4" poster="assets/clips/war-dnc-whm.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>戰士</b> <code>ws_s23</code>、<b>舞者</b> <code>ws_s33</code>、<b>白魔法師</b> <code>mgc020</code>：白魔法師舉杖、杖頂出現光球最清楚；戰士和舞者在後方，看不太清楚。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>WHM</b>白魔法師</p><p class="acts__codes"><code>mgc020</code><br><span class="dim">live 到 mgc022，但缺 020</span></p><dl class="facts"><dt>參數</dt><dd>瞬發單體魔法，射程 25 米</dd><dt>比對 live 版</dt><dd>和天輝（瞬發的持續傷害魔法）一樣</dd><dt>推敲</dt><dd>新的瞬發單體魔法 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-sch" aria-labelledby="actt-sch" style="--c:var(--healer)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/sch-mgc049.mp4" poster="assets/clips/sch-mgc049.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>學者</b> <code>mgc049</code>：火焰巨像前出現一顆藍色的泡泡狀護罩。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>SCH</b>學者</p><p class="acts__codes"><code>mgc049</code><br><span class="dim">live 到 mgc054，但缺 049</span></p><dl class="facts"><dt>參數</dt><dd>詠唱 1.5 秒的單體魔法，射程 30 米</dd><dt>比對 live 版</dt><dd>和醫術一樣；身體動畫和音效都跟鼓舞激勵之策相同（live 版只有這招用這個動畫），特效是新的</dd><dt>推敲</dt><dd>鼓舞激勵之策的變化版，或新的單體治療、護盾魔法 <span class="tier tier--C">推測</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-ast" aria-labelledby="actt-ast" style="--c:var(--healer)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/ast-mgc034.mp4" poster="assets/clips/ast-mgc034.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>占星術士</b> <code>mgc034</code>：手上浮出藍色的天球儀，只有 1 秒。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>AST</b>占星術士</p><p class="acts__codes"><code>mgc034</code><br><span class="dim">live 到 mgc032</span></p><dl class="facts"><dt>參數</dt><dd>瞬發魔法，以自己為中心 20 米</dd><dt>比對 live 版</dt><dd>和大宇宙一樣；身體動畫是占星現有的施法動畫，法術共用施法動畫很常見</dd><dt>推敲</dt><dd>新的範圍魔法，看不出是攻擊還是治療 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-sge" aria-labelledby="actt-sge" style="--c:var(--healer)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/sge.mp4" poster="assets/clips/sge.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>賢者</b> <code>mgc031</code>：右邊穿藍袍、身邊浮著賢具的就是賢者。先放現有技能箭毒II的 benchmark 版，1.4 秒後放 <code>mgc031</code>，最後打在巨像身上的綠色爆裂應該就是它。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>SGE</b>賢者</p><p class="acts__codes"><code>mgc031</code>、<code>mgc032</code><br><span class="dim">live 到 mgc038，但缺這兩個</span></p><dl class="facts"><dt>參數</dt><dd>mgc031：瞬發，25 米內目標周圍 5 米；mgc032：瞬發單體，射程 25 米</dd><dt>比對 live 版</dt><dd>mgc031 和箭毒一樣；mgc032 和均衡注藥III（瞬發的持續傷害魔法）一樣</dd><dt>推敲</dt><dd>新的範圍攻擊魔法、新的瞬發單體魔法 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-mnk" aria-labelledby="actt-mnk" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/rdm-mnk-vpr.mp4" poster="assets/clips/rdm-mnk-vpr.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>赤魔法師</b> <code>ws_s21</code>、<b>武僧</b> <code>ws_s39</code>、<b>蝰蛇劍士</b> <code>ws_s41</code>：三招在 1 秒內接連放出。紅衣的赤魔法師和紅色魔法陣看得到，後面兩道火焰弧光分不出是誰的。赤魔法師前兩招 <code>ws_s19</code>、<code>ws_s20</code> 放的時候，鏡頭在拍敵人。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>MNK</b>武僧</p><p class="acts__codes"><code>ws_s39</code><br><span class="dim">live 到 ws_s35</span></p><dl class="facts"><dt>參數</dt><dd>單體戰技，武器射程</dd><dt>比對 live 版</dt><dd>和連擊這類一般單體戰技一樣</dd><dt>推敲</dt><dd>新的單體戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel on" role="tabpanel" id="act-drg" aria-labelledby="actt-drg" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/drg-abl035.mp4" poster="assets/clips/drg-abl035.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>龍騎士</b> <code>abl035</code>：天上降下一整排藍色光槍，插滿地面。</figcaption></figure><figure class="acts__clip"><video src="assets/clips/drg-ws_s34-36.mp4" poster="assets/clips/drg-ws_s34-36.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>龍騎士</b> <code>ws_s34</code>–<code>ws_s36</code>：三招槍擊連段，帶紅色的突刺和斬擊。同一時間 mko 也在放 <code>ws_s01</code>–<code>ws_s03</code>，但不在鏡頭裡。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>DRG</b>龍騎士</p><p class="acts__codes"><code>abl035</code><br><span class="dim">live 到 abl032</span><br><code>ws_s34</code>–<code>ws_s36</code><br><span class="dim">live 到 ws_s25</span></p><dl class="facts"><dt>參數</dt><dd>abl035：戰技，以自己為中心 10 米；ws_s34–36：三招戰技，15 米直線</dd><dt>比對 live 版</dt><dd>龍騎士現在沒有以自己為中心的範圍技能。現在的範圍連擊（死天槍、音速刺、山境酷刑）是 10 米直線；ws_s34、ws_s36 的身體動畫分別和龍眼蒼穹、雲蒸龍變完全相同，特效也是從這兩招的特效改的；ws_s35 是新動畫，動作檔直接用了範圍連擊第 3 招山境酷刑的一個特效檔和音效。live 版已經先放了 abl035、ws_s34、ws_s36 的音效檔，但沒有動作用到</dd><dt>推敲</dt><dd>abl035 是新技能 <span class="tier tier--B">高可信</span><br>ws_s34–36 像是範圍連擊的新版本 <span class="tier tier--C">推測</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-nin" aria-labelledby="actt-nin" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/nin-abl045.mp4" poster="assets/clips/nin-abl045.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>忍者</b> <code>abl045</code>：紫色雷柱劈下，忍者在右下角。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>NIN</b>忍者</p><p class="acts__codes"><code>abl045</code><br><span class="dim">live 到 abl043</span></p><dl class="facts"><dt>參數</dt><dd>能力技，25 米內目標周圍 5 米，雷屬性魔法傷害</dd><dt>比對 live 版</dt><dd>現有的範圍忍術只有火屬性（火遁之術、劫火滅卻之術），雷遁之術是單體</dd><dt>推敲</dt><dd>新的雷屬性範圍技能 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-sam" aria-labelledby="actt-sam" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/sam-whm.mp4" poster="assets/clips/sam-whm.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>武士</b> <code>ws_s30</code>：武士在畫面左邊，很小，看不太清楚。前景的白魔法師和騎士放的是現有技能閃灼、武裝戍衛的 benchmark 版。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>SAM</b>武士</p><p class="acts__codes"><code>ws_s30</code><br><span class="dim">live 到 ws_s18</span></p><dl class="facts"><dt>參數</dt><dd>單體戰技，武器射程</dd><dt>比對 live 版</dt><dd>和刃風這類一般單體戰技一樣</dd><dt>推敲</dt><dd>新的單體戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-rpr" aria-labelledby="actt-rpr" style="--c:var(--dps)"><div class="acts__media"><p class="acts__none">abl025、ws_s32、ws_s34 在兩段戰鬥過場裡都沒用到；ws_s32 連動作檔都沒有。</p></div><div class="acts__info"><p class="acts__job"><b>RPR</b>釤鐮客</p><p class="acts__codes"><code>abl025</code><br><span class="dim">live 到 abl019</span><br><code>ws_s32</code>、<code>ws_s34</code><br><span class="dim">live 到 ws_s27</span></p><dl class="facts"><dt>參數</dt><dd>abl025：能力技，25 米內目標周圍 5 米；ws_s32：戰技，目標周圍 5 米；ws_s34：戰技，25 米內目標周圍 5 米，魔法傷害</dd><dt>比對 live 版</dt><dd>abl025 和暴食、祭牲一樣；ws_s32、ws_s34 現有技能沒有一樣的。abl025、ws_s34 的特效檔都沒放進 benchmark</dd><dt>推敲</dt><dd>三招新技能 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-vpr" aria-labelledby="actt-vpr" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/rdm-mnk-vpr.mp4" poster="assets/clips/rdm-mnk-vpr.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>赤魔法師</b> <code>ws_s21</code>、<b>武僧</b> <code>ws_s39</code>、<b>蝰蛇劍士</b> <code>ws_s41</code>：三招在 1 秒內接連放出。紅衣的赤魔法師和紅色魔法陣看得到，後面兩道火焰弧光分不出是誰的。赤魔法師前兩招 <code>ws_s19</code>、<code>ws_s20</code> 放的時候，鏡頭在拍敵人。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>VPR</b>蝰蛇劍士</p><p class="acts__codes"><code>ws_s41</code><br><span class="dim">live 到 ws_s37</span></p><dl class="facts"><dt>參數</dt><dd>戰技，目標周圍 5 米</dd><dt>比對 live 版</dt><dd>現有技能沒有一樣的</dd><dt>推敲</dt><dd>新的範圍戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-brd" aria-labelledby="actt-brd" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/brd.mp4" poster="assets/clips/brd.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>吟遊詩人</b> <code>ws_s40</code>、<code>ws_s31</code>、<code>ws_s37</code>：拉弓射出藍白色的雷光箭，三招中間穿插現有技能爆發射擊的 benchmark 版。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>BRD</b>吟遊詩人</p><p class="acts__codes"><code>ws_s31</code>、<code>ws_s37</code>、<code>ws_s40</code><br><span class="dim">live 到 ws_s26</span></p><dl class="facts"><dt>參數</dt><dd>三招單體戰技，射程 25 米</dd><dt>比對 live 版</dt><dd>現有技能沒有一樣的；live 版已經先放了 ws_s31、ws_s37 的音效檔，但沒有動作用到</dd><dt>推敲</dt><dd>三招新的單體戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-mch" aria-labelledby="actt-mch" style="--c:var(--dps)"><div class="acts__media"><p class="acts__none">ws_s31 在過場裡有放，但鏡頭在拍敵人，所以沒有片段。</p></div><div class="acts__info"><p class="acts__job"><b>MCH</b>機工士</p><p class="acts__codes"><code>ws_s31</code><br><span class="dim">live 到 ws_s27</span></p><dl class="facts"><dt>參數</dt><dd>戰技，目標周圍 5 米</dd><dt>比對 live 版</dt><dd>和全金屬爆發一樣</dd><dt>推敲</dt><dd>新的範圍戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-dnc" aria-labelledby="actt-dnc" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/war-dnc-whm.mp4" poster="assets/clips/war-dnc-whm.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>戰士</b> <code>ws_s23</code>、<b>舞者</b> <code>ws_s33</code>、<b>白魔法師</b> <code>mgc020</code>：白魔法師舉杖、杖頂出現光球最清楚；戰士和舞者在後方，看不太清楚。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>DNC</b>舞者</p><p class="acts__codes"><code>ws_s33</code><br><span class="dim">live 到 ws_s28</span></p><dl class="facts"><dt>參數</dt><dd>單體戰技，武器射程</dd><dt>比對 live 版</dt><dd>和瀑瀉這類一般單體戰技一樣</dd><dt>推敲</dt><dd>新的單體戰技 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-blm" aria-labelledby="actt-blm" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/blm-mgc035.mp4" poster="assets/clips/blm-mgc035.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>黑魔法師</b> <code>mgc035</code>：天上出現一顆黑色火球，外面繞著光環。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>BLM</b>黑魔法師</p><p class="acts__codes"><code>mgc035</code><br><span class="dim">live 到 mgc029</span></p><dl class="facts"><dt>參數</dt><dd>詠唱 2 秒的火屬性魔法，25 米內目標周圍 5 米</dd><dt>比對 live 版</dt><dd>和核爆、耀星一樣</dd><dt>推敲</dt><dd>新的火屬性範圍魔法 <span class="tier tier--B">高可信</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-rdm" aria-labelledby="actt-rdm" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/rdm-mnk-vpr.mp4" poster="assets/clips/rdm-mnk-vpr.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>赤魔法師</b> <code>ws_s21</code>、<b>武僧</b> <code>ws_s39</code>、<b>蝰蛇劍士</b> <code>ws_s41</code>：三招在 1 秒內接連放出。紅衣的赤魔法師和紅色魔法陣看得到，後面兩道火焰弧光分不出是誰的。赤魔法師前兩招 <code>ws_s19</code>、<code>ws_s20</code> 放的時候，鏡頭在拍敵人。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>RDM</b>赤魔法師</p><p class="acts__codes"><code>ws_s19</code>–<code>ws_s21</code><br><span class="dim">live 到 ws_s18</span></p><dl class="facts"><dt>參數</dt><dd>三招單體戰技，魔法傷害</dd><dt>比對 live 版</dt><dd>和魔回刺、魔交擊斬、魔連攻一樣，身體動畫也完全相同，只有特效是新的</dd><dt>推敲</dt><dd>近戰三連擊的另一個特效版本 <span class="tier tier--C">推測</span></dd></dl></div></div>
+        <div class="acts__panel tabpanel" role="tabpanel" id="act-pct" aria-labelledby="actt-pct" style="--c:var(--dps)"><div class="acts__media"><figure class="acts__clip"><video src="assets/clips/pct-mgc029.mp4" poster="assets/clips/pct-mgc029.webp" width="960" height="540" controls loop playsinline preload="none"></video><figcaption><b>繪靈法師</b> <code>mgc029</code>：揮畫筆畫出一隻展開雙翼的冰藍色生物。</figcaption></figure></div><div class="acts__info"><p class="acts__job"><b>PCT</b>繪靈法師</p><p class="acts__codes"><code>mgc029</code><br><span class="dim">live 到 mgc027</span><br>詠唱動作 <code>magic_pt15</code><br><span class="dim">live 到 pt13</span></p><dl class="facts"><dt>參數</dt><dd>詠唱 3 秒，對自己</dd><dt>比對 live 版</dt><dd>和三種彩繪（動物、風景、武器）一樣。特效表另外多了 6 個詠唱特效 <code>cmbr_castx14c</code>–<code>19c</code>：live 版的 00–12 每個對應一到兩招彩色魔法或彩繪（13 沒用到），新的這幾個只有 14 有檔案，就是這招用的</dd><dt>推敲</dt><dd>新的彩繪類技能 <span class="tier tier--B">高可信</span><br>可能還有其他要詠唱的新技能 <span class="tier tier--C">推測</span></dd></dl></div></div>
       </div>
-      <p class="table-note">這些動作是 benchmark 動畫裡 NPC 用的（技能表 #52883–52931、#53813–53815，不是玩家技能，名稱也被清空），動作名稱都多了 <code>_bm</code> 結尾，完整路徑像 <code>ability/swd_knight/abl036_bm</code>，上表只寫編號。「技能參數」是這些 NPC 技能的類別、詠唱時間、射程、範圍和傷害屬性；「跟 live 版的技能比」是拿同職業每個現有技能逐項比對。除了騎士的 abl036 和釤鐮客的 ws_s32，benchmark 都附了動作檔（.tmb）。召喚師沒有新動作；學者這招放在秘術師、召喚師、學者共用的資料夾，詠唱動作和音效是學者的。兩個新職業的技能動作見<a href="#jobs">新職業</a>。</p>
+      <details class="ev ev--panel"><summary>這些動作和片段是怎麼來的</summary><div class="ev__body"><p class="table-note">這些動作是 benchmark 動畫裡 NPC 用的（技能表 #52883–52931、#53813–53815，不是玩家技能，名稱也被清空），動作名稱都多了 <code>_bm</code> 結尾，完整路徑像 <code>ability/swd_knight/abl036_bm</code>，上表只寫編號。「技能參數」是這些 NPC 技能的類別、詠唱時間、射程、範圍和傷害屬性；「跟 live 版的技能比」是拿同職業每個現有技能逐項比對。除了騎士的 abl036 和釤鐮客的 ws_s32，benchmark 都附了動作檔（.tmb）。召喚師沒有新動作；學者這招放在秘術師、召喚師、學者共用的資料夾，詠唱動作和音效是學者的。兩個新職業的技能動作見<a href="#jobs">新職業</a>。</p><p class="table-note">片段是在本機跑 benchmark 時，只錄 benchmark 視窗、關掉 UI 錄下來的。兩段戰鬥過場（<code>benchm00820</code>、<code>benchm00840</code>）的時間軸記著每個技能在第幾格放出，片段就照這個時間剪，所以「這時放了哪一招」是資料寫的；招式效果有沒有在鏡頭裡、看不看得出是誰放的，才是看畫面判斷的。機工士的 <code>ws_s31</code> 有放，但鏡頭在拍敵人，所以沒剪。騎士的 <code>abl036</code>、釤鐮客的 <code>abl025</code>、<code>ws_s32</code>、<code>ws_s34</code> 和 2cb 的三級極限技 <code>lbk_zephyr_lv3</code>，兩段過場都沒用到；其中 <code>abl036</code>、<code>ws_s32</code>、<code>lbk_zephyr_lv3</code> 連動作檔都沒有，極限技只有起手和持續動作 <code>lbk_zephyr_start</code>、<code>lbk_zephyr_loop</code>。</p></div></details>
       <div class="cards">
         <article class="card">
+          <div class="viz"><div class="seg" style="--cols:21fr 7fr 2fr" role="img" aria-label="30 個新動作：21 個全新動畫、7 個沿用現有動畫、2 個沒有動畫檔"><span style="--k:var(--candle);--t:var(--night)" title="全新動畫：21（70%）">21</span><span style="--k:#7a6743;--t:var(--rime)" title="沿用現有動畫：7（23%）">7</span><span class="seg__none" title="沒有動畫檔：2（7%）"></span></div><p class="legend"><span><i style="--k:var(--candle)"></i>全新動畫</span><span><i style="--k:#7a6743"></i>沿用現有動畫</span><span><i class="sw-none"></i>沒有動畫檔 2</span></p></div>
           <h4>身體動畫逐一比對</h4>
-          <p>把每個新動作的動畫檔（.pap）跟 live 版全部 1249 個玩家技能動畫逐位元組比對。21 個是全新的動畫；機工士 ws_s31、釤鐮客 ws_s32 沒有動畫檔；7 個沿用現有動畫、只換了特效：赤魔法師 ws_s19–21 是魔回刺、魔交擊斬、魔連攻的動畫，龍騎士 ws_s34 是龍眼蒼穹、ws_s36 是雲蒸龍變的動畫，學者 mgc049 是鼓舞激勵之策的動畫，占星術士 mgc034 是占星現有的施法動畫。兩個新職業的 8 招也都是全新動畫。</p>
-          <ul class="tags"><li>21 個全新</li><li>7 個沿用</li><li>2 個沒有動畫檔</li></ul>
+          <p class="lead">跟 live 版 1249 個玩家技能動畫逐位元組比對</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>把每個新動作的動畫檔（.pap）跟 live 版全部 1249 個玩家技能動畫逐位元組比對。21 個是全新的動畫；機工士 ws_s31、釤鐮客 ws_s32 沒有動畫檔；7 個沿用現有動畫、只換了特效：赤魔法師 ws_s19–21 是魔回刺、魔交擊斬、魔連攻的動畫，龍騎士 ws_s34 是龍眼蒼穹、ws_s36 是雲蒸龍變的動畫，學者 mgc049 是鼓舞激勵之策的動畫，占星術士 mgc034 是占星現有的施法動畫。兩個新職業的 8 招也都是全新動畫。</p><ul class="tags"><li>21 個全新</li><li>7 個沿用</li><li>2 個沒有動畫檔</li></ul></div></details>
         </article>
         <article class="card card--B">
+          <div class="viz"><ul class="meters" aria-label="以前 benchmark 的同類動作，上線後是新技能的比例"><li title="5.0：至少 17／23"><span>5.0</span><span class="meter"><i style="--v:73.9%"></i></span><b>至少 17／23</b></li><li title="6.0：18／21"><span>6.0</span><span class="meter"><i style="--v:85.7%"></i></span><b>18／21</b></li><li title="7.0：39／40"><span>7.0</span><span class="meter"><i style="--v:97.5%"></i></span><b>39／40</b></li></ul></div>
           <h4>為什麼大多判成新技能</h4>
-          <p>live 版還留著 5.0、6.0、7.0 benchmark 的同類動作（也是 <code>_bm</code> 結尾）。跟後來正式上線的技能對照：5.0 的 23 個裡至少 17 個、6.0 的 21 個裡 18 個、7.0 的 40 個裡 39 個，是那個資料片的新技能或新職業的技能；其餘是現有技能換動作（例如 5.0 的占卜、鑽頭、日珥斬），或沒有用在任何技能上。</p>
-          <ul class="tags"><li>5.0：17／23</li><li>6.0：18／21</li><li>7.0：39／40</li></ul>
+          <p class="lead">以前 benchmark 的同類動作，上線後是新技能的比例</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>live 版還留著 5.0、6.0、7.0 benchmark 的同類動作（也是 <code>_bm</code> 結尾）。跟後來正式上線的技能對照：5.0 的 23 個裡至少 17 個、6.0 的 21 個裡 18 個、7.0 的 40 個裡 39 個，是那個資料片的新技能或新職業的技能；其餘是現有技能換動作（例如 5.0 的占卜、鑽頭、日珥斬），或沒有用在任何技能上。</p><ul class="tags"><li>5.0：17／23</li><li>6.0：18／21</li><li>7.0：39／40</li></ul></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><div class="stats"><p><b>43</b><span>個參數跟正式版一樣</span></p><p><b>15</b><span>個不一樣</span></p></div></div>
           <h4>參數只能當參考</h4>
-          <p>以前 benchmark 裡的這些技能，有 43 個參數跟現在的正式版完全一樣，15 個不一樣，多半是詠唱時間或距離，例如 5.0 benchmark 的絕望詠唱 3 秒、現在是 2 秒，絕峰箭射程 16 米、現在是 25 米。可能是上線前調整的，也可能是之後的版本改的。這些 NPC 版本也沒有冷卻時間、MP 消耗和學習等級，所以新技能的這幾項都看不到。</p>
+          <p class="lead">多半差在詠唱時間或距離</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>以前 benchmark 裡的這些技能，有 43 個參數跟現在的正式版完全一樣，15 個不一樣，多半是詠唱時間或距離，例如 5.0 benchmark 的絕望詠唱 3 秒、現在是 2 秒，絕峰箭射程 16 米、現在是 25 米。可能是上線前調整的，也可能是之後的版本改的。這些 NPC 版本也沒有冷卻時間、MP 消耗和學習等級，所以新技能的這幾項都看不到。</p></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>DRG ws_s34–36</li><li>RDM ws_s19–21</li><li>7.0 MNK ws_s20–22</li></ul></div>
           <h4>三招一組的前例</h4>
-          <p>龍騎士 ws_s34–36 和赤魔法師 ws_s19–21 都是一次三招，參數跟現有連擊一樣或很接近。7.0 的武僧也是這樣：7.0 benchmark 裡的 ws_s20–22，上線後是 Lv92 取代原本連擊的猿舞連擊、龍顎正拳、豹襲崩拳。這三招都是全新的動畫，沒有沿用連擊、正拳、崩拳的動畫。赤魔法師這組不一樣：動畫和現在的魔回刺、魔交擊斬、魔連攻完全相同，只換了特效；live 版的回刺和魔回刺也是同一個動畫配不同特效，所以這組比較像近戰三連擊再多一種特效版本，例如高等級的強化版。龍騎士這組一招是新動畫、兩招借用現有動畫，看不出是哪一種。</p>
+          <p class="lead">7.0 武僧那三招，上線後取代了原本的連擊</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>龍騎士 ws_s34–36 和赤魔法師 ws_s19–21 都是一次三招，參數跟現有連擊一樣或很接近。7.0 的武僧也是這樣：7.0 benchmark 裡的 ws_s20–22，上線後是 Lv92 取代原本連擊的猿舞連擊、龍顎正拳、豹襲崩拳。這三招都是全新的動畫，沒有沿用連擊、正拳、崩拳的動畫。赤魔法師這組不一樣：動畫和現在的魔回刺、魔交擊斬、魔連攻完全相同，只換了特效；live 版的回刺和魔回刺也是同一個動畫配不同特效，所以這組比較像近戰三連擊再多一種特效版本，例如高等級的強化版。龍騎士這組一招是新動畫、兩招借用現有動畫，看不出是哪一種。</p></div></details>
         </article>
         <article class="card">
+          <div class="viz"><ul class="codes codes--zh"><li>武裝戍衛</li><li>閃灼</li><li>箭毒II</li><li>高跳</li><li>衝天</li><li>爆發射擊</li><li>夜遊魂衣</li><li>交錯收割</li></ul></div>
           <h4>benchmark 也用了現有技能的動作</h4>
-          <p>騎士的武裝戍衛、白魔法師的閃灼、賢者的箭毒II、龍騎士的高跳和 PvP 極限技衝天、吟遊詩人的爆發射擊、釤鐮客的夜遊魂衣和交錯收割：這些動作 live 版本來就有，只是複製一份加上 <code>_bm</code> 給 benchmark 用，不代表技能有改。動畫也比對過：高跳、箭毒II、爆發射擊、夜遊魂衣、交錯收割和 live 版完全相同；閃灼、衝天、武裝戍衛是同一套動作的 benchmark 版本（名稱多了 <code>_bm</code>，或持續段不同）。爆發射擊的特效也只是複製一份，用的貼圖全部同名。</p>
+          <p class="lead">只是複製一份加上 _bm，不代表技能有改</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>騎士的武裝戍衛、白魔法師的閃灼、賢者的箭毒II、龍騎士的高跳和 PvP 極限技衝天、吟遊詩人的爆發射擊、釤鐮客的夜遊魂衣和交錯收割：這些動作 live 版本來就有，只是複製一份加上 <code>_bm</code> 給 benchmark 用，不代表技能有改。動畫也比對過：高跳、箭毒II、爆發射擊、夜遊魂衣、交錯收割和 live 版完全相同；閃灼、衝天、武裝戍衛是同一套動作的 benchmark 版本（名稱多了 <code>_bm</code>，或持續段不同）。爆發射擊的特效也只是複製一份，用的貼圖全部同名。</p></div></details>
         </article>
       </div>
     </div>
 
-    <div class="band" id="clips">
-      <h3 class="band__title">新技能在 benchmark 過場裡的實際畫面</h3>
-      <div class="clips">
-        <figure class="mapfig">
-          <video src="assets/clips/drg-abl035.mp4" poster="assets/clips/drg-abl035.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>龍騎士</b> <code>abl035</code>：天上降下一整排藍色光槍，插滿地面。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/rdm-mnk-vpr.mp4" poster="assets/clips/rdm-mnk-vpr.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>赤魔法師</b> <code>ws_s21</code>、<b>武僧</b> <code>ws_s39</code>、<b>蝰蛇劍士</b> <code>ws_s41</code>：三招在 1 秒內接連放出。紅衣的赤魔法師和紅色魔法陣看得到，後面兩道火焰弧光分不出是誰的。赤魔法師前兩招 <code>ws_s19</code>、<code>ws_s20</code> 放的時候，鏡頭在拍敵人。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/sam-whm.mp4" poster="assets/clips/sam-whm.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>武士</b> <code>ws_s30</code>：武士在畫面左邊，很小，看不太清楚。前景的白魔法師和騎士放的是現有技能閃灼、武裝戍衛的 benchmark 版。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/war-dnc-whm.mp4" poster="assets/clips/war-dnc-whm.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>戰士</b> <code>ws_s23</code>、<b>舞者</b> <code>ws_s33</code>、<b>白魔法師</b> <code>mgc020</code>：白魔法師舉杖、杖頂出現光球最清楚；戰士和舞者在後方，看不太清楚。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/brd.mp4" poster="assets/clips/brd.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>吟遊詩人</b> <code>ws_s40</code>、<code>ws_s31</code>、<code>ws_s37</code>：拉弓射出藍白色的雷光箭，三招中間穿插現有技能爆發射擊的 benchmark 版。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/nin-abl045.mp4" poster="assets/clips/nin-abl045.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>忍者</b> <code>abl045</code>：紫色雷柱劈下，忍者在右下角。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/gnb-ws_s27.mp4" poster="assets/clips/gnb-ws_s27.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>絕槍戰士</b> <code>ws_s27</code>：在畫面左邊揮劍。前景是拿畫筆的繪靈法師，這時也放了第一次 <code>mgc029</code>。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/pct-mgc029.mp4" poster="assets/clips/pct-mgc029.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>繪靈法師</b> <code>mgc029</code>：揮畫筆畫出一隻展開雙翼的冰藍色生物。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/sch-mgc049.mp4" poster="assets/clips/sch-mgc049.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>學者</b> <code>mgc049</code>：火焰巨像前出現一顆藍色的泡泡狀護罩。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/sge.mp4" poster="assets/clips/sge.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>賢者</b> <code>mgc031</code>：右邊穿藍袍、身邊浮著賢具的就是賢者。先放現有技能箭毒II的 benchmark 版，1.4 秒後放 <code>mgc031</code>，最後打在巨像身上的綠色爆裂應該就是它。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/ast-mgc034.mp4" poster="assets/clips/ast-mgc034.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>占星術士</b> <code>mgc034</code>：手上浮出藍色的天球儀，只有 1 秒。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/drg-ws_s34-36.mp4" poster="assets/clips/drg-ws_s34-36.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>龍騎士</b> <code>ws_s34</code>–<code>ws_s36</code>：三招槍擊連段，帶紅色的突刺和斬擊。同一時間 mko 也在放 <code>ws_s01</code>–<code>ws_s03</code>，但不在鏡頭裡。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/drk-ws_s24.mp4" poster="assets/clips/drk-ws_s24.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>暗黑騎士</b> <code>ws_s24</code>：人在畫面左邊，放完後出現紅黑色的爆裂。</figcaption>
-        </figure>
-        <figure class="mapfig">
-          <video src="assets/clips/blm-mgc035.mp4" poster="assets/clips/blm-mgc035.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>黑魔法師</b> <code>mgc035</code>：天上出現一顆黑色火球，外面繞著光環。</figcaption>
-        </figure>
-        <figure class="mapfig" id="clip-mko">
-          <video src="assets/clips/mko.mp4" poster="assets/clips/mko.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>新坦克 mko</b> <code>abl001</code>、<code>mgc001</code>：身前出現藍色的符文法陣。手臂上的雙持武器就是 <code>w3202</code>／<code>w3252</code>，看得到三根砲管和雕花盾面。2cb 這時也放了 <code>abl007</code> 和兩次 <code>mgc001</code>，但人沒入鏡。</figcaption>
-        </figure>
-        <figure class="mapfig" id="clip-2cb">
-          <video src="assets/clips/2cb.mp4" poster="assets/clips/2cb.webp" width="960" height="540" controls loop playsinline preload="none"></video>
-          <figcaption><b>新遠程物理 2cb</b>：過場檔裡放 2cb 詠唱和 <code>mgc001</code> 的角色，接著就做這段吹口哨、舉十字弓的動作，所以應該就是這個戴護目鏡、拿十字弓的貓魅族；她施法時沒入鏡。這段動作和天上飛過的大鳥都是過場專用的，不是技能。手上的十字弓也不是 <code>w3301</code>。</figcaption>
-        </figure>
-      </div>
-      <p class="table-note">片段是在本機跑 benchmark 時，只錄 benchmark 視窗、關掉 UI 錄下來的。兩段戰鬥過場（<code>benchm00820</code>、<code>benchm00840</code>）的時間軸記著每個技能在第幾格放出，片段就照這個時間剪，所以「這時放了哪一招」是資料寫的；招式效果有沒有在鏡頭裡、看不看得出是誰放的，才是看畫面判斷的。機工士的 <code>ws_s31</code> 有放，但鏡頭在拍敵人，所以沒剪。騎士的 <code>abl036</code>、釤鐮客的 <code>abl025</code>、<code>ws_s32</code>、<code>ws_s34</code> 和 2cb 的三級極限技 <code>lbk_zephyr_lv3</code>，兩段過場都沒用到；其中 <code>abl036</code>、<code>ws_s32</code>、<code>lbk_zephyr_lv3</code> 連動作檔都沒有，極限技只有起手和持續動作 <code>lbk_zephyr_start</code>、<code>lbk_zephyr_loop</code>。</p>
-    </div>
 
     <div class="band">
       <h3 class="band__title"><span class="tier tier--A">確定</span>新表 ActionScaling：技能數值隨等級提升，一路到 Lv110</h3>
-      <div class="table-scroll">
+      <figure class="panel"><figcaption class="panel__cap">149 列有數值，對上現有技能的只有 23 列</figcaption><div class="seg" style="--cols:23fr 18fr 108fr" role="img" aria-label="ActionScaling 149 列有數值的列：23 列對上現有技能，18 列分不出或不算，108 列對不上"><span style="--k:#c2963f;--t:var(--night)" title="對上現有技能：23（15%）">23</span><span style="--k:#8b98a3;--t:var(--night)" title="分不出或不算：18（12%）">18</span><span style="--k:#4c9cd2;--t:var(--night)" title="對不上現有技能：108（72%）">108</span></div><p class="legend"><span><i style="--k:#c2963f"></i>對上現有技能</span><span><i style="--k:#8b98a3"></i>分不出或不算</span><span><i style="--k:#4c9cd2"></i>對不上現有技能</span></p></figure>
+      <figure class="panel"><figcaption class="panel__cap">對上的 13 個現有技能，Lv100 以後都沒有新的分段</figcaption><p class="legend"><span><i style="--k:#c2963f"></i>對上現有技能（每個點是「從這級起數值改變」）</span><span><i style="--k:#4c9cd2"></i>對不上的列（例子）</span><span><i class="sw-zone"></i>Lv101–110</span></p><ul class="lv__rows" aria-label="技能數值從哪一級開始改變"><li style="--k:#c2963f"><span class="lv__name">超負荷車式炮塔<small>機工士</small></span><span class="lv__track"><i style="--x:35.78%" title="超負荷車式炮塔・Lv40 起：0、320"></i></span></li><li style="--k:#c2963f"><span class="lv__name">完美音調<small>吟遊詩人</small></span><span class="lv__track"><i style="--x:46.79%" title="完美音調・Lv52 起：100／220／360、50／110／180"></i></span></li><li style="--k:#c2963f"><span class="lv__name">聖靈<small>騎士</small></span><span class="lv__track"><i style="--x:57.80%" title="聖靈・Lv64 起：300"></i><i style="--x:76.15%" title="聖靈・Lv84 起：350"></i><i style="--x:85.32%" title="聖靈・Lv94 起：400"></i></span></li><li style="--k:#c2963f"><span class="lv__name">金剛極意<small>武僧</small></span><span class="lv__track"><i style="--x:57.80%" title="金剛極意・Lv64 起：100"></i></span></li><li style="--k:#c2963f"><span class="lv__name">金剛周天<small>武僧</small></span><span class="lv__track"><i style="--x:57.80%" title="金剛周天・Lv64 起：300"></i></span></li><li style="--k:#c2963f"><span class="lv__name">絕峰箭<small>吟遊詩人</small></span><span class="lv__track"><i style="--x:72.48%" title="絕峰箭・Lv80 起：100、500"></i><i style="--x:85.32%" title="絕峰箭・Lv94 起：140、700"></i></span></li><li style="--k:#c2963f"><span class="lv__name">打樁槍<small>機工士</small></span><span class="lv__track"><i style="--x:72.48%" title="打樁槍・Lv80 起：0、680"></i></span></li><li style="--k:#c2963f"><span class="lv__name">鐵臂拳<small>機工士</small></span><span class="lv__track"><i style="--x:72.48%" title="鐵臂拳・Lv80 起：0、240"></i></span></li><li style="--k:#c2963f"><span class="lv__name">滾輪衝<small>機工士</small></span><span class="lv__track"><i style="--x:72.48%" title="滾輪衝・Lv80 起：0、480"></i></span></li><li style="--k:#c2963f"><span class="lv__name">六合星導腳<small>武僧</small></span><span class="lv__track"><i style="--x:72.48%" title="六合星導腳・Lv80 起：710；每檔 80"></i><i style="--x:85.32%" title="六合星導腳・Lv94 起：780"></i></span></li><li style="--k:#c2963f"><span class="lv__name">王室對撞機<small>機工士</small></span><span class="lv__track"><i style="--x:77.98%" title="王室對撞機・Lv86 起：0、780"></i></span></li><li style="--k:#c2963f"><span class="lv__name">大豐收<small>釤鐮客</small></span><span class="lv__track"><i style="--x:79.82%" title="大豐收・Lv88 起：720、每檔 40"></i></span></li><li style="--k:#c2963f"><span class="lv__name">光明神的返場餘音<small>吟遊詩人</small></span><span class="lv__track"><i style="--x:90.83%" title="光明神的返場餘音・Lv100 起：700／800／1100"></i></span></li><li class="lv__first" style="--k:#4c9cd2"><span class="lv__name">#34<small>對不上現有技能</small></span><span class="lv__track"><i style="--x:44.95%" title="#34・Lv50 起：1165"></i><i style="--x:54.13%" title="#34・Lv60 起：1145"></i><i style="--x:63.30%" title="#34・Lv70 起：1345"></i><i style="--x:72.48%" title="#34・Lv80 起：1220"></i><i style="--x:81.65%" title="#34・Lv90 起：1405"></i><i style="--x:90.83%" title="#34・Lv100 起：1630"></i><i style="--x:95.41%" title="#34・Lv105 起：1630"></i></span></li><li style="--k:#4c9cd2"><span class="lv__name">#36<small>對不上現有技能</small></span><span class="lv__track"><i style="--x:100.00%" title="#36・Lv110 起：1770"></i></span></li><li class="lv__axis" aria-hidden="true"><span></span><span class="ticks"><span style="--x:0.00%">1</span><span style="--x:22.02%">25</span><span style="--x:44.95%">50</span><span style="--x:67.89%">75</span><span style="--x:90.83%">100</span></span></li></ul></figure>
+      <details class="ev ev--panel"><summary>看逐列比對</summary><div class="ev__body"><div class="table-scroll">
         <table class="maps maps--wide maps--scale">
           <thead><tr><th scope="col">技能</th><th scope="col">職業</th><th scope="col">ActionScaling 的數值</th><th scope="col">對上 live 版說明裡的哪個數字</th><th scope="col">列</th></tr></thead>
           <tbody>
@@ -896,31 +1039,38 @@ code { font-family: var(--mono); }
           </tbody>
         </table>
       </div>
-      <p class="table-note">每列是「從 Lv X 起數值變成 Y」，但沒寫是哪個技能。比對方法：live 版的技能說明裡有「Lv94 起威力變成多少」這種等級條件，逐級算出說明裡的數字，找學習等級相同、每一段數字都出現在說明裡的技能（也查了寵物、人偶的招式和特性），再看前後列是不是同一個技能的其他數字。機工士 5 組的順序也跟技能 ID 的順序一樣。全表 351 列、149 列有資料：上表 23 列確定；3 列分不出是哪一招；15 列只對上常見的數字（例如 4 列都是 Lv50 的 500、5 列都是 100），前後列又對不上，不算；92 列對不上任何現有技能；16 列從 Lv105 或 Lv110 才開始。</p>
+      <p class="table-note">每列是「從 Lv X 起數值變成 Y」，但沒寫是哪個技能。比對方法：live 版的技能說明裡有「Lv94 起威力變成多少」這種等級條件，逐級算出說明裡的數字，找學習等級相同、每一段數字都出現在說明裡的技能（也查了寵物、人偶的招式和特性），再看前後列是不是同一個技能的其他數字。機工士 5 組的順序也跟技能 ID 的順序一樣。全表 351 列、149 列有資料：上表 23 列確定；3 列分不出是哪一招；15 列只對上常見的數字（例如 4 列都是 Lv50 的 500、5 列都是 100），前後列又對不上，不算；92 列對不上任何現有技能；16 列從 Lv105 或 Lv110 才開始。</p></div></details>
       <div class="cards">
         <article class="card">
+          <div class="viz"><div class="stats"><p><b>13</b><span>個現有技能</span></p><p><b>0</b><span>列有 Lv101–110 分段</span></p></div></div>
           <h4>對得上的都是現有技能，數值沒變</h4>
-          <p>上表 23 列、13 個技能，每段數字都跟 live 版說明一樣，而且都沒有 Lv101–110 的分段，也就是到 Lv110 都維持現在的數值。這張表裡沒有任何一列能確定是「8.0 改了數值的現有技能」。</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>上表 23 列、13 個技能，每段數字都跟 live 版說明一樣，而且都沒有 Lv101–110 的分段，也就是到 Lv110 都維持現在的數值。這張表裡沒有任何一列能確定是「8.0 改了數值的現有技能」。</p></div></details>
         </article>
         <article class="card">
+          <div class="viz"><div class="stats"><p><b>65</b><span>列到 Lv101–110 又變</span></p><p><b>16</b><span>列從 Lv105／110 才開始</span></p></div></div>
           <h4>81 列有 Lv101–110 的數值，都對不上現有技能</h4>
-          <p>65 列在 Lv100 以前就有數值，到 Lv101–110 又變化（64 列變高、1 列不變）；16 列從 Lv105 或 Lv110 才開始，現有技能最晚 Lv100 學會，所以一定是新等級的數值，例如 Lv110 的 1770、1120、545，Lv105 的 700、350、175。有 4 列的 Lv100 數字碰巧跟現有技能一樣：#67 的 900（全金屬爆發、支配之心）、#79 的 1000（掠影的蔑視、渡星衝等 6 招）、#147 和 #158 的 1300（完人），但前後列都對不上，所以不算。</p>
-          <ul class="tags"><li>從 Lv105／110 開始：#36–61 之間 12 列</li><li>#125・#130・#143・#145</li></ul>
+          <p class="lead">例如 Lv110 的 1770、1120、545</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>65 列在 Lv100 以前就有數值，到 Lv101–110 又變化（64 列變高、1 列不變）；16 列從 Lv105 或 Lv110 才開始，現有技能最晚 Lv100 學會，所以一定是新等級的數值，例如 Lv110 的 1770、1120、545，Lv105 的 700、350、175。有 4 列的 Lv100 數字碰巧跟現有技能一樣：#67 的 900（全金屬爆發、支配之心）、#79 的 1000（掠影的蔑視、渡星衝等 6 招）、#147 和 #158 的 1300（完人），但前後列都對不上，所以不算。</p><ul class="tags"><li>從 Lv105／110 開始：#36–61 之間 12 列</li><li>#125・#130・#143・#145</li></ul></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>#26　100</li><li>#27　150</li><li>#28　250</li></ul></div>
           <h4>Lv72 的三列分不出來</h4>
-          <p>#26–28 是 Lv72 的 100、150、250。龍騎士的山境酷刑有 100 和 150（連擊中），騎士的聖環有 100 和 250（神聖魔法效果提高時），但沒有一個技能同時有這三個數字。</p>
+          <p class="lead">山境酷刑有 100、150，聖環有 100、250</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>#26–28 是 Lv72 的 100、150、250。龍騎士的山境酷刑有 100 和 150（連擊中），騎士的聖環有 100 和 250（神聖魔法效果提高時），但沒有一個技能同時有這三個數字。</p></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><div class="stats"><p><b>4–7</b><span>個分段</span></p><p><b>11</b><span>列像佔位值</span></p></div></div>
           <h4>92 列對不上任何現有技能</h4>
-          <p>很多列有 4–7 個分段，落在 57、67、85、93 這種不整齊的等級；現有技能的威力只在少數特性等級提高。有幾組數字一樣、分段只差 1–2 級（#75 和 #80、#76 和 #82、#77 和 #81、#88 和 #89），#152–154 和 #155–157 兩組都是 325／440／555 → 470／615／750，只差從 Lv40 還是 Lv60 開始，像是不同職業的同類技能各一組。它們可能屬於下一段那些新技能 ID，但沒有資料能把兩者連起來。另有 11 列在低等級都是 150，到 Lv100 才變成正式的數字，150 看起來像佔位值。</p>
+          <p class="lead">分段落在 57、67、85、93 這種不整齊的等級</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>很多列有 4–7 個分段，落在 57、67、85、93 這種不整齊的等級；現有技能的威力只在少數特性等級提高。有幾組數字一樣、分段只差 1–2 級（#75 和 #80、#76 和 #82、#77 和 #81、#88 和 #89），#152–154 和 #155–157 兩組都是 325／440／555 → 470／615／750，只差從 Lv40 還是 Lv60 開始，像是不同職業的同類技能各一組。它們可能屬於下一段那些新技能 ID，但沒有資料能把兩者連起來。另有 11 列在低等級都是 150，到 Lv100 才變成正式的數字，150 看起來像佔位值。</p></div></details>
         </article>
       </div>
     </div>
 
     <div class="band">
       <h3 class="band__title"><span class="tier tier--B">高可信</span>8 個職業多了一整組新技能 ID</h3>
-      <div class="table-scroll">
+      <figure class="panel"><figcaption class="panel__cap">每個職業的新 ID，跟現在整套技能差不多多</figcaption><p class="legend"><span><i style="--k:var(--glacier)"></i>新增的技能 ID（不含職能用的）</span><span><i class="sw-tick"></i>live 版整套技能數</span></p><ul class="bullet" aria-label="各職業新增的技能 ID 和 live 版整套技能數"><li title="騎士：新 ID 42 個（不含職能），live 版整套 38 個"><span>騎士</span><span class="bullet__t"><i style="--v:75.0%"></i><b style="--r:67.9%"></b></span><span class="bullet__n">42<small>／38</small></span></li><li title="學者：新 ID 39 個（不含職能），live 版整套 54 個"><span>學者</span><span class="bullet__t"><i style="--v:69.6%"></i><b style="--r:96.4%"></b></span><span class="bullet__n">39<small>／54*</small></span></li><li title="黑魔法師：新 ID 36 個（不含職能），live 版整套 34 個"><span>黑魔法師</span><span class="bullet__t"><i style="--v:64.3%"></i><b style="--r:60.7%"></b></span><span class="bullet__n">36<small>／34</small></span></li><li title="龍騎士：新 ID 35 個（不含職能），live 版整套 33 個"><span>龍騎士</span><span class="bullet__t"><i style="--v:62.5%"></i><b style="--r:58.9%"></b></span><span class="bullet__n">35<small>／33</small></span></li><li title="忍者：新 ID 35 個（不含職能），live 版整套 42 個"><span>忍者</span><span class="bullet__t"><i style="--v:62.5%"></i><b style="--r:75.0%"></b></span><span class="bullet__n">35<small>／42</small></span></li><li title="白魔法師：新 ID 33 個（不含職能），live 版整套 36 個"><span>白魔法師</span><span class="bullet__t"><i style="--v:58.9%"></i><b style="--r:64.3%"></b></span><span class="bullet__n">33<small>／36</small></span></li><li title="吟遊詩人：新 ID 32 個（不含職能），live 版整套 34 個"><span>吟遊詩人</span><span class="bullet__t"><i style="--v:57.1%"></i><b style="--r:60.7%"></b></span><span class="bullet__n">32<small>／34</small></span></li><li title="戰士：新 ID 27 個（不含職能），live 版整套 32 個"><span>戰士</span><span class="bullet__t"><i style="--v:48.2%"></i><b style="--r:57.1%"></b></span><span class="bullet__n">27<small>／32</small></span></li></ul><p class="table-note">*學者含秘術師的技能。</p></figure>
+      <details class="ev ev--panel"><summary>看表格和說明</summary><div class="ev__body"><div class="table-scroll">
         <table class="maps maps--nums">
           <thead><tr><th scope="col">職業</th><th scope="col">新增技能 ID</th><th scope="col">其中職能用</th><th scope="col">職業自己的</th><th scope="col">live 版整套</th><th scope="col">主要 ID 段</th></tr></thead>
           <tbody>
@@ -935,17 +1085,19 @@ code { font-family: var(--mono); }
           </tbody>
         </table>
       </div>
-      <p class="table-note">資料表是 ClassJobActionUI（遊戲裡列出各職業技能的表）。「live 版整套」是基本職業加特職在這張表裡的技能數，*學者含秘術師的技能。新 ID 在 live 版是空白預留列，benchmark 的技能表裡也是空的，所以名稱、效果、威力都看不到。舊技能也都還在清單裡，所以不能說舊技能會被拿掉。其他 13 個戰鬥職業沒有新增。</p>
+      <p class="table-note">資料表是 ClassJobActionUI（遊戲裡列出各職業技能的表）。「live 版整套」是基本職業加特職在這張表裡的技能數，*學者含秘術師的技能。新 ID 在 live 版是空白預留列，benchmark 的技能表裡也是空的，所以名稱、效果、威力都看不到。舊技能也都還在清單裡，所以不能說舊技能會被拿掉。其他 13 個戰鬥職業沒有新增。</p></div></details>
       <div class="cards">
         <article class="card card--B">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>2</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>3</b><small>段（騎士範圍連段）</small></p></div>
           <h4>連段結構跟現在不一樣</h4>
-          <p>這張表記錄了連段位置和「升級成某招」的關係。騎士的範圍連段從 2 段變成 3 段，每段都有升級版；龍騎士連段的第 2、3 招各有 3 層升級，現在是 2 層；吟遊詩人、白魔法師、學者的新技能也有連段位置，現在這三個職業完全沒有。這是開發中的資料，正式版可能不同。</p>
-          <ul class="tags"><li>ComboTreeLayout</li><li>BaseAction</li></ul>
+          <p class="lead">吟遊詩人、白魔法師、學者的新技能也有連段位置</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>這張表記錄了連段位置和「升級成某招」的關係。騎士的範圍連段從 2 段變成 3 段，每段都有升級版；龍騎士連段的第 2、3 招各有 3 層升級，現在是 2 層；吟遊詩人、白魔法師、學者的新技能也有連段位置，現在這三個職業完全沒有。這是開發中的資料，正式版可能不同。</p><ul class="tags"><li>ComboTreeLayout</li><li>BaseAction</li></ul></div></details>
         </article>
         <article class="card card--B">
+          <div class="viz"><ul class="bars" aria-label="各職能分到的新 ID 數"><li title="坦克：7"><span>坦克</span><span class="bars__t"><i style="--v:87.5%"></i></span><b>7</b></li><li title="遠程物理：5"><span>遠程物理</span><span class="bars__t"><i style="--v:62.5%"></i></span><b>5</b></li><li title="近戰：4"><span>近戰</span><span class="bars__t"><i style="--v:50.0%"></i></span><b>4</b></li><li title="法系：3"><span>法系</span><span class="bars__t"><i style="--v:37.5%"></i></span><b>3</b></li><li title="治療：3"><span>治療</span><span class="bars__t"><i style="--v:37.5%"></i></span><b>3</b></li></ul></div>
           <h4>職能技能也有一組新 ID</h4>
-          <p><code>#45553–45566</code> 和 <code>#50468</code>、<code>#50562–50563</code> 這 17 個 ID 依職能分配：坦克 7 個、近戰 4 個、遠程物理 5 個、法系 3 個、治療 3 個，有些職能共用同一個 ID，例如 <code>#45556</code> 坦克、近戰、遠程都有。live 版這張表不列職能技能，所以這是新的；但它不一定列出全部職能技能，不能因此說職能技能變少。</p>
-          <ul class="tags"><li>#45553–45566</li><li>#50468・#50562–50563</li></ul>
+          <p class="lead">共 17 個 ID，有些職能共用同一個</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p><code>#45553–45566</code> 和 <code>#50468</code>、<code>#50562–50563</code> 這 17 個 ID 依職能分配：坦克 7 個、近戰 4 個、遠程物理 5 個、法系 3 個、治療 3 個，有些職能共用同一個 ID，例如 <code>#45556</code> 坦克、近戰、遠程都有。live 版這張表不列職能技能，所以這是新的；但它不一定列出全部職能技能，不能因此說職能技能變少。</p><ul class="tags"><li>#45553–45566</li><li>#50468・#50562–50563</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -954,39 +1106,45 @@ code { font-family: var(--mono); }
       <h3 class="band__title"><span class="tier tier--A">確定</span>其他有直接資料證據的改動</h3>
       <div class="cards">
         <article class="card">
+          <div class="viz"><ul class="codes codes--zh"><li class="gone">中級加工</li><li class="gone">上級加工</li><li class="gone">精密製作</li><li>＋4 新招</li></ul></div>
           <h4>中級加工、上級加工、精密製作被停用</h4>
-          <p>八個製作職業的這三招，都被改成 live 版停用列的格式：不屬於任何職業、等級 1、不耗 CP、圖示 786。精密製作的 Lv94 強化特性也被清空了。live 版有兩種先例：漸進、中級製作是真的移除；上級加工、比爾格的祝福、高速製作則是舊列停用、在新列重做。各職業的技能清單也拿掉了這三招，多了製作技能表新增的 4 招（8 個職業 × 4 = 32 列）：1 招排在進展類最後，1 招排在品質類的闊步前面，另外 2 招跟冒進一樣不放在技能欄裡。新招的內容是空的，所以還是看不出這三招是移除還是重做。</p>
-          <ul class="tags"><li>CraftAction 24 列</li><li>Trait #548–555</li><li>CraftAction #100483–100514</li><li>ClassJobActionUI</li></ul>
+          <p class="lead">8 個製作職業都一樣；看不出是移除還是重做</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>八個製作職業的這三招，都被改成 live 版停用列的格式：不屬於任何職業、等級 1、不耗 CP、圖示 786。精密製作的 Lv94 強化特性也被清空了。live 版有兩種先例：漸進、中級製作是真的移除；上級加工、比爾格的祝福、高速製作則是舊列停用、在新列重做。各職業的技能清單也拿掉了這三招，多了製作技能表新增的 4 招（8 個職業 × 4 = 32 列）：1 招排在進展類最後，1 招排在品質類的闊步前面，另外 2 招跟冒進一樣不放在技能欄裡。新招的內容是空的，所以還是看不出這三招是移除還是重做。</p><ul class="tags"><li>CraftAction 24 列</li><li>Trait #548–555</li><li>CraftAction #100483–100514</li><li>ClassJobActionUI</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><ul class="codes codes--zh"><li>天賜收成</li><li>天賜收成II</li><li>莫非王土</li><li>莫非王土II</li></ul></div>
           <h4>採集量提升還在時不能再用</h4>
-          <p>園藝工的天賜收成、天賜收成II 和採礦工的莫非王土、莫非王土II，多了一個使用條件：「採集獲得數提升」狀態還在時不能用。這種條件在 live 版的意思是「某個狀態還在時不能用」，例如黑魔法師的黑魔紋在黑魔紋效果中不能再放。</p>
-          <ul class="tags"><li>Action #222・#224・#239・#241</li><li>SecondaryCostType 0 → 46</li><li>Status #219</li></ul>
+          <p class="lead">「採集獲得數提升」狀態還在時不能用</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>園藝工的天賜收成、天賜收成II 和採礦工的莫非王土、莫非王土II，多了一個使用條件：「採集獲得數提升」狀態還在時不能用。這種條件在 live 版的意思是「某個狀態還在時不能用」，例如黑魔法師的黑魔紋在黑魔紋效果中不能再放。</p><ul class="tags"><li>Action #222・#224・#239・#241</li><li>SecondaryCostType 0 → 46</li><li>Status #219</li></ul></div></details>
         </article>
         <article class="card">
-          <h4>捕魚人之計最多 15 層</h4>
-          <p>捕魚人的狀態「捕魚人之計」疊層上限從 10 層改成 15 層。它的圖示也換成一組新編號（217167 → 220241），應該是為了放多出來的層數圖。</p>
-          <ul class="tags"><li>Status #2778</li><li>MaxStacks 10 → 15</li></ul>
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>10</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>15</b><small>層</small></p></div>
+          <h4>捕魚人之計的疊層上限提高</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>捕魚人的狀態「捕魚人之計」疊層上限從 10 層改成 15 層。它的圖示也換成一組新編號（217167 → 220241），應該是為了放多出來的層數圖。</p><ul class="tags"><li>Status #2778</li><li>MaxStacks 10 → 15</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><div class="stats"><p><b>+1</b><span>採礦工</span></p><p><b>+1</b><span>園藝工</span></p><p><b>+1</b><span>捕魚人</span></p></div></div>
           <h4>採集職業各多一個新技能</h4>
-          <p>技能清單裡，採礦工、園藝工各多一個新技能，排在登山者的眼力、開拓者的眼力後面；捕魚人多一個，插在專一垂釣和放生之間。三個都是 live 版沒有的新 ID，內容是空的。另外 ActionSetting（看起來是「接續技要不要取代原按鈕」的設定，現有 33 組，例如跳躍 → 幻象衝）多了兩組：採礦工的石工之理 → 理智同興、園藝工的農夫之智 → 理智同興。</p>
-          <ul class="tags"><li>ClassJobActionUI</li><li>Action #52398・#52411・#52412</li><li>ActionSetting #34–35</li></ul>
+          <p class="lead">新 ID 的內容是空的</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>技能清單裡，採礦工、園藝工各多一個新技能，排在登山者的眼力、開拓者的眼力後面；捕魚人多一個，插在專一垂釣和放生之間。三個都是 live 版沒有的新 ID，內容是空的。另外 ActionSetting（看起來是「接續技要不要取代原按鈕」的設定，現有 33 組，例如跳躍 → 幻象衝）多了兩組：採礦工的石工之理 → 理智同興、園藝工的農夫之智 → 理智同興。</p><ul class="tags"><li>ClassJobActionUI</li><li>Action #52398・#52411・#52412</li><li>ActionSetting #34–35</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><div class="stats"><p><b>1</b><span>騎士</span></p><p><b>7</b><span>戰士、暗黑騎士、絕槍戰士</span></p></div></div>
           <h4>坦克在職業表裡分成兩類</h4>
-          <p>ClassJob 的 JobType 欄，live 版四個坦克都是 1。benchmark 裡戰士、暗黑騎士、絕槍戰士改成新的 7，只有騎士維持 1。補師本來就用這欄分成兩類：白魔法師、占星術士是 2，學者、賢者是 6。基本職業大多是 0，只有幻術士跟白魔法師一樣是 2；benchmark 讓劍術士從 0 變成 1、斧術士從 0 變成 7，跟著各自的進階職業。這個分類在遊戲裡用在哪裡，資料看不出來。</p>
-          <ul class="tags"><li>ClassJob JobType</li><li>#21・#32・#37：1 → 7</li><li>#1：0 → 1</li><li>#3：0 → 7</li></ul>
+          <p class="lead">JobType 欄；live 版四個坦克都是 1</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>ClassJob 的 JobType 欄，live 版四個坦克都是 1。benchmark 裡戰士、暗黑騎士、絕槍戰士改成新的 7，只有騎士維持 1。補師本來就用這欄分成兩類：白魔法師、占星術士是 2，學者、賢者是 6。基本職業大多是 0，只有幻術士跟白魔法師一樣是 2；benchmark 讓劍術士從 0 變成 1、斧術士從 0 變成 7，跟著各自的進階職業。這個分類在遊戲裡用在哪裡，資料看不出來。</p><ul class="tags"><li>ClassJob JobType</li><li>#21・#32・#37：1 → 7</li><li>#1：0 → 1</li><li>#3：0 → 7</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><ul class="codes"><li>ActionSkin</li><li>terepo_cast1</li><li>terepo_cast2</li><li>pop_tlep2</li><li>pop_tlep3</li></ul></div>
           <h4>新表 ActionSkin：傳送和上坐騎的新演出</h4>
-          <p>技能表多了一欄，把「坐騎召喚」和「傳送」連到這張表，各有 2 組新演出：新的動作編號，加上 live 版沒有的傳送特效 <code>terepo_cast1</code>、<code>terepo_cast2</code>（另外還有 <code>pop_tlep2</code>、<code>pop_tlep3</code> 兩個新的傳送特效）。騎士的戰女神之怒、王權劍也連了一組，但指向的是現有動作，像是測試資料。看起來是可以替換技能演出的系統。</p>
-          <ul class="tags"><li>ActionSkin</li><li>Action #4・#5・#21・#3539</li><li>ActionCastVFX #909–910</li></ul>
+          <p class="lead">坐騎召喚和傳送各連到 2 組新演出</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>技能表多了一欄，把「坐騎召喚」和「傳送」連到這張表，各有 2 組新演出：新的動作編號，加上 live 版沒有的傳送特效 <code>terepo_cast1</code>、<code>terepo_cast2</code>（另外還有 <code>pop_tlep2</code>、<code>pop_tlep3</code> 兩個新的傳送特效）。騎士的戰女神之怒、王權劍也連了一組，但指向的是現有動作，像是測試資料。看起來是可以替換技能演出的系統。</p><ul class="tags"><li>ActionSkin</li><li>Action #4・#5・#21・#3539</li><li>ActionCastVFX #909–910</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><div class="sets3"><div><p>只有新技能 ID</p><ul><li>白魔法師</li><li>忍者</li></ul></div><div><p>兩者都有</p><ul><li>騎士</li><li>戰士</li><li>龍騎士</li><li>吟遊詩人</li><li>黑魔法師</li><li>學者</li></ul></div><div><p>只有新量表</p><ul><li>絕槍戰士</li><li>武士</li><li>賢者</li></ul></div></div></div>
           <h4>9 個職業有新版的職業量表</h4>
-          <p>主程式多了一組 <code>JobHudEv</code> 開頭的職業量表介面，live 版完全沒有，共 9 個職業：騎士、戰士、絕槍戰士、龍騎士、武士、吟遊詩人、黑魔法師、學者、賢者（內部代號 GFF）。龍騎士、吟遊詩人的 Ev 版各分成兩塊（結尾 0、1），live 版這兩個職業都只有一塊。live 版也有類似的例子：7.0 忍者量表改版後，<code>JobHudNIN1</code> 和 <code>JobHudNIN1v70</code> 兩個都留著，所以這組應該是改版後的新量表（推測）。跟上面「多了一整組新技能 ID」的 8 個職業重疊 6 個；白魔法師、忍者有新技能 ID 但沒有新量表，絕槍戰士、武士、賢者則相反。量表的介面檔沒放進來，看不到長什麼樣子；兩個新職業也還沒有量表的名稱。</p>
-          <ul class="tags"><li>JobHudEvPLD・WAR・GNB</li><li>JobHudEvDRG・SAM・BRD</li><li>JobHudEvBLM・SCH・GFF</li></ul>
+          <p class="lead">量表的介面檔沒放進來，看不到樣子</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了一組 <code>JobHudEv</code> 開頭的職業量表介面，live 版完全沒有，共 9 個職業：騎士、戰士、絕槍戰士、龍騎士、武士、吟遊詩人、黑魔法師、學者、賢者（內部代號 GFF）。龍騎士、吟遊詩人的 Ev 版各分成兩塊（結尾 0、1），live 版這兩個職業都只有一塊。live 版也有類似的例子：7.0 忍者量表改版後，<code>JobHudNIN1</code> 和 <code>JobHudNIN1v70</code> 兩個都留著，所以這組應該是改版後的新量表（推測）。跟上面「多了一整組新技能 ID」的 8 個職業重疊 6 個；白魔法師、忍者有新技能 ID 但沒有新量表，絕槍戰士、武士、賢者則相反。量表的介面檔沒放進來，看不到長什麼樣子；兩個新職業也還沒有量表的名稱。</p><ul class="tags"><li>JobHudEvPLD・WAR・GNB</li><li>JobHudEvDRG・SAM・BRD</li><li>JobHudEvBLM・SCH・GFF</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -995,39 +1153,47 @@ code { font-family: var(--mono); }
       <h3 class="band__title">數值有變，但看不出遊戲裡的效果</h3>
       <div class="cards">
         <article class="card card--C">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>1</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>0</b><small>技能表第 47 欄</small></p></div>
           <h4>挑釁、突進和大召喚被歸成同一類</h4>
-          <p>挑釁、暗黑騎士的突進暗影步、絕槍戰士的突進彈道，以及召喚師的龍神召喚、不死鳥召喚、烈日龍神召喚，技能表第 47 欄從 1 改成 0。這欄在社群欄位表（EXDSchema）裡還沒有名字。live 版裡一般攻擊技能是 1、自身增益是 2；武僧、龍騎士、蝰蛇劍士的突進，和召喚師召喚三神的技能，本來就是 0。</p>
-          <ul class="tags"><li>Action #7533・#36926・#36934</li><li>#7427・#25831・#36992</li><li>Unknown4：1 → 0</li></ul>
+          <p class="lead">6 個技能；這欄還沒有名字</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>挑釁、暗黑騎士的突進暗影步、絕槍戰士的突進彈道，以及召喚師的龍神召喚、不死鳥召喚、烈日龍神召喚，技能表第 47 欄從 1 改成 0。這欄在社群欄位表（EXDSchema）裡還沒有名字。live 版裡一般攻擊技能是 1、自身增益是 2；武僧、龍騎士、蝰蛇劍士的突進，和召喚師召喚三神的技能，本來就是 0。</p><ul class="tags"><li>Action #7533・#36926・#36934</li><li>#7427・#25831・#36992</li><li>Unknown4：1 → 0</li></ul></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><ul class="bars" aria-label="各職業換了圖示編號的技能數"><li title="占星術士：16"><span>占星術士</span><span class="bars__t"><i style="--v:88.9%"></i></span><b>16</b></li><li title="武僧：13"><span>武僧</span><span class="bars__t"><i style="--v:72.2%"></i></span><b>13</b></li><li title="騎士：7"><span>騎士</span><span class="bars__t"><i style="--v:38.9%"></i></span><b>7</b></li></ul></div>
           <h4>36 個技能、8 個狀態換了圖示編號</h4>
-          <p>騎士 7 個、武僧 13 個、占星術士 16 個技能，以及騎士、吟遊詩人各 4 個狀態，圖示都換到新的編號。新編號在 live 版沒有圖，benchmark 也沒有附職業技能的圖示，所以看不出有沒有重畫。</p>
-          <ul class="tags"><li>Action Icon</li><li>Status Icon</li></ul>
+          <p class="lead">另有騎士、吟遊詩人各 4 個狀態</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>騎士 7 個、武僧 13 個、占星術士 16 個技能，以及騎士、吟遊詩人各 4 個狀態，圖示都換到新的編號。新編號在 live 版沒有圖，benchmark 也沒有附職業技能的圖示，所以看不出有沒有重畫。</p><ul class="tags"><li>Action Icon</li><li>Status Icon</li></ul></div></details>
         </article>
         <article class="card card--C">
-          <h4>忍者特性集氣法的數值欄改成 0</h4>
-          <p>忍者 Lv62 特性集氣法（提高忍氣）的 Value 欄從 6 改成 0。說明裡寫的是忍氣 +5，跟 6 對不上，所以看不出這欄改了什麼。</p>
-          <ul class="tags"><li>Trait #165</li><li>Value 6 → 0</li></ul>
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>6</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>0</b><small>Value 欄</small></p></div>
+          <h4>忍者特性集氣法的數值欄變了</h4>
+          <p class="lead">說明寫忍氣 +5，跟 6 對不上</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>忍者 Lv62 特性集氣法（提高忍氣）的 Value 欄從 6 改成 0。說明裡寫的是忍氣 +5，跟 6 對不上，所以看不出這欄改了什麼。</p><ul class="tags"><li>Trait #165</li><li>Value 6 → 0</li></ul></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>21</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>23</b><small>列（PvPBaseParamValue）</small></p></div>
           <h4>PvP 表多了兩個職業的位置</h4>
-          <p>PvPBaseParamValue 多了第 22、23 列。live 版的 21 列剛好對上現在能打 PvP 的 21 個戰鬥職業，所以多的兩列可能是給新職業的。PvPInitialSelectActionTrait 多了第 20、21 列，數值分別跟近戰、法系的列一樣，看起來是補上 7.0 的蝰蛇劍士和繪靈法師。</p>
-          <ul class="tags"><li>PvPBaseParamValue #22–23</li><li>PvPInitialSelectActionTrait #20–21</li></ul>
+          <p class="lead">live 版的 21 列剛好是能打 PvP 的 21 個職業</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>PvPBaseParamValue 多了第 22、23 列。live 版的 21 列剛好對上現在能打 PvP 的 21 個戰鬥職業，所以多的兩列可能是給新職業的。PvPInitialSelectActionTrait 多了第 20、21 列，數值分別跟近戰、法系的列一樣，看起來是補上 7.0 的蝰蛇劍士和繪靈法師。</p><ul class="tags"><li>PvPBaseParamValue #22–23</li><li>PvPInitialSelectActionTrait #20–21</li></ul></div></details>
         </article>
         <article class="card card--C">
-          <h4>武器的距離欄 3 → 4</h4>
-          <p>道具表的 DefaultActionRange 欄（社群欄位表的名稱，字面是「預設技能距離」）：benchmark 的道具表只收了一部分道具，其中 1147 件原本是 3 的全部改成 4，是弓、槍和舞者武器以外的各類武器，加上生產採集職業的主工具；126 件弓、槍和舞者武器維持 25。是不是普通攻擊的距離變長了，看不出來。</p>
-          <ul class="tags"><li>Item DefaultActionRange</li><li>3 → 4：1147 件</li></ul>
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>3</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>4</b><small>DefaultActionRange</small></p></div>
+          <h4>武器的預設距離欄變大</h4>
+          <p class="lead">1147 件武器和生產採集主工具</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>道具表的 DefaultActionRange 欄（社群欄位表的名稱，字面是「預設技能距離」）：benchmark 的道具表只收了一部分道具，其中 1147 件原本是 3 的全部改成 4，是弓、槍和舞者武器以外的各類武器，加上生產採集職業的主工具；126 件弓、槍和舞者武器維持 25。是不是普通攻擊的距離變長了，看不出來。</p><ul class="tags"><li>Item DefaultActionRange</li><li>3 → 4：1147 件</li></ul></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>ReplaceAction #44</li><li>Pet</li><li>ActionParam +37</li></ul></div>
           <h4>零星改動</h4>
-          <p>限定職業馴獸師的技能替換表（ReplaceAction）那一列在 benchmark 是空的，可能只是 benchmark 拿掉的資料；寵物表（Pet）一個未命名欄位的值，從三個沒有名字的舊列移到朝日小仙女和寶石獸；ActionParam 改了 3 列、新增 37 列，但看不出是哪些技能在用。</p>
-          <ul class="tags"><li>ReplaceAction #44</li><li>Pet</li><li>ActionParam</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>限定職業馴獸師的技能替換表（ReplaceAction）那一列在 benchmark 是空的，可能只是 benchmark 拿掉的資料；寵物表（Pet）一個未命名欄位的值，從三個沒有名字的舊列移到朝日小仙女和寶石獸；ActionParam 改了 3 列、新增 37 列，但看不出是哪些技能在用。</p><ul class="tags"><li>ReplaceAction #44</li><li>Pet</li><li>ActionParam</li></ul></div></details>
         </article>
       </div>
     </div>
 
-    <p class="not-new">新技能的本體資料都是空的：技能表新增的 3200 列只有 52 列有內容，都是 benchmark 動畫裡 NPC 用的；特性表新增的 178 列全是空的；職業表也沒有新增職業。所以 Lv101–110 的新技能和兩個新職業的技能，只能從上面的技能 ID、動作和數值表看出它們存在，看不到名稱和效果。</p>
+    <div class="empty">
+      <div class="empty__figs"><p><b>52</b><span>／3200 列有內容：技能表新增的列</span><span class="meter"><i style="--v:1.6%"></i></span></p><p><b>0</b><span>／178 列有內容：特性表新增的列</span><span class="meter"><i style="--v:0%"></i></span></p></div>
+      <p>新技能的本體資料都是空的：技能表新增的 3200 列只有 52 列有內容，都是 benchmark 動畫裡 NPC 用的；特性表新增的 178 列全是空的；職業表也沒有新增職業。所以 Lv101–110 的新技能和兩個新職業的技能，只能從上面的技能 ID、動作和數值表看出它們存在，看不到名稱和效果。</p>
+    </div>
   </div>
 </section>
 
@@ -1085,6 +1251,7 @@ code { font-family: var(--mono); }
       <h2>44 件新武器模型</h2>
       <p class="lede">benchmark 有、live 版沒有的武器模型，取自每套職業裝第一位展示 NPC 手上的武器（釤鐮客取自服裝表第 17 列）。同一格裡的武器用同一個比例；不同格各自縮放，大小不能互相比較。點一格可以到上面看那套裝備。</p>
     </header>
+    <div class="chips" id="wfilters" role="group" aria-label="依職能篩選"></div>
     <div class="wgrid" id="wgrid"></div>
   </div>
 </section>
@@ -1118,17 +1285,22 @@ code { font-family: var(--mono); }
     </div>
     <div class="cards">
       <article class="card">
+        <div class="viz"><div class="stats"><p><b>3</b><span>款新髮型</span></p><p><b>18</b><span>組種族和性別</span></p></div></div>
         <h4>新髮型 #196、#197、#198</h4>
-        <p>18 組種族和性別都有模型。#197 在創角時就能選；#196 和 #198 要另外取得，解鎖道具是 53610 和 53611。</p>
+        <p class="lead">#197 創角就能選；#196、#198 要另外取得</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>18 組種族和性別都有模型。#197 在創角時就能選；#196 和 #198 要另外取得，解鎖道具是 53610 和 53611。</p></div></details>
       </article>
       <article class="card">
+        <div class="viz"><div class="stats"><p><b>10</b><span>款男性</span></p><p><b>42</b><span>款女性</span></p></div></div>
         <h4>硌獅族的移植髮型</h4>
-        <p>硌獅族男性多了 10 款、女性多了 42 款髮型，都是從既有髮型移植過去的。預覽圖示在下面的「新 UI 圖示」。</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>硌獅族男性多了 10 款、女性多了 42 款髮型，都是從既有髮型移植過去的。預覽圖示在下面的「新 UI 圖示」。</p></div></details>
         <a class="more" href="#icons">看髮型預覽 →</a>
       </article>
       <article class="card">
+        <div class="viz"><div class="stats"><p><b>32</b><span>組部族和性別</span></p></div></div>
         <h4>臉部彩繪 #30</h4>
-        <p>32 組部族和性別都有，另外多了一張貼圖 <code>_decal_70.tex</code>。</p>
+        <p class="lead">另有一張新貼圖 _decal_70.tex</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>32 組部族和性別都有，另外多了一張貼圖 <code>_decal_70.tex</code>。</p></div></details>
       </article>
     </div>
   </div>
@@ -1141,22 +1313,29 @@ code { font-family: var(--mono); }
       <h2>新地圖資料夾 bg/ex6</h2>
       <p class="lede">四張圖的地形、地形貼圖和建築都在 benchmark 裡，下面是用它們渲染的俯視圖。遊戲內的 2D 地圖圖檔沒有，地名也被清空了，所以只有代號。</p>
     </header>
-    <div class="table-scroll">
-      <table class="maps">
-        <thead><tr><th scope="col">資料夾</th><th scope="col">代號</th><th scope="col">類型</th><th scope="col">benchmark 裡有什麼</th></tr></thead>
-        <tbody>
-          <tr><td rowspan="4"><code>01_vsl_v7</code></td><td><code>v7t1</code></td><td>城鎮</td><td>地形、貼圖、建築都在</td></tr>
-          <tr><td><code>v7f1</code></td><td>野外：瀑布和水域</td><td>地形、貼圖、建築都在</td></tr>
-          <tr><td><code>v7f3</code></td><td>野外：火山和熔岩</td><td>地形、貼圖、建築都在</td></tr>
-          <tr><td><code>v7f2</code>、<code>v7d3</code>、<code>v7d5</code>、<code>v7fa</code>、<code>v7fb</code></td><td class="dim">v7d3 是副本，其他不明</td><td class="dim">只有其他檔案指向它們的引用</td></tr>
-          <tr><td><code>02_qts_q7</code></td><td><code>q7f2</code></td><td>野外：冰雪地形</td><td>地形、貼圖、建築都在</td></tr>
-          <tr><td><code>03_zon_z7</code></td><td><code>z7r2</code>、<code>z7r3</code>、<code>z7r4</code></td><td>零式或大型任務</td><td class="dim">只出現在特效和 ExportedSG 的引用裡</td></tr>
-        </tbody>
-      </table>
+    <div class="tree">
+      <p class="tree__root"><code>bg/ex6</code></p>
+      <ul>
+        <li><code>01_vsl_v7</code><div class="tree__leaves">
+          <a class="leaf" href="#map-v7t1"><code>v7t1</code><span>城鎮</span></a>
+          <a class="leaf" href="#map-v7f1"><code>v7f1</code><span>野外：瀑布和水域</span></a>
+          <a class="leaf" href="#map-v7f3"><code>v7f3</code><span>野外：火山和熔岩</span></a>
+          <span class="leaf leaf--ref"><code>v7d3</code><span>副本</span></span>
+          <span class="leaf leaf--ref"><code>v7f2・v7d5・v7fa・v7fb</code><span>不明</span></span>
+        </div></li>
+        <li><code>02_qts_q7</code><div class="tree__leaves">
+          <a class="leaf" href="#map-q7f2"><code>q7f2</code><span>野外：冰雪地形</span></a>
+        </div></li>
+        <li><code>03_zon_z7</code><div class="tree__leaves">
+          <span class="leaf leaf--ref"><code>z7r2・z7r3・z7r4</code><span>零式或大型任務</span></span>
+        </div></li>
+      </ul>
+      <p class="legend"><span><i class="sw-full"></i>地形、貼圖、建築都在，點一下看俯視圖</span><span><i class="sw-ref"></i>只有其他檔案指向它的引用</span></p>
     </div>
-    <p class="table-note">類型依 FF14 的代號慣例判讀（t 城鎮、f 野外、d 副本、r 大型任務）；地形是從場景內容看出來的。</p>
-    <div class="zonemaps">
-      <article class="zonemap">
+    <p class="table-note">類型依 FF14 的代號慣例判讀（t 城鎮、f 野外、d 副本、r 大型任務）；地形是從場景內容看出來的。z7 的三個只出現在特效和 ExportedSG 的引用裡。</p>
+    <div class="zonemaps" data-tabs>
+      <div class="tabs" role="tablist" aria-label="選擇地圖"><button class="plain tab" type="button" role="tab" id="mapt-v7t1" aria-controls="map-v7t1" aria-selected="true"><code>v7t1</code> 城鎮</button><button class="plain tab" type="button" role="tab" id="mapt-v7f1" aria-controls="map-v7f1" aria-selected="false" tabindex="-1"><code>v7f1</code> 野外</button><button class="plain tab" type="button" role="tab" id="mapt-v7f3" aria-controls="map-v7f3" aria-selected="false" tabindex="-1"><code>v7f3</code> 野外</button><button class="plain tab" type="button" role="tab" id="mapt-q7f2" aria-controls="map-q7f2" aria-selected="false" tabindex="-1"><code>q7f2</code> 野外</button></div>
+      <article class="zonemap tabpanel on" role="tabpanel" id="map-v7t1" aria-labelledby="mapt-v7t1">
         <h3><code>v7t1</code> 城鎮</h3>
         <p>盾形的城鎮。北端有鳥形的巨大雕像和藍色水池，中央的圓形城區被白色的肋骨狀拱架罩住。右圖切掉 150 公尺以上的拱架，看得到底下的街道、建築和停靠的飛空艇（模型在 ship 圖層）。</p>
         <div class="zonemap__figs">
@@ -1174,7 +1353,7 @@ code { font-family: var(--mono); }
           </figure>
         </div>
       </article>
-      <article class="zonemap">
+      <article class="zonemap tabpanel" role="tabpanel" id="map-v7f1" aria-labelledby="mapt-v7f1">
         <h3><code>v7f1</code> 野外</h3>
         <p>被白金色牆圍住的原野，有步道、村落和兩座湖，中央的湖心有一座水晶塔。右圖是整個結構：原野像是在一個巨大的船形結構上，南端看得到 v7t1 城鎮的鳥形雕像和藍色水池。</p>
         <div class="zonemap__figs">
@@ -1192,7 +1371,7 @@ code { font-family: var(--mono); }
           </figure>
         </div>
       </article>
-      <article class="zonemap">
+      <article class="zonemap tabpanel" role="tabpanel" id="map-v7f3" aria-labelledby="mapt-v7f3">
         <h3><code>v7f3</code> 野外</h3>
         <p>棕色的火山地形，有發光的岩漿河，東西兩側排著高塔，北邊有兩塊圓形林地。右圖是整個結構：南邊接著一座巨大的圓形機械，中心是發紅光的核心。</p>
         <div class="zonemap__figs">
@@ -1210,7 +1389,7 @@ code { font-family: var(--mono); }
           </figure>
         </div>
       </article>
-      <article class="zonemap">
+      <article class="zonemap tabpanel" role="tabpanel" id="map-q7f2" aria-labelledby="mapt-q7f2">
         <h3><code>q7f2</code> 野外</h3>
         <p>雪原上爬滿一棵巨樹（模型代號 ygg）的樹根，還有一片樹林、西南角的圓形聚落和東邊的冰湖。從正上方看，巨樹的樹冠幾乎蓋住整張圖（右圖），所以左圖切掉 350 公尺以上。</p>
         <div class="zonemap__figs">
@@ -1229,24 +1408,31 @@ code { font-family: var(--mono); }
         </div>
       </article>
     </div>
-    <p class="table-note">俯視圖是用 benchmark 裡的地形區塊（bgplate）、地形貼圖和 bg.lgb 擺放的建築物件自己寫程式渲染的，不是遊戲截圖：北方朝上，太陽從西北照。遊戲的水面不在這些配置檔裡（現行版本的區域也一樣），v7f1 的湖面是依 water_range 物件的水位（約 −0.6 公尺）畫上去的，顏色是示意。「整個結構」那兩張包含遠景用的低細節模型，只用來看整體形狀。瀑布等特效、角色和 NPC 都沒有畫。點圖可以放大，「原尺寸」開完整解析度。</p>
+    <details class="ev ev--panel"><summary>俯視圖怎麼畫的</summary><div class="ev__body"><p class="table-note">俯視圖是用 benchmark 裡的地形區塊（bgplate）、地形貼圖和 bg.lgb 擺放的建築物件自己寫程式渲染的，不是遊戲截圖：北方朝上，太陽從西北照。遊戲的水面不在這些配置檔裡（現行版本的區域也一樣），v7f1 的湖面是依 water_range 物件的水位（約 −0.6 公尺）畫上去的，顏色是示意。「整個結構」那兩張包含遠景用的低細節模型，只用來看整體形狀。瀑布等特效、角色和 NPC 都沒有畫。點圖可以放大，「原尺寸」開完整解析度。</p></div></details>
     <div class="cards">
       <article class="card">
+        <div class="viz"><ul class="codes"><li>m1006</li><li>m1013</li><li>m1027</li><li>m854x</li></ul></div>
         <h4>新怪物和戰鬥特效</h4>
-        <p>新怪物模型共 17 個（下一節有渲染圖），包括 m1006、m1013、m1027 和 m854x 系列。新的戰鬥特效和機制標記名稱涵蓋 m1012 到 m1045，例如會丟家具的 m1045、元素系的 m1030。</p>
+        <p class="lead">17 個新怪物模型；戰鬥特效涵蓋 m1012–m1045</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新怪物模型共 17 個（下一節有渲染圖），包括 m1006、m1013、m1027 和 m854x 系列。新的戰鬥特效和機制標記名稱涵蓋 m1012 到 m1045，例如會丟家具的 m1045、元素系的 m1030。</p></div></details>
       </article>
       <article class="card">
+        <div class="viz"><ul class="codes"><li>e9273–e9275</li><li>e8824</li><li>a0187</li></ul></div>
         <h4>NPC 的新服裝</h4>
-        <p>e9273–e9275 是一般 NPC 的新服裝，ENpcBase 1059058–1059129 那批居民穿的就是這些。另外還有新裝備 e8824 和新飾品 a0187。</p>
+        <p class="lead">ENpcBase 1059058–1059129 的居民穿的</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>e9273–e9275 是一般 NPC 的新服裝，ENpcBase 1059058–1059129 那批居民穿的就是這些。另外還有新裝備 e8824 和新飾品 a0187。</p></div></details>
       </article>
       <article class="card">
-        <h4>163 列新的 NPC 資料</h4>
-        <p>總共有 163 列 ENpcBase 在 benchmark 裡有內容、在 live 版是空白的，包括上面的職業裝展示 NPC 和居民。</p>
+        <div class="viz"><div class="stats"><p><b>163</b><span>列 ENpcBase</span></p></div></div>
+        <h4>新的 NPC 資料</h4>
+        <p class="lead">包括職業裝展示 NPC 和居民</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>總共有 163 列 ENpcBase 在 benchmark 裡有內容、在 live 版是空白的，包括上面的職業裝展示 NPC 和居民。</p></div></details>
       </article>
       <article class="card">
+        <div class="viz"><div class="stats"><p><b>+22</b><span>種新天氣</span></p><p><b>+12</b><span>列天氣機率</span></p></div></div>
         <h4>天氣圖示換號、22 種新天氣</h4>
-        <p>所有天氣的圖示都換到新的編號（247001 起），但新圖示檔沒放進來。天氣表多了 22 列空白的新天氣，天氣機率表新增的 12 列已經用到其中幾種，應該是新地區的天氣（推測）。</p>
-        <ul class="tags"><li>Weather Icon</li><li>Weather +22</li><li>WeatherRate +12</li></ul>
+        <p class="lead">天氣圖示換到 247001 起的新編號</p>
+        <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>所有天氣的圖示都換到新的編號（247001 起），但新圖示檔沒放進來。天氣表多了 22 列空白的新天氣，天氣機率表新增的 12 列已經用到其中幾種，應該是新地區的天氣（推測）。</p><ul class="tags"><li>Weather Icon</li><li>Weather +22</li><li>WeatherRate +12</li></ul></div></details>
       </article>
     </div>
   </div>
@@ -1283,13 +1469,21 @@ code { font-family: var(--mono); }
       <p class="eyebrow">Method</p>
       <h2>怎麼查的、哪些不算</h2>
     </header>
+    <ol class="steps">
+      <li><b>讀出資料</b><span>自己寫的工具讀 SqPack 資料包和 EXD 資料表</span></li>
+      <li><b>跟 live 版比對</b><span>國際服 2026.11.25；benchmark 有、live 沒有，或內容不同，才算新內容</span></li>
+      <li><b>打開檔案確認</b><span>檔名用雜湊比對，命中後都打開看過內容</span></li>
+      <li><b>技能另外驗證</b><span>對齊欄位只比數值、動畫逐位元組比對、用技能說明算數字</span></li>
+      <li><b>比對主程式</b><span>介面和函式名稱在 live 版找不到，才算新的</span></li>
+      <li><b>分三級</b><span>確定、高可信、推測</span></li>
+    </ol>
     <div class="method">
-      <div>
-        <h3>方法</h3>
+      <details class="mblock">
+        <summary><h3>方法</h3><span class="mblock__n">全文</span></summary>
         <p>用自己寫的工具讀 SqPack 資料包和 EXD 資料表，把 benchmark 的資料表和檔案逐一跟國際服 live 版（ffxivgame.ver 2026.11.25）比對。只有「benchmark 有、live 沒有」或「兩邊內容不同」的才算新內容。檔案名稱用雜湊比對，命中後都打開檔案確認過內容。技能相關的另外三步：資料表先對齊欄位、只比數值，避免 benchmark 清空的文字被當成改動；動作表（ActionTimeline）的動作名稱另外逐列比對，新動作的動畫檔（.pap）再跟 live 版的玩家技能動畫逐位元組比對；ActionScaling 則用 live 版技能說明裡的等級條件，算出每個等級的數字來對。主程式（ffxiv_dx11.exe）裡的介面和函式名稱，也跟 live 版主程式比對：完整的名稱在 live 版找不到，才算新的。</p>
-      </div>
-      <div>
-        <h3>確認不是新內容</h3>
+      </details>
+      <details class="mblock">
+        <summary><h3>確認不是新內容</h3><span class="mblock__n">10 項</span></summary>
         <ul>
           <li>音樂包裡的 9 首都是 ARR 舊曲；37 個新音效檔都是短音效。</li>
           <li>126000 號段的簡中、韓文圖示：國際服本來就沒有這兩種語言的版本。</li>
@@ -1302,20 +1496,20 @@ code { font-family: var(--mono); }
           <li>部族（Tribe）的能力加成也全被清成 0，部族名稱還在：同樣是 benchmark 拿掉的資料，不代表 8.0 取消部族加成。</li>
           <li>排除的雜湊誤判：<code>ui/map/f7a3/06/f7a306_d.tex</code> 打開後格式是亂的；掃描時命中的 w3205/b0160、w3301/b0263 等，其實是動作檔、時間軸檔或貼圖。</li>
         </ul>
-      </div>
-      <div>
-        <h3>限制</h3>
+      </details>
+      <details class="mblock" open>
+        <summary><h3>限制</h3><span class="mblock__n">6 項</span></summary>
         <ul>
           <li>任務、道具、地名的文字幾乎都被清空了，拿不到新職業名、地名和劇情。</li>
           <li><code>.d</code> 包裡的 ex6 路徑跟主包一樣，但內容比較舊（10/01 的版本），用途不明。</li>
           <li>有 9 個 EXH、5 個 EXD 沒列在 root.exl 裡，大多是空的。</li>
-          <li>技能名稱和說明被清空了，新技能的本體資料也是空的。ActionScaling 只有 28 列能確定是哪個現有技能，其餘看不出是哪一招。</li>
+          <li>技能名稱和說明被清空了，新技能的本體資料也是空的。ActionScaling 只有 23 列（13 個技能）能確定是哪個現有技能，其餘看不出是哪一招。</li>
           <li>benchmark 沒有職業量表的介面檔（<code>ui/uld/jobhud*</code>），只能從主程式看到 9 個職業有新版量表的名稱，看不到長什麼樣子。</li>
           <li>比對基準只有國際服 2026.11.25 版。</li>
         </ul>
-      </div>
-      <div>
-        <h3>渲染圖怎麼來的</h3>
+      </details>
+      <details class="mblock">
+        <summary><h3>渲染圖怎麼來的</h3><span class="mblock__n">6 項</span></summary>
         <ul>
           <li>自己寫的軟體渲染器：讀 benchmark 的模型、材質和貼圖，套上法線貼圖和遮罩貼圖，用 PBR（GGX）光照打三盞攝影棚燈，主光有陰影。</li>
           <li>顏色取自每個材質的色表，依 _id 貼圖逐像素取色，是未染色的底色；怪物另外乘上自己的底色貼圖。</li>
@@ -1324,16 +1518,16 @@ code { font-family: var(--mono); }
           <li>裝備的種族、借用模型和頭部對齊方式，在「34 套職業裝」各套的說明裡都有寫。</li>
           <li>職業中文名沿用國服譯名，轉成繁體。</li>
         </ul>
-      </div>
-      <div>
-        <h3>舊版平塗圖（對照用）</h3>
+      </details>
+      <details class="mblock">
+        <summary><h3>舊版平塗圖（對照用）</h3><span class="mblock__n">4 項</span></summary>
         <ul>
           <li>裝備總覽：<a href="gear/sets/_sheet_1_tank_healer.png">坦克與補師</a>、<a href="gear/sets/_sheet_2_melee.png">近戰</a>、<a href="gear/sets/_sheet_3_ranged_caster.png">遠程與法系</a>、<a href="gear/sets/_sheet_4_doh_dol.png">生產與採集</a></li>
           <li>彩色武器總覽：<a href="weapons/color/_sheet_1_tank_healer.png">坦克與補師</a>、<a href="weapons/color/_sheet_2_melee.png">近戰</a>、<a href="weapons/color/_sheet_3_ranged_caster.png">遠程與法系</a>、<a href="weapons/color/_sheet_4_doh_dol.png">生產與採集</a></li>
           <li>新職業武器三視圖：<a href="weapons/color/_new_job_weapons_color.png">彩色</a>、<a href="weapons/_new_weapons_render.png">灰模</a></li>
           <li>每套裝備的三視圖（含標籤）：<code>gear/sets/</code> 資料夾</li>
         </ul>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -1416,6 +1610,7 @@ code { font-family: var(--mono); }
     const b = button('wtile', h('span', 'wtile__img', img),
       h('span', 'wtile__meta', h('b', '', s.abbr), s.zh, h('code', '', s.weapons.join(' ＋ ')), h('span', 'wtile__go', '看這套裝備 →')));
     b.style.setProperty('--c', `var(${ROLE[s.role][1]})`);
+    b.dataset.role = s.role;
     b.addEventListener('click', () => { showRole(s.role, s.id); $('#armory').scrollIntoView(); });
     return b;
   }));
@@ -1453,6 +1648,65 @@ code { font-family: var(--mono); }
     }));
   }
 
+  /* tabs: role="tablist" > role="tab" with aria-controls */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[role="tablist"]').forEach(list => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const select = (t, focus) => {
+      for (const x of tabs) {
+        const on = x === t, p = document.getElementById(x.getAttribute('aria-controls'));
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        p.classList.toggle('on', on);
+        if (!on) p.querySelectorAll('video').forEach(v => v.pause());
+      }
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        select(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+
+  /* a link to something inside a tab panel or a closed details opens it first */
+  function reveal(id, behavior) {
+    const el = id && document.getElementById(decodeURIComponent(id));
+    if (!el) return;
+    const p = el.closest('[role="tabpanel"]');
+    if (p && !p.classList.contains('on')) document.querySelector(`[role="tab"][aria-controls="${p.id}"]`).click();
+    for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    if (behavior) el.scrollIntoView({ behavior });
+  }
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) reveal(a.hash.slice(1)); });
+  addEventListener('hashchange', () => reveal(location.hash.slice(1), 'auto'));
+  if (location.hash) reveal(location.hash.slice(1), 'instant');  /* a link from outside lands at once, not after a long glide */
+
+  /* open or close every evidence block in a section */
+  document.querySelectorAll('[data-expand]').forEach(b => {
+    b.addEventListener('click', () => {
+      const open = b.dataset.open !== '1';
+      document.getElementById(b.dataset.expand).querySelectorAll('details.ev').forEach(d => { d.open = open; });
+      b.dataset.open = open ? '1' : '';
+      b.textContent = open ? '全部收合' : b.dataset.label;
+    });
+  });
+
+  /* weapons: filter by role */
+  const wf = $('#wfilters'), wtiles = [...$('#wgrid').children];
+  for (const [r, label] of [['all', '全部'], ...Object.entries(ROLE).map(([k, v]) => [k, v[0]])]) {
+    const b = button('chip', label, h('span', 'chip__n', String(D.sets.filter(s => r === 'all' || s.role === r).reduce((n, s) => n + s.weapons.length, 0))));
+    b.setAttribute('aria-pressed', r === 'all');
+    b.addEventListener('click', () => {
+      for (const x of wf.children) x.setAttribute('aria-pressed', x === b);
+      wtiles.forEach(t => { t.hidden = r !== 'all' && t.dataset.role !== r; });
+    });
+    wf.append(b);
+  }
+
   /* zoom dialog */
   const dlg = $('#zoom'), dimg = $('#zoom-img'), dcap = $('#zoom-cap');
   document.addEventListener('click', e => {
@@ -1464,9 +1718,13 @@ code { font-family: var(--mono); }
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   /* current section in the top bar */
-  const links = [...document.querySelectorAll('.bar__nav a')];
+  const nav = $('.bar__nav'), links = [...nav.querySelectorAll('a')];
   const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+    const cur = links.find(a => a.hash === '#' + e.target.id);  /* keep the current chapter visible in a scrolled nav */
+    if (cur && nav.scrollWidth > nav.clientWidth)
+      nav.scrollTo({ left: cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 
