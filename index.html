@@ -271,6 +271,68 @@ code { font-family: var(--mono); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+/* ---------- finding figures ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#overview .card { display: flex; flex-direction: column; }
+#overview .card .more { align-self: flex-start; }
+.viz { margin: 2px 0 16px; }
+.card .fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; line-height: 1.05; color: var(--rime); }
+.fig s { font-size: 22px; color: var(--silver); text-decoration-thickness: 1.5px; }
+.fig__arrow { font-size: 18px; color: var(--silver); }
+.fig b { font-size: 48px; font-weight: 600; letter-spacing: -.01em; }
+.fig small { font-size: 14px; color: var(--silver); }
+.card .fig--sm { margin-top: 10px; }
+.fig--sm b { font-size: 28px; }
+.fig--sm s { font-size: 16px; }
+.card .word { font: 400 34px/1.1 var(--latin); letter-spacing: .14em; color: var(--rime); }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.card .stats p { display: flex; flex-direction: column; color: var(--rime); }
+.stats b { font: 600 38px/1.1 var(--sans); }
+.stats span { font-size: 13px; color: var(--silver); }
+.eq { gap: 4px 8px; align-items: flex-start; }
+.eq b { font-size: 30px; }
+.eq i { font: 400 20px/1.6 var(--sans); font-style: normal; color: var(--silver); }
+.shots { display: flex; gap: 6px; }
+.shot { flex: 1 1 0; min-width: 0; margin: 0; }
+.shot > span { display: block; aspect-ratio: var(--ar); overflow: hidden; background: var(--night); border: 1px solid var(--line); }
+.shot img { display: block; width: 300%; max-width: none; height: 100%; object-fit: contain; object-position: left center; }
+.shot--map img { width: 100%; object-fit: cover; object-position: center; }
+.shot--full img { width: 100%; background: var(--night); border: 1px solid var(--line); }
+.shot figcaption { margin-top: 5px; font-size: 12.5px; color: var(--silver); }
+.codes { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.codes li { padding: 4px 9px; font: 13px/1.4 var(--mono); color: var(--glacier); border: 1px solid var(--line-strong); overflow-wrap: anywhere; }
+.card .lead { margin: -2px 0 12px; font-size: 14px; color: var(--silver); }
+.ev { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.ev summary { display: inline-block; cursor: pointer; font-size: 13px; color: var(--silver); list-style: none; }
+.ev summary::-webkit-details-marker { display: none; }
+.ev summary::before { content: "+"; display: inline-block; width: 1.1em; font-weight: 600; color: var(--c); }
+.ev[open] summary::before { content: "−"; }
+.ev summary:hover { color: var(--rime); }
+.ev summary:focus-visible { outline: 2px solid var(--glacier); outline-offset: 3px; }
+.ev__body { margin-top: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; font-size: 12.5px; color: var(--silver); }
+.legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--k); }
+.dumb, .bars { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.dumb li, .bars li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; line-height: 1.3; color: var(--rime); }
+.dumb__t { position: relative; height: 12px; }
+.dumb__t::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.dumb__t i { position: absolute; top: calc(50% - 1px); left: var(--to); width: calc(var(--from) - var(--to)); height: 2px; background: #7a6743; }
+.dumb__t i::before, .dumb__t i::after { content: ""; position: absolute; top: -3.5px; width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 2px var(--abyss); }
+.dumb__t i::before { left: -4.5px; background: var(--candle); }
+.dumb__t i::after { right: -4.5px; background: #7a6743; }
+.dumb__v, .bars b { font-weight: 400; color: var(--silver); white-space: nowrap; }
+.bars__t i { display: block; height: 8px; width: var(--v); border-radius: 0 4px 4px 0; background: var(--c); }
+.seg, .seg-names { display: grid; grid-template-columns: var(--cols); gap: 2px; }
+.seg span { height: 28px; padding-left: 7px; border-radius: 4px; background: var(--c); font: 600 13px/28px var(--sans); color: var(--night); }
+.seg-names { margin-top: 6px; font-size: 12px; color: var(--silver); }
+.branch { display: grid; gap: 9px; }
+.card .branch p { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.card .branch code { font-size: 12px; color: var(--silver); }
+.branch span { height: 9px; background: radial-gradient(circle, var(--c) 0 3px, transparent 3.5px) left center / calc(100% / 18) 9px repeat-x; }
+.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; margin: 0; }
+.tally div { display: flex; flex-direction: column-reverse; }
+.tally dt { font-size: 12.5px; color: var(--silver); }
+.tally dd { margin: 0; font: 600 22px/1.15 var(--sans); color: var(--rime); }
 </style>
 </head>
 <body>
@@ -329,122 +391,136 @@ code { font-family: var(--mono); }
       <h3 class="band__title"><span class="tier tier--A">確定</span>有直接的檔案證據</h3>
       <div class="cards">
         <article class="card">
+          <div class="viz"><p class="word">EVERCOLD</p></div>
           <h4>資料片名稱是 EVERCOLD</h4>
-          <p>執行檔叫 <code>ffxiv-evercold-bench.exe</code>，標題畫面的 logo 是「EVERCOLD」，分數檔裡的簡中名稱是「最终幻想XIV：银海之天舟」。ExVersion 有第 6 列（ex6），但名稱被清空了。</p>
-          <ul class="tags"><li>ffxiv-evercold-bench.exe</li><li>score*.txt</li><li>ExVersion #6</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>執行檔叫 <code>ffxiv-evercold-bench.exe</code>，標題畫面的 logo 是「EVERCOLD」，分數檔裡的簡中名稱是「最终幻想XIV：银海之天舟」。ExVersion 有第 6 列（ex6），但名稱被清空了。</p><ul class="tags"><li>ffxiv-evercold-bench.exe</li><li>score*.txt</li><li>ExVersion #6</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>100</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>110</b><small>級</small></p></div>
           <h4>等級上限 110</h4>
-          <p>四個來源互相印證：Lobby 第 680 列的選項寫「110级特职专用装备」（簡中原文，各語言都改成 110；live 版是 100 級）；RecipeLevelTable 第 800–910 列，職業等級一路到 110；GatheringItemLevelConvertTable 第 771–830 列對應 101–110；新增的 ActionScaling 表，等級分段也到 110。其他表也補上了 Lv101–110：軍票籌備的獎勵、雇員探險的獎勵範圍、採集經驗（10 級都是 39965，跟 Lv100 一樣，像暫定值）都有這 10 級；製作筆記和採集筆記開了「101–105」「106–110」兩頁；新道具 #52762 能把雇員等級上限開到 100，live 版的同類道具只到 90。</p>
-          <ul class="tags"><li>Lobby #680</li><li>RecipeLevelTable #800–910</li><li>GatheringItemLevelConvertTable #771–830</li><li>ActionScaling</li><li>GCSupplyDutyReward</li><li>NotebookDivision #20–21</li><li>ItemRetainerLevelUp #5</li></ul>
+          <p class="lead">四個來源互相印證</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>四個來源互相印證：Lobby 第 680 列的選項寫「110级特职专用装备」（簡中原文，各語言都改成 110；live 版是 100 級）；RecipeLevelTable 第 800–910 列，職業等級一路到 110；GatheringItemLevelConvertTable 第 771–830 列對應 101–110；新增的 ActionScaling 表，等級分段也到 110。其他表也補上了 Lv101–110：軍票籌備的獎勵、雇員探險的獎勵範圍、採集經驗（10 級都是 39965，跟 Lv100 一樣，像暫定值）都有這 10 級；製作筆記和採集筆記開了「101–105」「106–110」兩頁；新道具 #52762 能把雇員等級上限開到 100，live 版的同類道具只到 90。</p><ul class="tags"><li>Lobby #680</li><li>RecipeLevelTable #800–910</li><li>GatheringItemLevelConvertTable #771–830</li><li>ActionScaling</li><li>GCSupplyDutyReward</li><li>NotebookDivision #20–21</li><li>ItemRetainerLevelUp #5</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><p class="legend"><span><i style="--k:#7a6743"></i>live</span><span><i style="--k:var(--candle)"></i>benchmark</span><span>單位：秒</span></p><ul class="dumb" aria-label="五個坦克減傷技能的冷卻時間，live 對 benchmark"><li title="鐵壁：live 90 秒 → benchmark 60 秒"><span>鐵壁</span><span class="dumb__t"><i style="--from:21.4%;--to:14.3%"></i></span><span class="dumb__v">90 → 60</span></li><li title="壁壘：live 90 秒 → benchmark 60 秒"><span>壁壘</span><span class="dumb__t"><i style="--from:21.4%;--to:14.3%"></i></span><span class="dumb__v">90 → 60</span></li><li title="神聖領域：live 420 秒 → benchmark 330 秒"><span>神聖領域</span><span class="dumb__t"><i style="--from:100.0%;--to:78.6%"></i></span><span class="dumb__v">420 → 330</span></li><li title="行屍走肉：live 300 秒 → benchmark 270 秒"><span>行屍走肉</span><span class="dumb__t"><i style="--from:71.4%;--to:64.3%"></i></span><span class="dumb__v">300 → 270</span></li><li title="超火流星：live 360 秒 → benchmark 300 秒"><span>超火流星</span><span class="dumb__t"><i style="--from:85.7%;--to:71.4%"></i></span><span class="dumb__v">360 → 300</span></li></ul></div>
           <h4>坦克減傷的冷卻時間縮短</h4>
-          <p>鐵壁和壁壘 90 秒 → 60 秒，神聖領域 420 秒 → 330 秒，行屍走肉 300 秒 → 270 秒，超火流星 360 秒 → 300 秒。另外三個製作技能的資料列被停用，捕魚人的「捕魚人之計」疊層上限改成 15 層。</p>
-          <ul class="tags"><li>Action Recast100ms</li><li>CraftAction</li><li>Status #2778</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>鐵壁和壁壘 90 秒 → 60 秒，神聖領域 420 秒 → 330 秒，行屍走肉 300 秒 → 270 秒，超火流星 360 秒 → 300 秒。另外三個製作技能的資料列被停用，捕魚人的「捕魚人之計」疊層上限改成 15 層。</p><ul class="tags"><li>Action Recast100ms</li><li>CraftAction</li><li>Status #2778</li></ul></div></details>
           <a class="more" href="#skills">看技能改動 →</a>
         </article>
         <article class="card">
+          <div class="viz"><div class="stats"><p><b>30</b><span>個新技能動作</span></p><p><b>21</b><span>個是全新的動畫</span></p></div></div>
           <h4>20 個現有職業都有新的技能動作</h4>
-          <p>動作表（ActionTimeline）裡有 30 個 live 版沒有的職業技能動作，大多也附了動作檔。除了召喚師，每個現有戰鬥職業都有 1–4 個，編號大多比 live 版該職業最大的編號還大，例如龍騎士 <code>ws_s34</code>–<code>ws_s36</code>、赤魔法師 <code>ws_s19</code>–<code>ws_s21</code>。兩個新職業也有自己的技能動作。再逐一比對身體動畫：21 個是全新的，7 個沿用現有技能的動畫、只換了特效。</p>
-          <ul class="tags"><li>ActionTimeline</li><li>chara/action/*.tmb</li><li>動畫檔 .pap</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>動作表（ActionTimeline）裡有 30 個 live 版沒有的職業技能動作，大多也附了動作檔。除了召喚師，每個現有戰鬥職業都有 1–4 個，編號大多比 live 版該職業最大的編號還大，例如龍騎士 <code>ws_s34</code>–<code>ws_s36</code>、赤魔法師 <code>ws_s19</code>–<code>ws_s21</code>。兩個新職業也有自己的技能動作。再逐一比對身體動畫：21 個是全新的，7 個沿用現有技能的動畫、只換了特效。</p><ul class="tags"><li>ActionTimeline</li><li>chara/action/*.tmb</li><li>動畫檔 .pap</li></ul></div></details>
           <a class="more" href="#skills">看各職業的新動作 →</a>
         </article>
         <article class="card">
+          <div class="viz"><div class="stats"><p><b>149</b><span>列有資料</span></p><p><b>81</b><span>列有 Lv101–110 的數值</span></p></div></div>
           <h4>技能數值表一路到 Lv110</h4>
-          <p>新增的 ActionScaling 表記錄「從幾級起數值變成多少」，但沒寫是哪個技能。用數值和學習等級對回 live 版的技能說明，能確定 13 個現有技能（23 列），例如聖靈 300 → 350（Lv84）→ 400（Lv94），數字都跟 live 版一樣，Lv100 以後也沒再變。有 Lv101–110 數值的 81 列，沒有一列對得上現有技能。</p>
-          <ul class="tags"><li>ActionScaling</li><li>149 列有資料</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新增的 ActionScaling 表記錄「從幾級起數值變成多少」，但沒寫是哪個技能。用數值和學習等級對回 live 版的技能說明，能確定 13 個現有技能（23 列），例如聖靈 300 → 350（Lv84）→ 400（Lv94），數字都跟 live 版一樣，Lv100 以後也沒再變。有 Lv101–110 數值的 81 列，沒有一列對得上現有技能。</p><ul class="tags"><li>ActionScaling</li><li>149 列有資料</li></ul></div></details>
           <a class="more" href="#skills">看逐列比對 →</a>
         </article>
         <article class="card">
+          <div class="viz"><div class="shots" style="--ar:1.071"><figure class="shot"><span><img src="assets/weapons/mko_3view.webp" alt="新坦克的雙持武器 w3202、w3252 正面" loading="lazy"></span><figcaption>w3202 ＋ w3252</figcaption></figure><figure class="shot"><span><img src="assets/weapons/2cb_3view.webp" alt="十字弓 w3301 正面" loading="lazy"></span><figcaption>w3301</figcaption></figure></div></div>
           <h4>兩種全新的武器模型</h4>
-          <p><code>w3202</code> 和 <code>w3252</code> 是一左一右的一對，<code>w3301</code> 是一把十字弓。live 版沒有任何道具用到 w32xx 或 w33xx 的模型；w33xx 在 live 版只有一把 NPC 用的舊十字弓 <code>w3332</code>。</p>
-          <ul class="tags"><li>chara/weapon/w3202</li><li>chara/weapon/w3252</li><li>chara/weapon/w3301</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p><code>w3202</code> 和 <code>w3252</code> 是一左一右的一對，<code>w3301</code> 是一把十字弓。live 版沒有任何道具用到 w32xx 或 w33xx 的模型；w33xx 在 live 版只有一把 NPC 用的舊十字弓 <code>w3332</code>。</p><ul class="tags"><li>chara/weapon/w3202</li><li>chara/weapon/w3252</li><li>chara/weapon/w3301</li></ul></div></details>
           <a class="more" href="#jobs">看新職業 →</a>
         </article>
         <article class="card">
-          <h4>動作分組多了兩種武器類型</h4>
-          <p>ResidentMotionType 第 13 列（坦克組：斧、劍盾、大劍、槍刃）多了 <code>bt_mko_mko</code>；第 15 列（遠程物理組：弓、槍、戰輪）多了 <code>bt_2cb_emp</code>。這張表另外新增第 54–57 列；<code>mko</code> 這個代號在 live 版完全找不到。</p>
-          <ul class="tags"><li>ResidentMotionType #13</li><li>#15</li><li>#54–57</li></ul>
+          <div class="viz"><ul class="codes"><li>mko_atk1</li><li>lbk_bpb_3</li><li>bpb_emote02</li><li>2cb_atk</li></ul></div>
+          <h4>武器動畫把模型和代號連起來</h4>
+          <p class="lead">新坦克還有一個應該是三級極限技的動作（高可信）</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新武器 <code>w3202</code>、<code>w3252</code> 有自己的動畫檔，裡面的動作叫 <code>mko_atk1</code>、<code>lbk_bpb_3</code> 和 <code>bpb_emote02</code>；十字弓 <code>w3301</code> 的動畫叫 <code>2cb_atk</code>。武器模型、動作代號（mko、2cb）和特效代號（bpb）就這樣直接連在一起，不用再靠推論。<code>lbk</code> 在 live 版是極限技的動作代號（例如絕槍戰士的 <code>lbk_gunbreaker_lv3</code>），所以 <code>lbk_bpb_3</code> 應該是新坦克的三級極限技（高可信）。</p><ul class="tags"><li>w3202・w3252 的動畫</li><li>w3301 的動畫</li><li>limitbreak/lbk_*_lv3</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><ul class="codes"><li>bt_mko_mko</li><li>bt_2cb_emp</li></ul></div>
+          <h4>動作分組多了兩種武器類型</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>ResidentMotionType 第 13 列（坦克組：斧、劍盾、大劍、槍刃）多了 <code>bt_mko_mko</code>；第 15 列（遠程物理組：弓、槍、戰輪）多了 <code>bt_2cb_emp</code>。這張表另外新增第 54–57 列；<code>mko</code> 這個代號在 live 版完全找不到。</p><ul class="tags"><li>ResidentMotionType #13</li><li>#15</li><li>#54–57</li></ul></div></details>
+        </article>
+        <article class="card">
+          <div class="viz"><div class="shots" style="--ar:0.812"><figure class="shot"><span><img src="assets/gear/e0920.webp" alt="職業裝 e0920 正面" loading="lazy"></span></figure><figure class="shot"><span><img src="assets/gear/e0930.webp" alt="職業裝 e0930 正面" loading="lazy"></span></figure><figure class="shot"><span><img src="assets/gear/e0938.webp" alt="職業裝 e0938 正面" loading="lazy"></span></figure><figure class="shot"><span><img src="assets/gear/e0950.webp" alt="職業裝 e0950 正面" loading="lazy"></span></figure></div></div>
           <h4>每個職業一套新裝，共 34 套</h4>
-          <p>ENpcBase 第 1059016–1059057 列是新增的展示 NPC，每人全身穿一套新裝、手拿該職業的武器。武器屬於哪個職業，是用 live 版相同模型編號的道具分類（ItemUICategory）對出來的。</p>
-          <ul class="tags"><li>ENpcBase #1059016–1059057</li><li>e0920–e0953</li><li>ItemUICategory</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>ENpcBase 第 1059016–1059057 列是新增的展示 NPC，每人全身穿一套新裝、手拿該職業的武器。武器屬於哪個職業，是用 live 版相同模型編號的道具分類（ItemUICategory）對出來的。</p><ul class="tags"><li>ENpcBase #1059016–1059057</li><li>e0920–e0953</li><li>ItemUICategory</li></ul></div></details>
           <a class="more" href="#armory">看 34 套職業裝 →</a>
         </article>
         <article class="card">
+          <div class="viz"><div class="shots" style="--ar:0.812"><figure class="shot"><span><img src="assets/gear/e0938.webp" alt="職業裝 e0938 正面" loading="lazy"></span><figcaption>e0938</figcaption></figure><figure class="shot"><span><img src="assets/weapons/w2830_3view.webp" alt="新鐮刀 w2830 正面" loading="lazy"></span><figcaption>w2830</figcaption></figure></div></div>
           <h4>e0938 是釤鐮客的</h4>
-          <p>benchmark 的服裝表（BenchmarkOverrideEquipment）第 17 列，讓玩家角色穿 e0938、拿新鐮刀 <code>w2830</code>。live 版用 w28xx 模型的 127 件道具全是雙手鐮刀；這張表 51 個有內容的列，武器也全是釤鐮客的鐮刀。</p>
-          <ul class="tags"><li>BenchmarkOverrideEquipment #17</li><li>w2830/b0001</li></ul>
+          <p class="lead">跑分時玩家角色穿的服裝和武器</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>benchmark 的服裝表（BenchmarkOverrideEquipment）第 17 列，讓玩家角色穿 e0938、拿新鐮刀 <code>w2830</code>。live 版用 w28xx 模型的 127 件道具全是雙手鐮刀；這張表 51 個有內容的列，武器也全是釤鐮客的鐮刀。</p><ul class="tags"><li>BenchmarkOverrideEquipment #17</li><li>w2830/b0001</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>3536</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>93</b><small>欄</small></p></div>
           <h4>角色創建系統大改</h4>
-          <p>新增 65 張資料表（包括 CMTLooks2*、HMTLooks2），CharaMakeType 從 3536 欄重構成 93 欄，Lobby 多了 133 條新字串，還有新的 HSB 調色介面。</p>
-          <ul class="tags"><li>CharaMakeType</li><li>CMTLooks2*</li><li>HMTLooks2</li><li>Lobby +133</li></ul>
+          <p class="lead">CharaMakeType 表重構，另外新增 65 張表</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新增 65 張資料表（包括 CMTLooks2*、HMTLooks2），CharaMakeType 從 3536 欄重構成 93 欄，Lobby 多了 133 條新字串，還有新的 HSB 調色介面。</p><ul class="tags"><li>CharaMakeType</li><li>CMTLooks2*</li><li>HMTLooks2</li><li>Lobby +133</li></ul></div></details>
           <a class="more" href="#charamake">看創角的新選項 →</a>
         </article>
         <article class="card">
+          <div class="viz"><div class="stats"><p><b>3</b><span>款新髮型</span></p><p><b>52</b><span>款硌獅族移植髮型</span></p><p><b>1</b><span>款臉部彩繪</span></p></div></div>
           <h4>新髮型和臉部彩繪</h4>
-          <p>新髮型 #196、#197、#198，18 組種族和性別都有模型；硌獅族男性多了 10 款、女性多了 42 款移植髮型；新增臉部彩繪 #30。</p>
-          <ul class="tags"><li>hair #196–#198</li><li>_decal_70.tex</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新髮型 #196、#197、#198，18 組種族和性別都有模型；硌獅族男性多了 10 款、女性多了 42 款移植髮型；新增臉部彩繪 #30。</p><ul class="tags"><li>hair #196–#198</li><li>_decal_70.tex</li></ul></div></details>
           <a class="more" href="#charamake">看細節 →</a>
         </article>
         <article class="card">
+          <div class="viz"><div class="shots" style="--ar:1.000"><figure class="shot shot--map"><span><img src="assets/maps/v7t1_cut_s.webp" alt="v7t1 城鎮俯視圖" loading="lazy"></span></figure><figure class="shot shot--map"><span><img src="assets/maps/v7f1_field_s.webp" alt="v7f1 野外俯視圖" loading="lazy"></span></figure><figure class="shot shot--map"><span><img src="assets/maps/v7f3_field_s.webp" alt="v7f3 野外俯視圖" loading="lazy"></span></figure><figure class="shot shot--map"><span><img src="assets/maps/q7f2_field_s.webp" alt="q7f2 野外俯視圖" loading="lazy"></span></figure></div></div>
           <h4>新地圖資料夾 bg/ex6</h4>
-          <p>城鎮 v7t1、野外 v7f1、v7f3、q7f2 四張圖的地形、貼圖和建築都在，有用它們渲染的俯視圖；遊戲內的 2D 地圖圖檔則沒有。</p>
-          <ul class="tags"><li>bg/ex6/01_vsl_v7</li><li>02_qts_q7</li><li>03_zon_z7</li></ul>
+          <p class="lead">城鎮 1 張、野外 3 張</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>城鎮 v7t1、野外 v7f1、v7f3、q7f2 四張圖的地形、貼圖和建築都在，有用它們渲染的俯視圖；遊戲內的 2D 地圖圖檔則沒有。</p><ul class="tags"><li>bg/ex6/01_vsl_v7</li><li>02_qts_q7</li><li>03_zon_z7</li></ul></div></details>
           <a class="more" href="#world">看俯視圖 →</a>
         </article>
         <article class="card">
+          <div class="viz"><div class="seg" style="--cols:18fr 15fr 13fr 13fr 13fr" role="img" aria-label="72 個迷宮依資料片：蒼穹之禁城 18、紅蓮之狂潮 15、暗影之逆焰 13、曉月之終途 13、金曦之遺輝 13"><span title="蒼穹之禁城：18 個（25%）">18</span><span title="紅蓮之狂潮：15 個（21%）">15</span><span title="暗影之逆焰：13 個（18%）">13</span><span title="曉月之終途：13 個（18%）">13</span><span title="金曦之遺輝：13 個（18%）">13</span></div><div class="seg-names" style="--cols:18fr 15fr 13fr 13fr 13fr" aria-hidden="true"><span>蒼穹</span><span>紅蓮</span><span>暗影</span><span>曉月</span><span>金曦</span></div></div>
           <h4>頭目連戰：72 個迷宮</h4>
-          <p>主程式多了 <code>BossRushFinder</code>、<code>BossRushResult</code>、<code>BossRushTutorial</code> 三個介面（字面是報名、結果、教學），live 版沒有。新表 ConsecutiveBossBattle（字面是「連續頭目戰」）有 72 列，每列指向一個現有迷宮，剛好是 Lv51 以上的全部迷宮：蒼穹之禁城 18 個、紅蓮之狂潮 15 個、暗影之逆焰 13 個、曉月之終途 13 個、金曦之遺輝 13 個，重生之境的迷宮都不在裡面。每列另外有 3 個編號，共 214 個，全都落在 benchmark 新增、內容空白的副本設定列（#1123–1343）。照編號順序看，應該是每個頭目各一筆（推測）：血戰蒼穹魔科學研究所少了最後一個頭目，試煉行路巴兒達木霸道少了中間那個，而那個頭目本來就不能直接攻擊，要靠解機制過關。</p>
-          <ul class="tags"><li>BossRushFinder・Result・Tutorial</li><li>ConsecutiveBossBattle</li><li>ContentFinderCondition #1123–1343</li></ul>
+          <p class="lead">每列另有 3 個編號，推測是每個頭目一筆</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了 <code>BossRushFinder</code>、<code>BossRushResult</code>、<code>BossRushTutorial</code> 三個介面（字面是報名、結果、教學），live 版沒有。新表 ConsecutiveBossBattle（字面是「連續頭目戰」）有 72 列，每列指向一個現有迷宮，剛好是 Lv51 以上的全部迷宮：蒼穹之禁城 18 個、紅蓮之狂潮 15 個、暗影之逆焰 13 個、曉月之終途 13 個、金曦之遺輝 13 個，重生之境的迷宮都不在裡面。每列另外有 3 個編號，共 214 個，全都落在 benchmark 新增、內容空白的副本設定列（#1123–1343）。照編號順序看，應該是每個頭目各一筆（推測）：血戰蒼穹魔科學研究所少了最後一個頭目，試煉行路巴兒達木霸道少了中間那個，而那個頭目本來就不能直接攻擊，要靠解機制過關。</p><ul class="tags"><li>BossRushFinder・Result・Tutorial</li><li>ConsecutiveBossBattle</li><li>ContentFinderCondition #1123–1343</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>100</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>110</b><small>級</small></p><p class="fig fig--sm"><span class="sr">live 版 </span><s>750・755</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>800</b><small>裝等</small></p></div>
           <h4>頂級迷宮、指導者任務改到 Lv110</h4>
-          <p>隨機任務表裡，頂級迷宮和指導者任務的條件都改成：需要的資料片 5 → 6、等級 100 → 110、裝等 800（原本頂級迷宮 750、指導者任務 755）。拾級迷宮（Lv50–90 的迷宮）、行會令、滿級迷宮三個隨機任務則整列被清空，等級、獎勵和「顯示在任務搜尋器」的設定都沒了；是取消、重做，還是只是 benchmark 沒設定，看不出來。另外新表 ContentRouletteReward 有 3 列資料，列號剛好對上主線任務、頂級迷宮、指導者任務；主線任務那列的獎勵是兩個 live 版沒有的新道具（#53405、#53407）。</p>
-          <ul class="tags"><li>ContentRoulette #5・#9</li><li>#2・#4・#8 清空</li><li>ContentRouletteReward</li></ul>
+          <p class="lead">拾級迷宮、行會令、滿級迷宮三個隨機任務被清空</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>隨機任務表裡，頂級迷宮和指導者任務的條件都改成：需要的資料片 5 → 6、等級 100 → 110、裝等 800（原本頂級迷宮 750、指導者任務 755）。拾級迷宮（Lv50–90 的迷宮）、行會令、滿級迷宮三個隨機任務則整列被清空，等級、獎勵和「顯示在任務搜尋器」的設定都沒了；是取消、重做，還是只是 benchmark 沒設定，看不出來。另外新表 ContentRouletteReward 有 3 列資料，列號剛好對上主線任務、頂級迷宮、指導者任務；主線任務那列的獎勵是兩個 live 版沒有的新道具（#53405、#53407）。</p><ul class="tags"><li>ContentRoulette #5・#9</li><li>#2・#4・#8 清空</li><li>ContentRouletteReward</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>8</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>1</b><small>種修理材料</small></p></div>
           <h4>修理材料改成同一種新道具</h4>
-          <p>修理材料表（ItemRepairResource）在 live 版是 1–8 級暗物質，每級各用一種；benchmark 全部改成同一個新道具（#52738，live 版是空白列），7、8 級要 2 個，其他 1 個。修理價格表（ItemRepairPrice）的 101 列數字全部變小，例如 10 → 5、120 → 60，另外新增 10 列。隨機任務的職能獎勵表也有 2 列改了：獎勵從惰性炸裂狀晶簇 ×1、惰性多棱晶簇 ×2 換成兩個 live 版沒有的新道具，數量不變；領取條件的等級代號從 6（Lv90 以上）變成 7，照順序應該是 Lv100 以上。</p>
-          <ul class="tags"><li>ItemRepairResource</li><li>ItemRepairPrice</li><li>ContentRouletteRoleBonus</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>修理材料表（ItemRepairResource）在 live 版是 1–8 級暗物質，每級各用一種；benchmark 全部改成同一個新道具（#52738，live 版是空白列），7、8 級要 2 個，其他 1 個。修理價格表（ItemRepairPrice）的 101 列數字全部變小，例如 10 → 5、120 → 60，另外新增 10 列。隨機任務的職能獎勵表也有 2 列改了：獎勵從惰性炸裂狀晶簇 ×1、惰性多棱晶簇 ×2 換成兩個 live 版沒有的新道具，數量不變；領取條件的等級代號從 6（Lv90 以上）變成 7，照順序應該是 Lv100 以上。</p><ul class="tags"><li>ItemRepairResource</li><li>ItemRepairPrice</li><li>ContentRouletteRoleBonus</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>795</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>925</b><small>裝等</small></p></div>
           <h4>裝等表延伸到 925</h4>
-          <p>軍票的稀有品籌備（交裝備換軍票）獎勵表照裝等排列：live 版排到裝等 795，benchmark 排到 925，多了 130 列，軍票數照同一個規律往上加。同步到 Lv100 時的裝等上限也從 690 改成 790。表格範圍不等於 8.0 的實際裝等，只能說已經替更高的裝等預留了數值。</p>
-          <ul class="tags"><li>GCSupplyDutyReward #796–925</li><li>ParamGrow #100</li></ul>
+          <p class="lead">軍票獎勵表的範圍，不等於 8.0 的實際裝等</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>軍票的稀有品籌備（交裝備換軍票）獎勵表照裝等排列：live 版排到裝等 795，benchmark 排到 925，多了 130 列，軍票數照同一個規律往上加。同步到 Lv100 時的裝等上限也從 690 改成 790。表格範圍不等於 8.0 的實際裝等，只能說已經替更高的裝等預留了數值。</p><ul class="tags"><li>GCSupplyDutyReward #796–925</li><li>ParamGrow #100</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><div class="stats"><p><b>+115</b><span>列狩獵目標</span></p><p><b>+162</b><span>筆狩獵委託</span></p></div></div>
           <h4>怪物狩獵分在 6 張新地圖</h4>
-          <p>狩獵目標表新增 115 列、另外填了 4 個空列，平均分在 6 張新地圖（Map #1170–1175）：每張 17–18 隻有地名的目標，另有 2 隻沒有地名。狩獵委託表也多了 162 筆。這 6 張地圖在兩個版本裡都是空的。近幾個資料片都是 6 張野外地圖，這裡剛好也是 6 張（推測）。新增的 4 列狩獵獎勵直接複製現有的數值，是佔位值。</p>
-          <ul class="tags"><li>MobHuntTarget</li><li>MobHuntOrder</li><li>Map #1170–1175</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>狩獵目標表新增 115 列、另外填了 4 個空列，平均分在 6 張新地圖（Map #1170–1175）：每張 17–18 隻有地名的目標，另有 2 隻沒有地名。狩獵委託表也多了 162 筆。這 6 張地圖在兩個版本裡都是空的。近幾個資料片都是 6 張野外地圖，這裡剛好也是 6 張（推測）。新增的 4 列狩獵獎勵直接複製現有的數值，是佔位值。</p><ul class="tags"><li>MobHuntTarget</li><li>MobHuntOrder</li><li>Map #1170–1175</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>297</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>406</b><small>HQ 耐力上限</small></p></div>
           <h4>更高等級的食物</h4>
-          <p>食物效果表多了 54 列，全是 live 版沒有的數值。最高的一列 HQ 耐力上限是 406，live 版最好的同類食物是 297。</p>
-          <ul class="tags"><li>ItemFood #714–767</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>食物效果表多了 54 列，全是 live 版沒有的數值。最高的一列 HQ 耐力上限是 406，live 版最好的同類食物是 297。</p><ul class="tags"><li>ItemFood #714–767</li></ul></div></details>
         </article>
         <article class="card">
-          <h4>Duty Support 多 12 位隊友、8 個副本</h4>
-          <p>NPC 隊友陪打副本的系統：隊友表多了 12 位（#123–134），副本表多了 8 個，副本和隊友的對應多了 80 筆。名稱都被清空了。</p>
-          <ul class="tags"><li>DawnQuestMember #123–134</li><li>DawnContent +8</li><li>DawnContentParticipable +80</li></ul>
+          <div class="viz"><div class="stats"><p><b>+12</b><span>位隊友</span></p><p><b>+8</b><span>個副本</span></p></div></div>
+          <h4>Duty Support 的隊友和副本變多</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>NPC 隊友陪打副本的系統：隊友表多了 12 位（#123–134），副本表多了 8 個，副本和隊友的對應多了 80 筆。名稱都被清空了。</p><ul class="tags"><li>DawnQuestMember #123–134</li><li>DawnContent +8</li><li>DawnContentParticipable +80</li></ul></div></details>
         </article>
         <article class="card">
-          <h4>神典石每週上限 900 → 450</h4>
-          <p>有每週上限的那種神典石（道具 #49，live 版英文名是 Allagan Tomestone of Mnemonics），每週上限從 900 改成 450。</p>
-          <ul class="tags"><li>Tomestones #3</li><li>WeeklyLimit</li></ul>
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>900</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>450</b><small>每週上限</small></p></div>
+          <h4>神典石每週上限減半</h4>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>有每週上限的那種神典石（道具 #49，live 版英文名是 Allagan Tomestone of Mnemonics），每週上限從 900 改成 450。</p><ul class="tags"><li>Tomestones #3</li><li>WeeklyLimit</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>1</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>23</b><small>欄（釣餌參數表）</small></p></div>
           <h4>釣魚資料表大改</h4>
-          <p>釣餌參數表（FishingBaitParameter）從 1 欄變成 23 欄，原本的釣餌換到別的欄位；新增一張釣場對釣餌的表（FishingSpotBaitList）；魚類相關的 FishParameterReverse、SpearfishingItemReverse、FishingNoteInfo 也各多了 53–232 列。內容大多看不懂，只能說釣魚資料的結構改了。</p>
-          <ul class="tags"><li>FishingBaitParameter</li><li>FishingSpotBaitList</li><li>FishingNoteInfo</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>釣餌參數表（FishingBaitParameter）從 1 欄變成 23 欄，原本的釣餌換到別的欄位；新增一張釣場對釣餌的表（FishingSpotBaitList）；魚類相關的 FishParameterReverse、SpearfishingItemReverse、FishingNoteInfo 也各多了 53–232 列。內容大多看不懂，只能說釣魚資料的結構改了。</p><ul class="tags"><li>FishingBaitParameter</li><li>FishingSpotBaitList</li><li>FishingNoteInfo</li></ul></div></details>
         </article>
         <article class="card">
+          <div class="viz"><ul class="codes"><li>CloudQuality</li></ul></div>
           <h4>新的畫面設定：雲的品質</h4>
-          <p>主程式和 benchmark 的設定檔都多了 <code>CloudQuality</code> 這個畫面設定，live 版沒有。著色器只多了兩個雲的陰影用的（<code>VfxCloud_TileCullingShadow</code>、<code>VfxCloud_TileCullingShadowDepth</code>），其他雲的著色器 live 版本來就有。</p>
-          <ul class="tags"><li>CloudQuality</li><li>ffxivbenchmarklauncher.ini</li></ul>
+          <p class="lead">live 版沒有這個設定</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式和 benchmark 的設定檔都多了 <code>CloudQuality</code> 這個畫面設定，live 版沒有。著色器只多了兩個雲的陰影用的（<code>VfxCloud_TileCullingShadow</code>、<code>VfxCloud_TileCullingShadowDepth</code>），其他雲的著色器 live 版本來就有。</p><ul class="tags"><li>CloudQuality</li><li>ffxivbenchmarklauncher.ini</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -453,36 +529,52 @@ code { font-family: var(--mono); }
       <h3 class="band__title"><span class="tier tier--B">高可信</span>幾項證據指向同一個結論</h3>
       <div class="cards">
         <article class="card card--B">
+          <div class="viz"><div class="shots" style="--ar:0.807"><figure class="shot"><span><img src="assets/gear/e0941.webp" alt="新坦克的裝備 e0941 正面" loading="lazy"></span><figcaption>坦克 mko</figcaption></figure><figure class="shot"><span><img src="assets/gear/e0942.webp" alt="新遠程物理職業的裝備 e0942 正面" loading="lazy"></span><figcaption>遠程物理 2cb</figcaption></figure></div></div>
           <h4>8.0 新增兩個戰鬥職業</h4>
-          <p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。兩者都有自己的技能動作，資料夾叫 <code>mko_bastion</code> 和 <code>2cb_zephyr</code>；十字弓職業還有一個三級極限技，規格跟現有遠程物理的三級極限技一樣。資料裡沒有正式的職業名稱。ClassJob 第 44、45 列在 live 版本來就是空白預留列，但 benchmark 的市場板多了兩個武器分類，分別指向這兩列：指向第 44 列的排在絕槍戰士武器後面（坦克組最後），指向第 45 列的排在舞者武器後面（遠程物理組最後），剛好一個坦克、一個遠程物理。衣櫥的新分類也一樣，一組排在絕槍戰士後面、一組排在舞者後面。</p>
+          <p class="lead">市場板和衣櫥都是一個坦克、一個遠程物理</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>一個坦克（動作代號 <code>mko</code>，左右手各拿一把），一個遠程物理（<code>2cb</code>，十字弓）。兩者都有自己的技能動作，資料夾叫 <code>mko_bastion</code> 和 <code>2cb_zephyr</code>；十字弓職業還有一個三級極限技，規格跟現有遠程物理的三級極限技一樣。資料裡沒有正式的職業名稱。ClassJob 第 44、45 列在 live 版本來就是空白預留列，但 benchmark 的市場板多了兩個武器分類，分別指向這兩列：指向第 44 列的排在絕槍戰士武器後面（坦克組最後），指向第 45 列的排在舞者武器後面（遠程物理組最後），剛好一個坦克、一個遠程物理。衣櫥的新分類也一樣，一組排在絕槍戰士後面、一組排在舞者後面。</p></div></details>
           <a class="more" href="#jobs">看新職業 →</a>
         </article>
         <article class="card card--B">
+          <div class="viz"><ul class="codes"><li>jobbpb00040</li><li>jobrcb00020</li></ul></div>
+          <h4>兩個新職業都有職業任務</h4>
+          <p class="lead">過場動作的命名跟 live 版的職業任務一樣</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>benchmark 有兩組玩家角色的過場動作：<code>cut_pc_jobbpb00040</code>（分 3 段，只有中原之民男性的骨架）和 <code>cut_pc_jobrcb00020</code>（有 9 種體型的骨架）。live 版職業任務的過場也是「job＋代號＋編號」，例如騎士的 <code>cut/ffxiv/jobpld/jobpld00010</code>；職業任務的 ID 也是「Job＋職業代號」，例如馴獸師的 JobXbm。bpb 是新坦克的特效代號，rcb 是十字弓職業的特效資料夾，所以這兩組應該是兩個新職業的職業任務過場。過場檔本身沒有放進來。</p><ul class="tags"><li>cut_pc_jobbpb00040</li><li>cut_pc_jobrcb00020</li><li>cut/ffxiv/jobpld</li></ul></div></details>
+        </article>
+        <article class="card card--B">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>e0840</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>e0938</b><small>服裝表 #17</small></p></div>
           <h4>e0920–e0953 是 Lv110 職業裝</h4>
-          <p>一個職業剛好一套，對得上 Lobby 的「110级特职专用装备」選項；服裝表第 17 列的結構，跟 live 版同一列（7.0 benchmark：蝰蛇劍士的 Lv100 套裝 e0840 配蝰蛇劍士的雙劍）完全一樣，所以幾乎可以確定。只是沒有資料表把這個選項直接連到這些裝備。</p>
+          <p class="lead">7.0 benchmark 同一列是蝰蛇劍士的 Lv100 套裝</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>一個職業剛好一套，對得上 Lobby 的「110级特职专用装备」選項；服裝表第 17 列的結構，跟 live 版同一列（7.0 benchmark：蝰蛇劍士的 Lv100 套裝 e0840 配蝰蛇劍士的雙劍）完全一樣，所以幾乎可以確定。只是沒有資料表把這個選項直接連到這些裝備。</p></div></details>
         </article>
         <article class="card card--B">
+          <div class="viz"><div class="shots" style="--ar:0.747"><figure class="shot"><span><img src="assets/gear/e0927.webp" alt="裝備 e0927 正面" loading="lazy"></span><figcaption>召喚師</figcaption></figure><figure class="shot"><span><img src="assets/gear/e0928.webp" alt="裝備 e0928 正面" loading="lazy"></span><figcaption>學者</figcaption></figure></div></div>
           <h4>e0927 是召喚師，e0928 是學者</h4>
-          <p>兩套的武器都是魔導書，分不出來。live 版「每職一套」的裝備順序是固定的（e0678 起、e0772 起兩組都一樣），8.0 這批裡已知職業的 19 個位置全部對得上，召喚師排在學者前面。</p>
+          <p class="lead">照 live 版的固定順序推出來</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>兩套的武器都是魔導書，分不出來。live 版「每職一套」的裝備順序是固定的（e0678 起、e0772 起兩組都一樣），8.0 這批裡已知職業的 19 個位置全部對得上，召喚師排在學者前面。</p></div></details>
         </article>
         <article class="card card--B">
+          <div class="viz"><div class="stats eq"><p><b>21</b><span>戰鬥職</span></p><i>+</i><p><b>2</b><span>新職</span></p><i>+</i><p><b>8</b><span>生產</span></p><i>+</i><p><b>3</b><span>採集</span></p><i>=</i><p><b>34</b><span>套</span></p></div></div>
           <h4>沒有新的生產或採集職業</h4>
-          <p>34 套剛好是 21 個現有戰鬥職、2 個新職、8 個生產職和 3 個採集職的總和。</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>34 套剛好是 21 個現有戰鬥職、2 個新職、8 個生產職和 3 個採集職的總和。</p></div></details>
         </article>
         <article class="card card--B">
+          <div class="viz"><ul class="bars" aria-label="各職業新增的技能 ID 數"><li title="騎士：49"><span>騎士</span><span class="bars__t"><i style="--v:98.0%"></i></span><b>49</b></li><li title="學者：42"><span>學者</span><span class="bars__t"><i style="--v:84.0%"></i></span><b>42</b></li><li title="龍騎士：39"><span>龍騎士</span><span class="bars__t"><i style="--v:78.0%"></i></span><b>39</b></li><li title="黑魔法師：39"><span>黑魔法師</span><span class="bars__t"><i style="--v:78.0%"></i></span><b>39</b></li><li title="忍者：39"><span>忍者</span><span class="bars__t"><i style="--v:78.0%"></i></span><b>39</b></li><li title="吟遊詩人：37"><span>吟遊詩人</span><span class="bars__t"><i style="--v:74.0%"></i></span><b>37</b></li><li title="白魔法師：36"><span>白魔法師</span><span class="bars__t"><i style="--v:72.0%"></i></span><b>36</b></li><li title="戰士：34"><span>戰士</span><span class="bars__t"><i style="--v:68.0%"></i></span><b>34</b></li></ul></div>
           <h4>8 個職業多了一整組新技能 ID</h4>
-          <p>列出各職業技能的表（ClassJobActionUI）裡，騎士、戰士、龍騎士、吟遊詩人、白魔法師、黑魔法師、學者、忍者各多了 34–49 個技能，扣掉重複計算的職能技能共 296 個 ID。這些 ID 在 live 版是空白預留列，名稱和效果都看不到；數量跟現在整套技能差不多，也有連段位置和升級關係。</p>
+          <p class="lead">每個職業 34–49 個，跟現在整套技能差不多</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>列出各職業技能的表（ClassJobActionUI）裡，騎士、戰士、龍騎士、吟遊詩人、白魔法師、黑魔法師、學者、忍者各多了 34–49 個技能，扣掉重複計算的職能技能共 296 個 ID。這些 ID 在 live 版是空白預留列，名稱和效果都看不到；數量跟現在整套技能差不多，也有連段位置和升級關係。</p></div></details>
           <a class="more" href="#skills">看技能清單的變化 →</a>
         </article>
         <article class="card card--B">
+          <div class="viz"><div class="stats"><p><b>2 × 13</b><span>件，兩個新職業</span></p><p><b>+6–7</b><span>件，其他 32 個職業</span></p></div></div>
           <h4>衣櫥也替兩個新職業留了位置</h4>
-          <p>衣櫥（Cabinet）多了兩組沒有名字的分類，各 13 件，一組排在絕槍戰士後面（坦克最後），一組排在舞者後面（遠程物理最後），跟市場板的武器分類一樣。13 件也跟 7.0 的蝰蛇劍士、繪靈法師在 live 版衣櫥裡的件數和排法相同。其他 32 個職業（不含青魔法師、馴獸師）各多 6 件，騎士 7 件，都排在 7.0 職業裝後面，推測是 8.0 的職業裝；32 個加上兩個新職業，剛好是上面的 34 套。7.0 的 4 組迷宮裝備也各多 2 把武器，插在絕槍戰士和舞者的武器後面。另外還有 6 個沒有名字的新迷宮裝備分類（4 個各 79 件、2 個各 20 件）。</p>
-          <ul class="tags"><li>Cabinet</li><li>CabinetSubCategory</li><li>Item #53652–53659</li></ul>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>衣櫥（Cabinet）多了兩組沒有名字的分類，各 13 件，一組排在絕槍戰士後面（坦克最後），一組排在舞者後面（遠程物理最後），跟市場板的武器分類一樣。13 件也跟 7.0 的蝰蛇劍士、繪靈法師在 live 版衣櫥裡的件數和排法相同。其他 32 個職業（不含青魔法師、馴獸師）各多 6 件，騎士 7 件，都排在 7.0 職業裝後面，推測是 8.0 的職業裝；32 個加上兩個新職業，剛好是上面的 34 套。7.0 的 4 組迷宮裝備也各多 2 把武器，插在絕槍戰士和舞者的武器後面。另外還有 6 個沒有名字的新迷宮裝備分類（4 個各 79 件、2 個各 20 件）。</p><ul class="tags"><li>Cabinet</li><li>CabinetSubCategory</li><li>Item #53652–53659</li></ul></div></details>
         </article>
         <article class="card card--B">
+          <div class="viz"><div class="branch"><p><code>#71129–71146</code><span aria-hidden="true"></span></p><p><code>#71147–71164</code><span aria-hidden="true"></span></p><p><code>#71165–71182</code><span aria-hidden="true"></span></p></div></div>
           <h4>一段分成三條路線的任務</h4>
-          <p>新表 QuestBranchGroup 有一組資料，分成三條，每條是 18 個連號的新任務：#71129–71146、#71147–71164、#71165–71182。主程式也多了任務腳本用的函式 <code>GetQuestBranchCompletedRoute</code>（已完成的路線）、<code>GetQuestBranchOrderValue</code> 和 <code>GetQuestFutureBranchOrderValue</code>（路線的順序），看起來是三條可以自己決定先後的任務路線（推測）。任務文字被清空了，看不出是不是主線。</p>
-          <ul class="tags"><li>QuestBranchGroup</li><li>Quest #71129–71182</li><li>GetQuestBranch*</li></ul>
+          <p class="lead">三條路線，各 18 個新任務</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新表 QuestBranchGroup 有一組資料，分成三條，每條是 18 個連號的新任務：#71129–71146、#71147–71164、#71165–71182。主程式也多了任務腳本用的函式 <code>GetQuestBranchCompletedRoute</code>（已完成的路線）、<code>GetQuestBranchOrderValue</code> 和 <code>GetQuestFutureBranchOrderValue</code>（路線的順序），看起來是三條可以自己決定先後的任務路線（推測）。任務文字被清空了，看不出是不是主線。</p><ul class="tags"><li>QuestBranchGroup</li><li>Quest #71129–71182</li><li>GetQuestBranch*</li></ul></div></details>
         </article>
       </div>
     </div>
@@ -491,33 +583,45 @@ code { font-family: var(--mono); }
       <h3 class="band__title"><span class="tier tier--C">推測</span>只有表名或檔名，證據薄弱</h3>
       <div class="cards">
         <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>BuildupGear*</li><li>AnywhereEquipEnhancement</li><li>LeveV2*</li><li>MakouCraftWorks*</li><li>Activity*</li><li>AutoMoveTerritoryLink</li></ul></div>
           <h4>新系統（只有表名）</h4>
-          <p>BuildupGear*、AnywhereEquipEnhancement、LeveV2*、MakouCraftWorks*、Activity*、AutoMoveTerritoryLink。字面像可成長裝備、理符改版等，但內容大多是空的，全是看名字猜的。頭目連戰、任務分支和隨機任務獎勵的新表有資料，寫在上面。</p>
+          <p class="lead">內容大多是空的</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>BuildupGear*、AnywhereEquipEnhancement、LeveV2*、MakouCraftWorks*、Activity*、AutoMoveTerritoryLink。字面像可成長裝備、理符改版等，但內容大多是空的，全是看名字猜的。頭目連戰、任務分支和隨機任務獎勵的新表有資料，寫在上面。</p></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><p class="fig"><span class="sr">live 版 </span><s>12</s><span class="fig__arrow" aria-hidden="true">→</span><span class="sr">benchmark </span><b>18</b><small>列（MateriaGrade）</small></p></div>
           <h4>魔晶石可能有新等級</h4>
-          <p>Materia 表從 33 欄變成 65 欄、從 1417 列變成 4012 列；MateriaGrade 從 12 列變成 18 列。</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>Materia 表從 33 欄變成 65 欄、從 1417 列變成 4012 列；MateriaGrade 從 12 列變成 18 列。</p></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><dl class="tally"><div><dt>任務</dt><dd>+307</dd></div><div><dt>副本設定</dt><dd>+270</dd></div><div><dt>地名</dt><dd>+189</dd></div><div><dt>眼鏡</dt><dd>+120</dd></div><div><dt>以太之光</dt><dd>+40</dd></div><div><dt>稱號</dt><dd>+31</dd></div><div><dt>寵物</dt><dd>+24</dd></div><div><dt>坐騎</dt><dd>+10</dd></div><div><dt>情感動作</dt><dd>+10</dd></div></dl></div>
           <h4>空白預留列</h4>
-          <p>坐騎 +10、情感動作 +10、稱號 +31、寵物 +24、眼鏡 +120、副本設定 +270、地名 +189、任務 +307、以太之光 +40。可能只是預先配置的空間，不能當成實際新增的數量。其中眼鏡和情感動作有一點內容：眼鏡款式表多了 10 款，每款連到 12 列眼鏡，剛好是這 120 列；新情感動作有 5 個已經有持續狀態的設定（EmoteMode），是像坐下那樣會維持姿勢的那種。</p>
+          <p class="lead">可能只是預留的空間</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>坐騎 +10、情感動作 +10、稱號 +31、寵物 +24、眼鏡 +120、副本設定 +270、地名 +189、任務 +307、以太之光 +40。可能只是預先配置的空間，不能當成實際新增的數量。其中眼鏡和情感動作有一點內容：眼鏡款式表多了 10 款，每款連到 12 列眼鏡，剛好是這 120 列；新情感動作有 5 個已經有持續狀態的設定（EmoteMode），是像坐下那樣會維持姿勢的那種。</p></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>chn_ffviiidraw02_bubble_r2</li></ul></div>
           <h4>FF8 相關？</h4>
-          <p>有個特效叫 <code>chn_ffviiidraw02_bubble_r2</code>，字面上像 FF8 的「Draw」，證據非常薄弱。</p>
+          <p class="lead">只有一個特效名稱</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>有個特效叫 <code>chn_ffviiidraw02_bubble_r2</code>，字面上像 FF8 的「Draw」，證據非常薄弱。</p></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><figure class="shot shot--full"><img src="assets/weapons/mko_3view.webp" alt="新武器 w3202、w3252 的正面、側面和背面" loading="lazy"></figure></div>
           <h4>w3202 的造型</h4>
-          <p>看起來像臂盾或巨型拳套，但這只是從模型外形判斷的。</p>
+          <p class="lead">像臂盾或巨型拳套，只看外形</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>看起來像臂盾或巨型拳套，但這只是從模型外形判斷的。</p></div></details>
         </article>
         <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>ActionSkin</li><li>terepo_cast1</li><li>terepo_cast2</li></ul></div>
           <h4>傳送和上坐騎的演出可以換</h4>
-          <p>新表 ActionSkin 把「坐騎召喚」和「傳送」各連到 2 組新演出，用到 live 版沒有的傳送特效。看起來像可以替換技能外觀的系統，但用途是推測的。</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>新表 ActionSkin 把「坐騎召喚」和「傳送」各連到 2 組新演出，用到 live 版沒有的傳送特效。看起來像可以替換技能外觀的系統，但用途是推測的。</p></div></details>
           <a class="more" href="#skills">看細節 →</a>
         </article>
         <article class="card card--C">
+          <div class="viz"><ul class="codes"><li>RetainerVentureRequest</li><li>RetainerTaskReorder</li><li>…Auto</li></ul></div>
           <h4>雇員探險的新介面</h4>
-          <p>主程式多了 <code>RetainerVentureRequest</code>、<code>RetainerVentureRequestAuto</code>、<code>RetainerTaskReorder</code>、<code>RetainerTaskReorderAuto</code> 四個介面，live 版沒有。字面是「探險委託」和「重新排列雇員任務」，各有一個 Auto（自動）版本，可能跟自動派遣探險有關，但只有名稱。</p>
+          <p class="lead">可能跟自動派遣探險有關</p>
+          <details class="ev"><summary>證據與細節</summary><div class="ev__body"><p>主程式多了 <code>RetainerVentureRequest</code>、<code>RetainerVentureRequestAuto</code>、<code>RetainerTaskReorder</code>、<code>RetainerTaskReorderAuto</code> 四個介面，live 版沒有。字面是「探險委託」和「重新排列雇員任務」，各有一個 Auto（自動）版本，可能跟自動派遣探險有關，但只有名稱。</p></div></details>
         </article>
       </div>
     </div>
@@ -598,7 +702,7 @@ code { font-family: var(--mono); }
         </dl>
       </article>
     </div>
-    <p class="caution">「w32xx 對應 mko、w33xx 對應 2cb」是從雙持對雙持、雙手武器對雙手武器，再加上展示 NPC 推出來的，沒有資料表把兩者直接連起來。十字弓這種武器本身不新：live 版已經有 NPC 用的十字弓 w3332 和它的動作；新的是玩家動作分組裡的 2cb，和全新的 w3301。</p>
+    <p class="caution">武器模型自己的動畫檔，把「w32xx 對應 mko、w33xx 對應 2cb」直接連起來了：w3202、w3252 的動作叫 <code>mko_atk1</code>、<code>lbk_bpb_3</code>，w3301 的叫 <code>2cb_atk</code>。十字弓這種武器本身不新：live 版已經有 NPC 用的十字弓 w3332 和它的動作；新的是玩家動作分組裡的 2cb，和全新的 w3301。</p>
 
     <article class="pc">
       <figure class="plate">
